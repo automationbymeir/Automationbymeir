@@ -24,8 +24,10 @@ import {
   createEnglishEmailContent,
   createHebrewEmailContent,
   createBriefConfirmationEmailContent,
+  createHebrewBriefConfirmationEmailContent,
   createBriefNotificationEmailContent,
   createChecklistEmailContent,
+  createChecklistNotificationEmailContent,
 } from "./emailTemplates.js";
 
 const runtimeConfig = functions.config() ?? {};
@@ -165,6 +167,9 @@ function generateAvailableSlots(now, busySlots) {
 
 async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
   const gmail = await getGmailClient();
+  const encodedSubject = /[^\x20-\x7E]/.test(subject)
+    ? `=?UTF-8?B?${Buffer.from(subject, "utf8").toString("base64")}?=`
+    : subject;
 
   let messageParts;
 
@@ -173,9 +178,9 @@ async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
     messageParts = [
       "Content-Type: text/html; charset=\"UTF-8\"",
       "MIME-Version: 1.0",
-      `From: Automation by Meir <${NOTIFICATION_EMAIL}>`,
+      `From: ABM - Automation by Meir <${NOTIFICATION_EMAIL}>`,
       `To: ${to}`,
-      `Subject: ${subject}`,
+      `Subject: ${encodedSubject}`,
       "",
       htmlBody,
     ];
@@ -184,9 +189,9 @@ async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
     const boundary = `----=_Part_${uuidv4().replace(/-/g, "")}`;
     messageParts = [
       `MIME-Version: 1.0`,
-      `From: Automation by Meir <${NOTIFICATION_EMAIL}>`,
+      `From: ABM - Automation by Meir <${NOTIFICATION_EMAIL}>`,
       `To: ${to}`,
-      `Subject: ${subject}`,
+      `Subject: ${encodedSubject}`,
       `Content-Type: multipart/mixed; boundary="${boundary}"`,
       "",
       `--${boundary}`,
@@ -380,7 +385,7 @@ const handleBriefSubmission = async (req, res) => {
       contentType: req.headers['content-type']
     });
 
-    const { name, email, brief } = req.body;
+    const { name, email, brief, lang = "en" } = req.body;
 
     functions.logger.info("Parsed form data", {
       name: name ? `${name.substring(0, 20)}...` : 'missing',
@@ -436,13 +441,19 @@ const handleBriefSubmission = async (req, res) => {
 
     // Send confirmation email to user
     try {
-      functions.logger.info("Sending confirmation email to user", { email });
+      const isHeBrief = lang === "he";
+      functions.logger.info("Sending confirmation email to user", { email, lang });
       const confirmationHtml = getEmailTemplate(
-        createBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief })
+        isHeBrief
+          ? createHebrewBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief })
+          : createBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief }),
+        { lang: isHeBrief ? "he" : "en" }
       );
       await sendEmail({
         to: email,
-        subject: "We've Received Your Project Brief!",
+        subject: isHeBrief
+          ? "קיבלתי את פנייתך — ABM | Automation by Meir"
+          : "We've Received Your Project Brief — ABM",
         htmlBody: confirmationHtml,
       });
       functions.logger.info("Confirmation email sent successfully");
@@ -566,13 +577,7 @@ scheduleRouter.post("/checklist", cors(corsOptions), async (req, res) => {
 
     // Notify Meir about new lead
     try {
-      const notifyHtml = getEmailTemplate(`
-        <h1 style="font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; font-weight: 300; color: #ffffff; margin: 0 0 16px 0; text-align: center;">New Checklist Lead \uD83C\uDF89</h1>
-        <div style="background-color: #1E1E21; border: 1px solid #333333; border-radius: 8px; padding: 20px;">
-          <p style="font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; color: #00e676; margin: 0;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #00e676;">${email}</a></p>
-          <p style="font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; color: #888888; margin: 8px 0 0 0;">Source: Exit intent popup (landing page)</p>
-        </div>
-      `);
+      const notifyHtml = getEmailTemplate(createChecklistNotificationEmailContent(email));
       await sendEmail({
         to: NOTIFICATION_EMAIL,
         subject: `New Checklist Lead: ${email}`,
@@ -652,11 +657,12 @@ scheduleRouter.post("/book", async (req, res) => {
       const htmlBody = getEmailTemplate(
         lang === "he"
           ? createHebrewEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
-          : createEnglishEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
+          : createEnglishEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES),
+        { lang: lang === "he" ? "he" : "en" }
       );
       await sendEmail({
         to: email,
-        subject: lang === "he" ? "פגישת הייעוץ שלנו נקבעה!" : "Our Consultation is Scheduled!",
+        subject: lang === "he" ? "פגישת הייעוץ שלנו תואמה — ABM" : "Your Consultation is Scheduled — ABM",
         htmlBody,
       });
     } catch (emailError) {

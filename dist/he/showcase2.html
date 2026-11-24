@@ -5,17 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>מערכת Business Analytics — Automation by Meir</title>
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
   <link rel="stylesheet" href="/showcase-base.css">
-  <script src="/nav.js" defer></script>
+  
   <style>
     body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif !important; direction: rtl; }
   </style>
 </head>
-<body>
+<body id="top">
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html" aria-current="page">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="/he/#services">יכולות</a>
+      <a href="/he/#about">אודות ותהליך</a>
+      <a href="/he/#contact">יצירת קשר</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/showcase2.html" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="/he/#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">ניווט ראשי</div>
+              <ul class="drawer-links">
+                <li><a href="/he/">דף הבית <span>←</span></a></li>
+                <li><a href="/he/showcases.html" aria-current="page">כל תיקי העבודות <span>←</span></a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים <span>←</span></a></li>
+                <li><a href="/he/#contact">תיאום שיחת היכרות <span>←</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
 <main>
   <section class="sc-hero">
-    <div class="sc-page">
+    <div class="sc-page"><a href="/he/showcases.html" class="sc-back-link">→ חזרה לכל תיקי העבודות</a>
       <span class="sc-badge">פלטפורמת אנליטיקה ארגונית</span>
       <h1>מערכת Business<br>Analytics</h1>
       <p class="sc-subtitle">
@@ -228,25 +278,32 @@
       <h2>רוצים דיווח אוטומטי לצוות שלכם?</h2>
       <p>בואו נבנה מערכת BI שעובדת בזמן שאתם ישנים.</p>
       <a href="/he/index.html#contact" class="sc-btn">צרו קשר</a>
-      <a href="/he/index.html" class="sc-btn sc-btn-ghost">→ חזרה לדף הבית</a>
+      <a href="/he/showcases.html" class="sc-btn sc-btn-ghost">→ חזרה לדף הבית</a>
     </div>
   </section>
 </main>
 
-<footer class="sc-footer">
-  <div class="sc-page">
-    <div class="sc-footer-inner">
-      <span class="sc-footer-brand">&lt;&gt; Automation by Meir</span>
-      <nav class="sc-footer-links">
-        <a href="/he/index.html">דף הבית</a>
-        <a href="/he/index.html#services">שירותים</a>
-        <a href="/">English</a>
-        <a href="/he/index.html#projects">פרויקטים</a>
-        <a href="/he/index.html#contact">צרו קשר</a>
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/he/" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="/he/#services">יכולות</a>
+        <a href="/showcase2.html" lang="en">English</a>
       </nav>
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
     </div>
-  </div>
-</footer>
-
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

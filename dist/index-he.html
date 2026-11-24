@@ -1,1175 +1,632 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>ABM — ארכיטקטורת AI ואוטומציה לעסקים | Automation by Meir</title>
+  <meta name="description"
+    content="סוכני AI מותאמים אישית, אוטומציית תהליכים ואינטגרציות ERP שנבנים סביב האופן שבו העסק שלכם עובד. תמחור קבוע מראש, פיתוח ישיר ובעלות מלאה על הקוד.">
+  <link rel="canonical" href="https://www.automationbymeir.com/he/">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:title" content="ABM — ארכיטקטורת AI ואוטומציה לעסקים">
+  <meta property="og:description" content="מערכות אוטומציה ו-AI שמחזירות לצוות שלכם את השעות שלו.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "sxaf839npz");
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8GQDGVR08"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-D8GQDGVR08');
-</script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automation by Meir - הפכו את העסק שלכם לאוטומטי וחכם</title>
-    <meta name="description" content="פתרונות אוטומציה מותאמים אישית לעסק שלכם" />
-    <link rel="canonical" href="https://automationbymeir.com/index-he.html" />
-    <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
-        :root {
-            --primary: #00e676;
-            --primary-dark: #00c853;
-            --secondary: #448aff;
-            --dark: #0a0a0a;
-            --dark-secondary: #1a1a1a;
-            --dark-tertiary: #2a2a2a;
-            --light: #ffffff;
-            --text-primary: #e0e0e0;
-            --text-secondary: #9e9e9e;
-            --border-color: #333;
-            --accent: #fbbc04;
-            --danger: #ea4335;
-            --gray: #5f6368;
-            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-        }
-        body {
-            font-family: 'IBM Plex Sans Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            text-align: right;
-        }
-        h1 {
-            font-family: 'IBM Plex Sans Hebrew', sans-serif;
-            font-weight: 200;
-        }
-        /* General Styles */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        /* Contact Form Styles */
-        .contact-form { max-width: 700px; margin: 0 auto; }
-        .form-step { display: none; }
-        .form-step.active { display: block; }
-        .form-group { margin-bottom: 1.5rem; text-align: right; }
-        .form-group label { display: block; margin-bottom: .5rem; color: var(--light); font-weight: bold; }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: .75rem; border-radius: 8px; border: 1px solid var(--gray);
-            background-color: #2d2d30; color: var(--light); font-size: 1rem; text-align: right;
-        }
-        .form-group textarea { min-height: 150px; }
-        .weekly-calendar {
-            width: 100%;
-            margin-top: 1rem;
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 0.5rem;
-            border: 1px solid var(--gray);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .calendar-day {
-            display: flex;
-            flex-direction: column;
-            border-right: 1px solid var(--gray);
-            background: rgba(22, 22, 22, 0.5);
-        }
-        .calendar-day:last-child {
-            border-right: none;
-        }
-        .calendar-day-header {
-            padding: 0.75rem 0.5rem;
-            background: rgba(22, 22, 22, 0.8);
-            border-bottom: 1px solid var(--gray);
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.9rem;
-            color: var(--light);
-        }
-        .calendar-day-name {
-            display: block;
-            font-size: 0.85rem;
-            opacity: 0.8;
-            margin-bottom: 0.25rem;
-        }
-        .calendar-day-number {
-            display: block;
-            font-size: 1.1rem;
-        }
-        .calendar-time-slots {
-            padding: 0.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            min-height: 200px;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-        .time-slot-btn {
-            padding: 0.5rem 0.75rem;
-            border: 1px solid var(--gray);
-            border-radius: 4px;
-            background: rgba(45, 45, 48, 0.6);
-            color: var(--light);
-            cursor: pointer;
-            text-align: center;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-        }
-        .time-slot-btn:hover {
-            background: #3c3c3f;
-            border-color: var(--primary);
-            transform: translateY(-1px);
-        }
-        .time-slot-btn.selected {
-            background: var(--secondary);
-            color: white;
-            border-color: var(--secondary);
-            font-weight: bold;
-        }
-        .calendar-empty-day {
-            padding: 0.5rem;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.85rem;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        @media (max-width: 768px) {
-            .weekly-calendar {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .calendar-day {
-                border-right: none;
-                border-bottom: 1px solid var(--gray);
-            }
-            .calendar-day:last-child {
-                border-bottom: none;
-            }
-            .calendar-time-slots {
-                max-height: 150px;
-            }
-        }
-        #form-message { margin-top: 1rem; padding: 1rem; border-radius: 0; text-align: center; display: none; }
-        #form-message.success { background-color: rgba(52, 168, 83, 0.2); color: var(--secondary); }
-        #form-message.error { background-color: rgba(234, 67, 53, 0.2); color: var(--danger); }
-        .loader { width: 48px; height: 48px; border: 5px solid #FFF; border-bottom-color: var(--primary); border-radius: 50%; display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite; margin: 2rem auto; }
-        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        /* Other styles */
-        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; }
-        .particle { position: absolute; width: 4px; height: 4px; background: var(--primary); border-radius: 50%; opacity: 0.3; animation: float 20s infinite linear; }
-        @keyframes float { from { transform: translateY(100vh) translateX(0); } to { transform: translateY(-100px) translateX(100px); } }
-        nav { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; border-bottom: 1px solid rgba(51, 51, 51, 0.5); }
-        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--light);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: 'IBM Plex Sans', 'IBM Plex Sans Hebrew', sans-serif;
-            direction: ltr;
-        }
-        .logo img { height:40px; width:auto; }
-        .logo .by-meir {
-            color: var(--text-secondary);
-            font-weight: 400;
-            font-size: 0.8em;
-        }
-        .nav-toggle { display: none; }
-        .nav-links { display: flex; gap: 2rem; list-style: none; padding-right: 0; }
-        .nav-links a { color: var(--text-secondary); text-decoration: none; transition: all 0.3s ease; position: relative; font-size: 0.9rem; font-weight: 500; }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; right: 0; left: auto; width: 0; height: 2px; background: var(--primary); transition: width 0.3s ease; }
-        .nav-links a:hover { color: var(--light); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .submenu { position: relative; }
-        .dropdown { display: none; flex-direction: column; position: absolute; top: calc(100% + 0.5rem); left: 0; background: var(--dark-secondary); border: 1px solid var(--border-color); padding: 0.5rem 0; border-radius: 8px; min-width: 200px; z-index: 10; }
-        .dropdown a { padding: 0.5rem 1.5rem; white-space: nowrap; }
-        .dropdown a:hover { background: var(--dark-tertiary); }
-        .dropdown.show { display: flex; }
-        .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 6rem 2rem 4rem; position: relative; background: radial-gradient(circle at top right, rgba(0, 230, 118, 0.1) 0%, transparent 50%), radial-gradient(circle at bottom left, rgba(68, 138, 255, 0.1) 0%, transparent 50%); overflow: hidden; color: var(--light); }
-        .wave-net { position: absolute; top: -80px; left: 0; width: 100%; height: calc(100% + 80px); z-index: 0; opacity: 0.6; }
-        .wave-net canvas { width: 100%; height: 100%; }
-        .hero-content { text-align: center; max-width: 900px; z-index: 1; }
-        .hero h1 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientShift 5s ease infinite; line-height: 1.2; }
-        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-        .hero-subtitle { font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.9; }
-        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: var(--primary);
-            color: var(--dark);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.3);
-        }
-
-        .cta-secondary {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: transparent;
-            color: var(--primary);
-            text-decoration: none;
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .cta-secondary:hover {
-            background: var(--primary);
-            color: var(--dark);
-        }
-        .services, .projects, .about, .contact { padding: 5rem 2rem; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 3rem; margin-bottom: 3rem; color: var(--light); position: relative; }
-        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background: var(--gradient); border-radius: 2px; }
-        .services-grid, .projects-grid, .stats-grid { display: grid; gap: 2rem; }
-        .services-grid, .stats-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-        .projects-grid { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
-        .service-card, .project-card { background: rgba(41, 42, 46, 0.7); border-radius: 0; border: 1px solid rgba(66, 133, 244, 0.2); transition: all 0.3s ease; padding: 2rem; display: block; text-decoration: none; color: inherit; }
-        .service-card:hover, .project-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(66, 133, 244, 0.3); }
-        .service-title { font-size: 1.5rem; margin-bottom: 1rem; color: var(--secondary); }
-        .service-description, .project-description, .about-text, .stat-label { color: #cbd5e1; }
-        .project-logo { height: 40px; width: auto; }
-        .project-logo-text { font-family: 'Orbitron', sans-serif; font-weight: 600; color: var(--primary); text-decoration: none; }
-        .read-more { color: var(--primary); text-decoration: none; font-weight: 500; margin-top: 1rem; display: inline-block; }
-        .read-more:hover { text-decoration: underline; }
-        .project-header { padding: 2rem; background: rgba(66, 133, 244, 0.1); }
-        .project-title { font-size: 1.5rem; color: var(--light); margin-bottom: 0.5rem; }
-        .project-tech { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-start; }
-        .tech-tag { background: rgba(52, 168, 83, 0.2); color: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.875rem; }
-        .project-body { padding: 2rem; }
-        .about-content { max-width: 800px; margin: 0 auto; text-align: center; }
-        .about-header { display: flex; align-items: center; gap: 3rem; margin-bottom: 3rem; flex-direction: row-reverse; }
-        .profile-photo { width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--primary); overflow: hidden; flex-shrink: 0; }
-        .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .about-text { font-size: 1.2rem; line-height: 2; text-align: right; }
-        .stats-grid { margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-        .stat-card { text-align: center; padding: 2rem; background: var(--dark-secondary); border: 1px solid var(--border-color); border-radius: 0; transition: transform 0.3s ease; }
-        .stat-card:hover { transform: translateY(-5px); }
-        .stat-number { font-size: 3rem; font-weight: bold; background: var(--gradient); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
-        .stat-label { margin-top: 0.5rem; }
-        footer { background: var(--dark); color: var(--light); text-align: center; padding: 2rem; border-top: 1px solid rgba(66, 133, 244, 0.2); }
-        .playground-link { position: relative; }
-        .playground-link::after { content: '🎮'; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; }
-        .interactive-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(66, 133, 244, 0.4); }
-        .playground-section { position: relative; overflow: hidden; }
-        .playground-section::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(66, 133, 244, 0.05) 0%, transparent 50%); animation: rotate 30s linear infinite; }
-        .platform-logos { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-bottom: 2rem; }
-        .platform-logos img { height: 40px; filter: none; }
-        .linkedin-logo { width: 24px; margin-right: 0.5rem; vertical-align: middle; }
-        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                right: 0;
-                background: rgba(32, 33, 36, 0.95);
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem 2rem;
-            }
-            .nav-links.show { display: flex; }
-            .nav-toggle {
-                display: block;
-                background: none;
-                border: none;
-                color: var(--light);
-                font-size: 1.5rem;
-                cursor: pointer;
-            }
-            .hero h1 { font-size: 4rem; }
-            .services-grid, .projects-grid, .stats-grid { grid-template-columns: 1fr; }
-        .about-header { flex-direction: column; text-align: center; }
-        }
-        #header {
-            position: fixed;
-            width: 100%;
-            z-index: 100;
-            padding: 40px;
-            padding-top: 40px;
-            display: flex;
-            justify-content: space-between;
-            box-sizing: border-box;
-            align-items: flex-start;
-            top: 0;
-            left: 0;
-            height: 0;
-        }
-        #header img{
-            height:40px; width:auto;
-            backdrop-filter: blur(20px);
-            padding: 8px 8px;
-            border-radius: 8px;
-        }
-        nav {
-            display:flex;
-            flex-direction:row;
-            align-items:flex-start;
-            padding:24px;
-            gap:40px;
-            right:32px;
-            top:32px;
-            background:rgba(13,13,14,0.6);
-            backdrop-filter:blur(16px);
-            border-radius:8px;
-            z-index:100;
-            width:25%;
-            min-width:min-content;
-            flex-wrap:wrap;
-            align-content:flex-start;
-            justify-content:flex-start;
-            box-sizing:border-box;
-        }
-        nav ul{
-            list-style:none;
-            padding:0;
-            margin:0;
-            display:flex;
-            flex-direction:column;
-            gap:8px;
-            width:40%;
-            flex-grow:1;
-        }
-        a{
-            color:white;
-            text-decoration:none;
-        }
-        nav a{
-            font-size:20px;
-            position:relative;
-            display:inline-block;
-            font-weight:300;
-            white-space:nowrap;
-        }
-        nav a:after{
-            content:'';
-            display:block;
-            width:100%;
-            height:1px;
-            background:#fff;
-            transform:scaleX(0);
-            transition:transform 0.2s ease-in-out;
-            transform-origin:100% 0 ;
-        }
-        nav a:hover:after{
-            transform:scaleX(1);
-            transform-origin:0 0 ;
-        }
-        nav ul li { position: relative; }
-        nav ul li .dropdown-menu {
-            display:none;
-            background:rgba(13,13,14,0.9);
-            border-radius:8px;
-            padding:8px 0;
-            list-style:none;
-            margin:0;
-            min-width:220px;
-        }
-        nav ul li:hover .dropdown-menu { display:block; }
-        nav ul li .dropdown-menu a {
-            padding:8px 16px;
-            display:block;
-            font-size:16px;
-            white-space:nowrap;
-        }
-        nav ul li .dropdown-menu a:hover { background:none; }
-
-#hero {
-  margin-top: 40px !important; 
-  padding-top: 80px !important; 
-}
-
-
-#about .horizontal {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-#about .horizontal > div:first-child {
-  flex: 1;
-}
-
-#about .stats {
-  width: auto;
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 8px !important;
-  flex-shrink: 0;
-}
-
-#about .stats div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 20px;
-  background: #333333;
-  border-radius: 8px;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  white-space: nowrap;
-  gap: 8px;
-  flex: 1;
-  min-width: 120px;
-  margin-top: 0;
-  box-sizing: border-box;
-}
-
-#about .stats div p {
-  margin: 0;
-  font-size: clamp(0.875rem, 2vw, 1rem);
-  color: #C4C4C4;
-}
-
-
-.service-card, .project-card, .stat-card, .service-item, .dropped-service {
-  overflow: hidden;
-  word-wrap: break-word;
-  box-sizing: border-box;
-}
-
-.service-card *, .project-card *, .stat-card *, .service-item *, .dropped-service * {
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 21px;
-  cursor: pointer;
-  background: rgba(13, 13, 14, 0.6);
-  backdrop-filter: blur(16px);
-  padding: 12px;
-  border-radius: 8px;
-  gap: 3px;
-  position: fixed;
-  top: 40px;
-  right: 40px;
-  z-index: 101;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
-}
-
-
-@media (max-width: 768px) {
-  #header {
-    padding: 16px !important;
-    background: rgba(30, 30, 33, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  #header img {
-    height: 32px !important;
-    padding: 6px !important;
-  }
-
-  .menu-toggle {
-    display: flex !important;
-    top: 16px;
-    right: 16px;
-  }
-
-  nav {
-    display: none !important;
-    position: fixed !important;
-    top: 70px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
-    max-height: calc(100vh - 100px) !important;
-    background: rgba(13, 13, 14, 0.95) !important;
-    padding: 24px !important;
-    flex-direction: column !important;
-    overflow-y: auto !important;
-    z-index: 99 !important;
-  }
-
-  nav.open {
-    display: flex !important;
-  }
-
-  #hero {
-    min-height: 80vh;
-    padding: 40px 20px 40px;
-    margin-top: 60px !important;
-  }
-
-  #about .horizontal {
-    flex-direction: column !important;
-  }
-
-  #about .stats {
-    width: 100% !important;
-    max-width: none !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-    margin-top: 24px !important;
-  }
-
-  #about .stats div {
-    width: 100% !important;
-    min-width: auto !important;
-    padding: 10px 16px !important;
-  }
-
-  #profile_image {
-    width: 100% !important;
-    max-width: none !important;
-  }
-}
-
-
-#header {
-  z-index: 100;
-}
-
-nav {
-  z-index: 100;
-}
-
-.menu-toggle {
-  z-index: 101;
-}
-</style>
-
-
+  <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
-<body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZ9XZMFL"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div class="particles" id="particles"></div>
-    <div id="header">
-      <a href="index-he.html"><img src="ma_logo.svg" alt="Automations by Meir" width="196" height="64" /></a>
-      <nav>
-        <ul>
-          <li><a href="index-he.html#services">שירותים</a></li>
-          <li><a href="index-he.html#projects">פרויקטים</a></li>
-          <li class="dropdown"><a href="#">הדגמות</a>
-            <ul class="dropdown-menu">
-              <li><a href="showcase2.html">Business Analytics System</a></li>
-              <li><a href="showcase-job-post-pro.html">Job Post Pro</a></li>
-            </ul>
-          </li>
-          <li><a href="why-automation-he.html">למה אוטומציה</a></li>
-          <li><a href="index-he.html#contact">צור קשר</a></li>
-        </ul>
-        <ul>
-          <li><a href="automation-playground.html">נסו בעצמכם</a></li>
-          <li><a href="payment.html">תשלומים</a></li>
-          <li><a href="index.html">EN</a></li>
-        </ul>
+
+<body id="top">
+
+  <!-- ── סרגל עליון קומפקטי וארכיטקטוני ── -->
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="#services">יכולות</a>
+      <a href="#about">אודות ותהליך</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── מגירת ניווט נגללת ── -->
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">ניווט ראשי</div>
+              <ul class="drawer-links">
+                <li><a href="/he/showcases.html">תיקי עבודות (Showcases) <span>←</span></a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים (Plans) <span>←</span></a></li>
+                <li><a href="#services">תחומי התמחות <span>←</span></a></li>
+                <li><a href="#about">אודות ותהליך עבודה <span>←</span></a></li>
+                <li><a href="#contact">תיאום שיחת היכרות <span>←</span></a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="drawer-group-label">כלים ועמודי המשך</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/automation-playground.html">סביבת ההתנסות (Playground)</a></li>
+                <li><a href="/he/why-automation.html">למה אוטומציה (ROI)</a></li>
+                <li><a href="/blog">בלוג ומאמרים</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;" dir="ltr">WhatsApp · +972-54-463-9636 ↗</a>
+          <span>ליווי ופיתוח ישיר · הצעת מחיר קבועה מראש</span>
+        </div>
       </nav>
     </div>
-    <section class="hero">
-        <div class="wave-net"><canvas id="waveCanvas"></canvas></div>
-        <div class="hero-content">
-            <h1>הפכו את העסק שלכם לחכם ויעיל יותר עם אוטומציה</h1>
-            <p class="hero-subtitle">פתרונות מותאמים אישית עם Google Apps Script ו-Firebase</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="cta-button">התחילו פרויקט</a>
-            </div>
+  </dialog>
+
+  <main>
+
+    <!-- ── 1. Hero ממוקד ומדויק ── -->
+    <section class="hero-section" id="hero">
+      <div id="hero-canvas-container" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="eyebrow">ארכיטקטורת AI ואוטומציה עסקית</div>
+        <h1 class="hero-title">אוטומציה שמחזירה לצוות שלכם את השעות שלו.</h1>
+        <p class="hero-subtitle">
+          סוכני AI, חיבורי מערכות וצינורות נתונים בהתאמה אישית — בתכנון ובנייה ישירה של ארכיטקט בכיר אחד, במחיר קבוע וידוע מראש.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">
+            תיאום שיחת ייעוץ חינם
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+
+          <button type="button" class="btn-intro" data-open-intro>
+            <span class="intro-thumb" style="background:linear-gradient(135deg, rgba(52,177,255,0.22), rgba(114,255,163,0.22));display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#72FFA3" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+            </span>
+            <span>צפו בסרטון ההיכרות</span>
+            <span class="intro-duration">2:45 דק׳</span>
+          </button>
         </div>
+      </div>
+
+      <div class="scroll-rail" aria-hidden="true"><span>גללו</span></div>
     </section>
-    <section class="playground-section" style="padding: 3rem 2rem; background: linear-gradient(135deg, rgba(66, 133, 244, 0.1) 0%, rgba(52, 168, 83, 0.1) 100%);">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #4285F4 0%, #34A853 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                חוו אוטומציה בפעולה
-            </h2>
-            <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-                נסו את סביבת האוטומציה האינטראקטיבית שלנו ובנו תהליך עבודה משלכם על ידי חיבור שירותי Google וכלי AI
-            </p>
-            <a href="automation-playground.html" class="cta-button" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
-                פתחו את סביבת האוטומציה ←
+
+    <!-- ── 2. פרויקטים נבחרים (בהשראת ה-WORKS של Dooble) ── -->
+    <section class="section section-surface works-section" id="projects" aria-labelledby="works-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">פרויקטים נבחרים</div>
+          <h2 class="section-title" id="works-heading">מערכות חיות שמייצרות חיסכון מדיד</h2>
+        </div>
+        <div class="carousel-controls" aria-label="דפדוף בפרויקטים">
+          <a href="/he/showcases.html" class="text-link" style="margin-inline-end:8px;">לכל תיקי העבודות ←</a>
+          <button type="button" class="carousel-btn" id="works-prev" aria-label="הפרויקט הקודם">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="carousel-btn" id="works-next" aria-label="הפרויקט הבא">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="works-track" id="works-track">
+        <a href="/he/showcase-fbs-erp-automation.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_fbs_realistic.jpg" alt="מערך AI ו-ERP אוטונומי עבור FBS Fahnen" width="1280" height="800" fetchpriority="high">
+            <span class="work-kpi-pill">פחות מ-30 שניות להצעה</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">AI &amp; ERP · תעשייה וייצור B2B</span>
+            <h3 class="work-title">מערך הצעות מחיר ו-ERP אוטונומי (FBS Fahnen)</h3>
+            <p class="work-desc">3 מנועי AI שמפענחים פניות והזמנות רכש ב-PDF, מחשבים תמחור ושילוח ומפיקים מסמכי Easybill ופולואפ אוטומטי.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-power-automate.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_onboarding_realistic.jpg" alt="מערכת קליטת סטודנטים אוטומטית" width="1280" height="800" loading="lazy">
+            <span class="work-kpi-pill">80% חיסכון בזמן קליטה</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">אוטומציית תהליכים · חינוך והכשרה</span>
+            <h3 class="work-title">אונבורדינג אוטומטי מקצה לקצה</h3>
+            <p class="work-desc">חיבור חמש פלטפורמות נפרדות לתהליך אוטומטי אחד שהחליף שבוע שלם של מיילים והזנת נתונים ידנית.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-retail-data-platform.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_retail_realistic.jpg" alt="פלטפורמת נתונים לקמעונאות" width="1280" height="800" loading="lazy">
+            <span class="work-kpi-pill">100% מיפוי בזמן אמת</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">הנדסת נתונים · E-Commerce</span>
+            <h3 class="work-title">פלטפורמת מודיעין נתוני ספקים</h3>
+            <p class="work-desc">קליטה אוטומטית של קטלוגים מריבוי ספקים ונרמול חכם מבוסס AI בענן בזמן אמת.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-job-post-pro.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_brief_realistic.jpg" alt="מערכת יצירת בריפים מבוססת AI" width="1280" height="800" fetchpriority="low" loading="lazy">
+            <span class="work-kpi-pill">פחות מ-60 שנ׳ · 169 שדות</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">מערכות LLM · סוכנויות פרסום</span>
+            <h3 class="work-title">מחולל בריפים אוטומטי ב-AI</h3>
+            <p class="work-desc">הופך מידע גולמי משיחת לקוח למסמך בריף מלוטש ומוכן להגשה בתוך שניות בודדות.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase2.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_analytics_realistic.jpg" alt="דשבורד אנליטיקס ניהולי" width="1280" height="800" fetchpriority="low" loading="lazy">
+            <span class="work-kpi-pill">50+ דוחות חיים</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">BI ניהולי · חברות טכנולוגיה</span>
+            <h3 class="work-title">מרכז שליטה ואנליטיקס ארגוני</h3>
+            <p class="work-desc">איחוד נתוני CRM, פרסום וגבייה למסך הנהלה אחד שמתעדכן אוטומטית בזמן אמת.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── 3. פס לקוחות נקי ומונוכרומטי ── -->
+    <section class="clients-strip" id="trusted-by" aria-label="לקוחות בארץ ובעולם">
+      <div class="clients-label">בין לקוחותינו</div>
+      <div class="clients-marquee">
+        <div class="clients-track">
+          <div class="clients-set">
+            <a class="client-mark" href="https://fbs-fahnen.com/" target="_blank" rel="noopener"><img src="/logos/clients/fbsfahnen.png" alt="FBS Fahnen GmbH"></a>
+            <a class="client-mark" href="https://www.hatfieldwickeducation.co.uk/" target="_blank" rel="noopener"><img src="/logos/clients/hatfieldwick.png" alt="Hatfield Wick Education"></a>
+            <a class="client-mark" href="https://www.profitforge.ai/" target="_blank" rel="noopener"><img src="/logos/clients/profitforge.webp" alt=""><span>ProfitForge</span></a>
+            <a class="client-mark" href="https://petach.ai/" target="_blank" rel="noopener"><img src="/logos/clients/petach.png" alt=""><span>Petach.ai</span></a>
+            <a class="client-mark" href="https://crownsensor.com/" target="_blank" rel="noopener"><img src="/logos/clients/crownsensor.png" alt="Crown EAS"></a>
+            <a class="client-mark" href="https://www.ayra.app/" target="_blank" rel="noopener"><img src="/logos/clients/ayra.png" alt=""><span>Ayra</span></a>
+            <a class="client-mark" href="https://rickyrescue.com/" target="_blank" rel="noopener"><img src="/logos/clients/rickyrescue.png" alt="Ricky Rescue"></a>
+            <a class="client-mark" href="https://www.sarandimfg.com/" target="_blank" rel="noopener"><img src="/logos/clients/sarandimfg.png" alt="Sarandi Manufacturing"></a>
+          </div>
+          <div class="clients-set" aria-hidden="true">
+            <a class="client-mark" href="https://fbs-fahnen.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/fbsfahnen.png" alt=""></a>
+            <a class="client-mark" href="https://www.hatfieldwickeducation.co.uk/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/hatfieldwick.png" alt=""></a>
+            <a class="client-mark" href="https://www.profitforge.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/profitforge.webp" alt=""><span>ProfitForge</span></a>
+            <a class="client-mark" href="https://petach.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/petach.png" alt=""><span>Petach.ai</span></a>
+            <a class="client-mark" href="https://crownsensor.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/crownsensor.png" alt=""></a>
+            <a class="client-mark" href="https://www.ayra.app/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/ayra.png" alt=""><span>Ayra</span></a>
+            <a class="client-mark" href="https://rickyrescue.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/rickyrescue.png" alt=""></a>
+            <a class="client-mark" href="https://www.sarandimfg.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/sarandimfg.png" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. גריד יכולות אינטראקטיבי בן 4 עמודות ── -->
+    <section class="section" id="services" aria-labelledby="capabilities-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">יכולות ליבה</div>
+          <h2 class="section-title" id="capabilities-heading">מערכות שנבנות סביב איך שהעסק שלכם באמת עובד</h2>
+        </div>
+      </div>
+
+      <div class="capabilities-grid" id="capabilities-grid">
+        <article class="cap-card is-active" tabindex="0">
+          <div>
+            <div class="cap-num">01</div>
+            <h3 class="cap-title">סוכני AI ותהליכי LLM</h3>
+            <p class="cap-detail">הטמעת מודלים של OpenAI, Gemini ו-Claude ישירות בתוך כלי העבודה היומיומיים — לפענוח מיילים, מסמכי PDF וקבלת החלטות חכמה.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">OpenAI · Gemini · Claude</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">02</div>
+            <h3 class="cap-title">אוטומציה ואינטגרציית API</h3>
+            <p class="cap-detail">חיבור חלק בין Google Workspace, Microsoft 365, מערכות CRM ו-ERP לצינור עבודה יציב, מנוטר וללא העתק-הדבק ידני.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">Apps Script · Power Automate · REST</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15M15.5 7.5L13 15M9 6h6"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">03</div>
+            <h3 class="cap-title">דשבורדים ובינה עסקית חיה</h3>
+            <p class="cap-detail">הפיכת גיליונות מפוזרים, נתוני שיווק ותזרים לממשק ניהולי מהיר וברור שמתעדכן אוטומטית בזמן אמת.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">Firebase · BigQuery · Sheets</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">04</div>
+            <h3 class="cap-title">הפקת מסמכים ופורטלים</h3>
+            <p class="cap-detail">יצירה אוטומטית של הצעות מחיר, דוחות PDF מעוצבים ופורטלי לקוחות Full-Stack — בבעלות מלאה שלכם על קוד המקור.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">PDF אוטומטי · פורטלים מותאמים</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 5. מטריצת מגזרים 2×2 + המלצות נבחרות ── -->
+    <section class="section section-surface" id="industries" aria-labelledby="sectors-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">עם מי אנחנו עובדים</div>
+          <h2 class="section-title" id="sectors-heading">מותאם לצוותים רזים שמנהלים אופרציה מורכבת</h2>
+        </div>
+      </div>
+
+      <div class="sectors-matrix">
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">תעשייה, סחר ו-B2B</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">תמחור הצעות מחיר אוטונומי, קריאת הזמנות רכש מ-PDF, סנכרון מלאי ספקים והפקת תעודות משלוח וחשבוניות ב-ERP.</p>
+        </div>
+
+        <div class="sector-cell featured-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">סטארטאפים וחברות SaaS</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">כלי תפעול פנימיים, אינטגרציות API וצינורות נתונים שמאפשרים לצוות הפיתוח להתמקד במוצר הליבה במקום באדמיניסטרציה.</p>
+        </div>
+
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">סוכנויות ופירמות ייעוץ</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">יצירת בריפים והצעות מחיר בשניות, קליטת לקוחות אוטומטית ודוחות ביצועים חיים שחוסכים שעות של עבודה שבועית.</p>
+        </div>
+
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">פיננסים, חינוך ושירותי בריאות</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">דיווחי נוכחות ובקרה אוטומטיים, התאמות פיננסיות, קליטת תלמידים ומטופלים ואפס טעויות אנוש.</p>
+        </div>
+      </div>
+
+      <div class="quotes-row" aria-label="המלצות לקוחות">
+        <blockquote class="quote-card">
+          <p class="quote-text">״הבינו בדיוק מה אנחנו צריכים ובנו את המערכת עם מחשבה הנדסית קדימה — בתוך ימים ספורים.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/profitforge.webp" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">ProfitForge</div>
+              <div class="quote-role">פלטפורמת דאטה ו-AI · ארה״ב</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="quote-card">
+          <p class="quote-text">״מקצועיות, ירידה לפרטים והבנה עמוקה של אוטומציה בכל שלב. מאיר התעלה על הציפיות שלנו לאורך כל הדרך.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/hatfieldwick.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">Hatfield Wick Education</div>
+              <div class="quote-role">אוטומציה רב-מערכתית · בריטניה</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="quote-card">
+          <p class="quote-text">״הזמינות ואיכות הפיתוח בשלב הראשון הפכו את העבודה המשותפת לשותפות ארוכת טווח בכל פרויקט אוטומציה שלנו.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/petach.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">Petach.ai</div>
+              <div class="quote-role">מערכות AI · ארה״ב</div>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ── 6. חלוקה אסימטרית 50/50: אודות + תהליך ב-3 שלבים ── -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="split-section">
+        <div class="about-panel">
+          <div class="eyebrow">אודות ABM</div>
+          <div class="founder-row">
+            <picture>
+              <source srcset="/logos/profile.webp" type="image/webp">
+              <img src="/profile.jpeg" alt="מאיר הורביץ" class="founder-avatar" width="76" height="76" loading="lazy">
+            </picture>
+            <div>
+              <h2 class="founder-name" id="about-heading">מאיר הורביץ</h2>
+              <div class="founder-title">מייסד וארכיטקט אוטומציה ו-AI ראשי</div>
+              <a href="https://www.linkedin.com/in/meir-horwitz-81972189/" target="_blank" rel="noopener" class="founder-linkedin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                פרופיל LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="about-bio">
+            עם יותר מ-8 שנות ניסיון בארכיטקטורת אוטומציה, מערכות AI ופיתוח ענן, אני מלווה ומפתח ישירות מול מנכ״לים ומנהלי תפעול — בלי מתווכים, בלי הפתעות של שעות נוספות, ועם בעלות מלאה שלכם על כל שורת קוד.
+          </p>
+
+          <div class="metrics-bar">
+            <div class="metric-item"><strong>8+</strong><span>שנות ניסיון</span></div>
+            <div class="metric-item"><strong>50+</strong><span>מערכות חיות</span></div>
+            <div class="metric-item"><strong>100%</strong><span>בעלות על הקוד</span></div>
+            <div class="metric-item"><strong>קבוע</strong><span>תמחור מראש</span></div>
+          </div>
+        </div>
+
+        <div id="how-we-work">
+          <div class="eyebrow">תהליך העבודה</div>
+          <h2 class="section-title" style="margin-bottom: 24px;">מצוואר בקבוק למערכת עובדת בשלושה צעדים</h2>
+
+          <div class="process-list">
+            <div class="process-item">
+              <span class="process-step-num">01</span>
+              <div>
+                <h3>שיחת אפיון והיכרות חינם (30 דק׳)</h3>
+                <p>ממפים יחד את התהליך הנוכחי, מזהים איפה מסתתר החיסכון הגדול ביותר ומגדירים איך נראית הצלחה — ללא התחייבות.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-step-num">02</span>
+              <div>
+                <h3>תוכנית ארכיטקטורה והצעת מחיר סגורה</h3>
+                <p>בתוך 2–3 ימי עסקים תקבלו מסמך אפיון ברור, תרשים מערכות, לוח זמנים ומחיר פיקס לפני שנכתבת שורת קוד אחת.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-step-num">03</span>
+              <div>
+                <h3>פיתוח שקוף ומסירה מלאה</h3>
+                <p>עדכוני וידאו ב-Loom עם התקדמות הפיתוח, בדיקות משותפות בזמן אמת, תיעוד מלא וזמינות ישירה בוואטסאפ ובמייל.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-links">
+            <a href="/he/plans.html" class="text-link">לתוכניות ומחירים ←</a>
+            <a href="/he/showcases.html" class="text-link">לכל תיקי העבודות ←</a>
+            <a href="/automation-playground.html" class="text-link">התנסו בסימולטור האוטומציה ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. שאלות נפוצות (Accordion נגיש ותמציתי) ── -->
+    <section class="section section-surface" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-layout">
+        <div>
+          <div class="eyebrow">שאלות נפוצות</div>
+          <h2 class="section-title" id="faq-heading">כל מה שחשוב לדעת מראש</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>האם נצטרך להחליף את המערכות שהצוות כבר עובד איתן?</summary>
+            <p class="faq-answer">לא. האוטומציות נבנות בדיוק מעל הכלים הקיימים שלכם — Google Workspace, Microsoft 365, Monday.com, Slack, Easybill או ה-CRM שלכם — ומחברות ביניהם בצורה חלקה.</p>
+          </details>
+          <details>
+            <summary>למה פיתוח מותאם במקום חיבור פשוט ב-Zapier או Make?</summary>
+            <p class="faq-answer">לתהליך דו-שלבי פשוט — כלים מוכנים מספיקים בהחלט. אנחנו נכנסים לתמונה כשיש לוגיקה עסקית מורכבת, מסמכי PDF, נפחי מידע גבוהים או מקרי קצה שדורשים מערכת ענן יציבה בבעלותכם וללא עלות חודשית מתנפחת לכל פעולה.</p>
+          </details>
+          <details>
+            <summary>מה סדר הגודל של העלויות?</summary>
+            <p class="faq-answer">אוטומציות ממוקדות (QuickWin) מתחילות ב-$300, ומערכות רב-שלביות נעות לרוב בין $900 ל-$5,000. כל פרויקט מתומחר מראש במחיר קבוע וסגור.</p>
+          </details>
+          <details>
+            <summary>מה קורה אחרי ההשקה אם נדרשות התאמות?</summary>
+            <p class="faq-answer">כל מסירה כוללת 14 ימי אחריות מלאה לתיקונים והתאמות לפי האפיון ללא עלות, לצד אפשרות לליווי שוטף וניטור פרואקטיבי בזמינות ישירה.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. יצירת קשר ותיאום פגישה חי ── -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">בואו נדבר</div>
+          <h2 class="section-title" id="contact-heading">יש לכם תהליך ידני שגוזל זמן? בואו נמפה אותו.</h2>
+          <div class="contact-direct">
+            <p style="margin:0;">תאמו שיחת וידאו קצרה של 30 דקות ישירות מהיומן, שלחו הודעה בוואטסאפ או השאירו פנייה קצרה ואחזור אליכם תוך יום עסקים אחד.</p>
+            <div>מייל ישיר: <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a></div>
+            <a href="https://wa.me/972544639636?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94" target="_blank" rel="noopener noreferrer" class="contact-wa-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15s-.78.97-.96 1.17-.35.22-.65.07a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.07c-.17-.3 0-.46.13-.6s.3-.36.44-.53.15-.3.22-.5.04-.37-.02-.52-.68-1.64-.93-2.24c-.24-.59-.49-.51-.68-.52H8c-.2 0-.5.07-.77.37S6 8.3 6 9.5c0 1.2.87 2.36 1 2.53s1.72 2.63 4.17 3.69c.58.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.66-1.16s.21-1.06.15-1.16-.23-.21-.53-.36z"/><path d="M12 2a10 10 0 0 0-8.67 14.95L2 22l5.2-1.36A10 10 0 1 0 12 2zm0 18.46a8.46 8.46 0 0 1-4.3-1.18l-.3-.18-3.15.82.84-3.07-.2-.31A8.46 8.46 0 1 1 12 20.46z"/></svg>
+              <span>שיחה בוואטסאפ · <span dir="ltr">+972-54-463-9636</span></span>
             </a>
+          </div>
         </div>
-    </section>
-    <section class="services" id="services">
-        <div class="container">
-            <h2 class="section-title">מה אני בונה</h2>
-            <div class="platforms">
-                <h3 class="platforms-title">המערכות שאיתן אנחנו בונים אוטומציות</h3>
-                <div class="platform-logos">
-                    <img src="logos/googleappsscript.svg" alt="Google Apps Script" title="Extend Google Workspace with custom scripts">
-                    <img src="logos/firebase.svg" alt="Firebase" title="Backend services and hosting">
-                    <img src="logos/openai.svg" alt="OpenAI" title="Advanced language model APIs">
-                    <img src="logos/claude.svg" alt="Claude" title="Anthropic's powerful AI assistant">
-                    <img src="logos/googlegemini.svg" alt="Gemini" title="Google's multimodal AI platform">
-                    <img src="logos/grok.svg" alt="Grok" title="Real-time AI from xAI">
+
+        <div class="contact-card">
+          <form id="projectForm" action="/api/schedule/book" method="POST" aria-labelledby="contact-heading" novalidate>
+            <div id="step1" class="form-step">
+              <div class="field-row">
+                <div class="field">
+                  <label for="name">שם מלא <span aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required autocomplete="name" enterkeyhint="next" data-error="name-error">
+                  <div id="name-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נא להזין שם מלא.</div>
                 </div>
+
+                <div class="field">
+                  <label for="email">אימייל עסקי <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-error="email-error">
+                  <div id="email-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נא להזין כתובת אימייל תקינה.</div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="details">איזה תהליך תרצו להפוך לאוטומטי? <span aria-hidden="true">*</span></label>
+                <textarea id="details" name="details" required data-error="details-error"></textarea>
+                <div id="details-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נשמח למשפט או שניים על האתגר הנוכחי.</div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="toStep2" class="btn-primary" style="flex:1.2;">
+                  בחירת מועד לשיחת 30 דק׳ ←
+                </button>
+                <button type="button" id="sendMessageBtn" class="btn-secondary" style="flex:0.8;">
+                  שליחת הודעה בלבד
+                </button>
+              </div>
             </div>
-            <div class="services-grid">
-                <a href="services/ai-powered-systems.html" class="service-card">
-                    <h3 class="service-title">מערכות מבוססות AI</h3>
-                    <p class="service-description">סוכני AI מותאמים אישית, אינטגרציות LLM ומערכות אוטומציה חכמות שמבינות ומתאימות את עצמן לצרכים העסקיים שלכם.</p>
-                </a>
-                <a href="services/data-dashboards.html" class="service-card">
-                    <h3 class="service-title">דשבורדים וניתוח נתונים</h3>
-                    <p class="service-description">דשבורדים אינטראקטיביים שהופכים נתונים מורכבים לתובנות עסקיות ברורות עם ויזואליזציות מרשימות.</p>
-                </a>
-                <a href="services/process-automation.html" class="service-card">
-                    <h3 class="service-title">אוטומציה של תהליכים</h3>
-                    <p class="service-description">ייעול תהליכי עבודה עם אוטומציה מותאמת אישית למיילים, דוחות, עיבוד נתונים ותהליכים עסקיים מורכבים.</p>
-                </a>
-                <a href="services/api-integration.html" class="service-card">
-                    <h3 class="service-title">אינטגרציית API</h3>
-                    <p class="service-description">חיבור חלק בין פלטפורמות, מודלי שפה ושירותים שונים ליצירת פתרונות משולבים ועוצמתיים.</p>
-                </a>
-                <a href="services/document-generation.html" class="service-card">
-                    <h3 class="service-title">יצירת מסמכים</h3>
-                    <p class="service-description">מערכות ליצירת קבצי PDF דינמיים עם פרמטרים מותאמים אישית, גרפיקה ועיצובים מקצועיים.</p>
-                </a>
-                <a href="services/web-development.html" class="service-card">
-                    <h3 class="service-title">פיתוח אתרים</h3>
-                    <p class="service-description">יישומי רשת Full-stack עם ממשקים מודרניים ואוטומציה חזקה בצד השרת.</p>
-                </a>
+
+            <div id="step2" class="form-step" hidden>
+              <h3 id="step2-heading" tabindex="-1" style="margin:0 0 6px;font-size:1.25rem;font-weight:500;">בחרו מועד נוח לשיחה</h3>
+              <p style="margin:0;font-size:0.85rem;color:var(--text-muted);">השעות מוצגות לפי אזור הזמן המקומי שלכם.</p>
+              <div id="slotsLoader" class="loader" hidden></div>
+              <div id="timeSlots"></div>
+              <div class="form-actions" style="margin-top:20px;">
+                <button type="button" id="toStep1" class="btn-secondary">חזרה</button>
+                <button type="submit" id="submitBtn" class="btn-primary" style="flex:1;">אישור ותיאום שיחה</button>
+              </div>
             </div>
+          </form>
+
+          <div id="form-message" role="status"></div>
         </div>
+      </div>
     </section>
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">פרויקטים נבחרים</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">מערכת ליצירת בריפים עם AI</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">Google Apps Script</span>
-                            <span class="tech-tag">OpenAI API</span>
-                            <span class="tech-tag">Firebase</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">מערכת חכמה המייצרת בריפים מקיפים למכירות באמצעות AI, מייעלת את תהליך המכירה ומשפרת את יחסי ההמרה.</p>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">מעקב אחר עסקאות קריפטו</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">Google Sheets</span>
-                            <span class="tech-tag">Multiple APIs</span>
-                            <span class="tech-tag">Real-time Data</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">מערכת מעקב מתקדמת המשלבת מספר ממשקי API של מטבעות קריפטוגרפיים עם Google Sheets לניהול וניתוח תיקי השקעות בזמן אמת.</p>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">מערכת בדיקת ממליצים אוטומטית</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">Email Automation</span>
-                            <span class="tech-tag">Workflow Management</span>
-                            <span class="tech-tag">GAS</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">אוטומציה מלאה של תהליך בדיקת הממליצים, כולל רצפי דוא"ל חכמים ומעקב אחר תגובות.</p>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">
-                            <a href="https://www.trendingtechdaily.com/" target="_blank" class="project-logo-text">
-                                TrendingTech Daily
-                            </a>
-                        </h3>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">אתר חדשות טכנולוגיה יומי המספק תובנות על טכנולוגיות מתפתחות.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="our-sites" id="our-sites" style="padding: 60px 0;">
-        <div class="container">
-            <h2 class="section-title">האתרים שלנו</h2>
-            <div class="sites-grid" style="display: flex; gap: 40px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 40px;">
-                <a href="https://trendingtechdaily.com" target="_blank" style="display: flex; justify-content: center; align-items: center; padding: 20px; background: #161616; border-radius: 12px; border: 1px solid #333333; transition: transform .3s, border-color .3s; width: 250px; height: 100px; text-decoration: none;">
-                    <img src="logos/trendingtechdaily_logo.png" alt="TrendingTechDaily" style="max-width: 100%; max-height: 60px;">
-                </a>
-                <a href="https://shosho.ai" target="_blank" style="display: flex; justify-content: center; align-items: center; padding: 20px; background: #161616; border-radius: 12px; border: 1px solid #333333; transition: transform .3s, border-color .3s; width: 250px; height: 100px; text-decoration: none;">
-                    <img src="logos/shosho_logo.png" alt="Shosho" style="max-width: 100%; max-height: 60px;">
-                </a>
-                <a href="http://www.dream-analytics.com" target="_blank" style="display: flex; justify-content: center; align-items: center; padding: 20px; background: #161616; border-radius: 12px; border: 1px solid #333333; transition: transform .3s, border-color .3s; width: 250px; height: 100px; text-decoration: none;">
-                    <span style="font-size: 32px; margin-left: 12px;">🌙</span>
-                    <span style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: bold; font-style: italic; color: #E0E7FF; letter-spacing: -0.5px;">Dream Analytics</span>
-                </a>
-            </div>
-        </div>
-    </section>
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">אודות מאיר
-                <a href="https://www.linkedin.com/in/meir-horwitz-81972189/" target="_blank">
-                    <img src="logos/linkedin.svg" alt="LinkedIn" class="linkedin-logo">
-                </a>
-            </h2>
-            <div class="about-content">
-                <div class="about-header">
-                    <div class="profile-photo">
-                        <img src="logos/profilepicture.svg" alt="Meir" />
-                    </div>
-                    <div>
-                        <p class="about-text">
-                            עם ניסיון של מעל 8 שנים באוטומציה ופיתוח, אני בונה פתרונות מותאמים אישית שמשלבים בינה מלאכותית ומשנים את אופן הפעולה של עסקים. המומחיות שלי ב-Google Apps Script, Firebase, טכנולוגיות ווב מודרניות ותהליכי AI מאפשרת לי להתמודד עם האתגרים המורכבים ביותר.
-                        </p>
-                        <a href="about-me-he.html" class="read-more">קראו עוד</a>
-                    </div>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">8+</div>
-                        <div class="stat-label">שנות ניסיון</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">פרויקטים שהושלמו</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">שביעות רצון לקוחות</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">אמינות המערכת</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">בואו נבנה משהו מדהים</h2>
-            <div class="contact-form">
-                <form id="projectForm">
-                    <div id="step1" class="form-step active">
-                        <div class="form-group">
-                            <label for="name">שם מלא</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">כתובת אימייל</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="details">ספרו לי על הפרויקט שלכם</label>
-                            <textarea id="details" name="details" required></textarea>
-                        </div>
-                        <button type="button" id="toStep2" class="cta-button">הבא: קביעת פגישה</button>
-                    </div>
-                    <div id="step2" class="form-step">
-                        <h3>בחרו מועד לפגישת ייעוץ של 30 דקות</h3>
-                        <p style="color: var(--light); margin-bottom: 1rem;">כל הזמנים מוצגים באזור הזמן המקומי שלך.</p>
-                        <div id="slotsLoader" class="loader" style="display: none;"></div>
-                          <div id="timeSlots"></div>
-                        <div id="formButtons" style="margin-top: 2rem; display: none; gap: 1rem; justify-content: center;">
-                            <button type="button" id="toStep1" class="cta-secondary">חזור</button>
-                            <button type="submit" id="submitBtn" class="cta-button">שליחה וקביעת פגישה</button>
-                        </div>
-                    </div>
-                </form>
-                <div id="form-message"></div>
-            </div>
-        </div>
-    </section>
-    <footer>
-        <p>&copy; 2025 Automation by Meir. כל הזכויות שמורות.</p>
-    </footer>
-    <script type="module">
-        const isLocalhost = ["localhost", "127.0.0.1", "[::1]"]
-            .map((host) => host.toLowerCase())
-            .includes(window.location.hostname.toLowerCase());
-        const SCHEDULE_ENDPOINTS = isLocalhost
-          ? ["/api/schedule"]
-          : [
-              "/api/schedule",
-              "https://us-central1-automationbymeir.cloudfunctions.net/schedule",
-            ];
 
-        function cloneRequestOptions(options = {}) {
-            const cloned = { ...options };
-            cloned.headers = { Accept: "application/json", ...(options.headers ?? {}) };
-            return cloned;
-        }
+  </main>
 
-        async function requestSchedule(path, options = {}) {
-            let lastError;
-            for (const baseUrl of SCHEDULE_ENDPOINTS) {
-                try {
-                    const response = await fetch(`${baseUrl}${path}`, cloneRequestOptions(options));
-                    const bodyText = await response.text();
-                    const contentType = response.headers.get("content-type") ?? "";
+  <!-- ── פוטר ארכיטקטוני נקי ── -->
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="#top" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
 
-                    if (!contentType.toLowerCase().includes("application/json")) {
-                        lastError = new Error(
-                            `Unexpected ${contentType || "unknown"} response from ${baseUrl}${path} (${response.status})`
-                        );
-                        console.warn(`Schedule request failed via ${baseUrl}`, {
-                            status: response.status,
-                            statusText: response.statusText,
-                            contentType,
-                            preview: bodyText.slice(0, 200),
-                        });
-                        continue;
-                    }
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="#services">יכולות</a>
+        <a href="/he/why-automation.html">למה אוטומציה</a>
+        <a href="/automation-playground.html">סימולטור</a>
+        <a href="/blog">בלוג</a>
+        <a href="/" lang="en">English</a>
+      </nav>
 
-                    let data;
-                    try {
-                        data = JSON.parse(bodyText);
-                    } catch (parseError) {
-                        lastError = parseError;
-                        console.warn(`Schedule request returned invalid JSON via ${baseUrl}`, parseError);
-                        continue;
-                    }
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
 
-                    if (!response.ok || !data?.success) {
-                        lastError = new Error(data?.error || `Request failed with status ${response.status}`);
-                        console.warn(`Schedule request failed via ${baseUrl}`, lastError);
-                        continue;
-                    }
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
 
-                    return data;
-                } catch (error) {
-                    lastError = error;
-                    console.warn(`Schedule request error via ${baseUrl}`, error);
-                }
-            }
+  <!-- ── מודאל סרטון היכרות חלק וללא קפיצות (<dialog closedby="any">) ── -->
+  <dialog id="intro-video-dialog" class="video-dialog" closedby="any" aria-labelledby="intro-video-title">
+    <div class="video-dialog-bar">
+      <h2 id="intro-video-title" class="video-dialog-title">
+        <img src="/abm_logo.svg" alt="" class="abm-brand-img" style="height:22px;width:auto;">
+        <span>היכרות — מאיר הורביץ</span>
+      </h2>
+      <button type="button" id="intro-video-close" class="video-dialog-close" aria-label="סגירת וידאו">✕</button>
+    </div>
+    <div class="video-player-wrap">
+      <video id="intro-video-player" controls preload="metadata" playsinline poster="/abm-intro-poster.jpg">
+        <source src="/abm-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </dialog>
 
-            throw lastError ?? new Error('Unable to reach the scheduling service.');
-        }
-        const step1 = document.getElementById('step1');
-        const step2 = document.getElementById('step2');
-        const toStep2Btn = document.getElementById('toStep2');
-        const toStep1Btn = document.getElementById('toStep1');
-        const form = document.getElementById('projectForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const formButtons = document.getElementById('formButtons');
-        const slotsLoader = document.getElementById('slotsLoader');
-        const timeSlotsContainer = document.getElementById('timeSlots');
-        const formMessage = document.getElementById('form-message');
-        let selectedSlot = null;
-        toStep2Btn.addEventListener('click', () => {
-            if (form.checkValidity()) {
-                step1.classList.remove('active');
-                step2.classList.add('active');
-                formButtons.style.display = 'none';
-                submitBtn.style.display = '';
-                fetchAvailableSlots();
-            } else {
-                form.reportValidity();
-            }
-        });
-        toStep1Btn.addEventListener('click', () => {
-            step2.classList.remove('active');
-            step1.classList.add('active');
-            formButtons.style.display = 'none';
-        });
-        async function fetchAvailableSlots() {
-            slotsLoader.style.display = 'block';
-            timeSlotsContainer.innerHTML = '';
-            formButtons.style.display = 'none';
-            try {
-                const data = await requestSchedule('/slots');
-                displaySlots(data.slots ?? []);
-            } catch (error) {
-                console.error('Error fetching slots:', error);
-                timeSlotsContainer.innerHTML = `<p style="color: var(--danger);">Could not load available times. Please try again later.</p>`;
-                formButtons.style.display = 'flex';
-                submitBtn.style.display = 'none';
-            } finally {
-                slotsLoader.style.display = 'none';
-            }
-        }
-        function displaySlots(slots) {
-            if (slots.length === 0) {
-                timeSlotsContainer.innerHTML = `<p style="color: var(--light);">No available slots in the next 7 days. Please check back later.</p>`;
-                formButtons.style.display = 'flex';
-                submitBtn.style.display = 'none';
-                return;
-            }
+  <!-- ── באנר עוגיות קומפקטי ── -->
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנחנו משתמשים בעוגיות אנליטיקה לשיפור חוויית הגלישה רק באישורך. <a href="/privacy-policy.html" style="color:var(--brand-mint);">מדיניות פרטיות</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">דחייה</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
+  </div>
 
-            // Group slots by day
-            const slotsByDay = {};
-            slots.forEach(slotISO => {
-                const dateObj = new Date(slotISO);
-                const dayKey = dateObj.toDateString();
-                if (!slotsByDay[dayKey]) {
-                    slotsByDay[dayKey] = [];
-                }
-                slotsByDay[dayKey].push(slotISO);
-            });
-
-            // Get the next 7 days starting from today
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const weekDays = [];
-            for (let i = 0; i < 7; i++) {
-                const day = new Date(today);
-                day.setDate(today.getDate() + i);
-                weekDays.push(day);
-            }
-
-            // Build calendar HTML
-            let calendarHTML = '<div class="weekly-calendar">';
-            
-            weekDays.forEach(day => {
-                const dayKey = day.toDateString();
-                const daySlots = slotsByDay[dayKey] || [];
-                const dayName = day.toLocaleDateString('he-IL', { weekday: 'short' });
-                const dayNumber = day.getDate();
-                const monthName = day.toLocaleDateString('he-IL', { month: 'short' });
-
-                calendarHTML += `
-                    <div class="calendar-day">
-                        <div class="calendar-day-header">
-                            <span class="calendar-day-name">${dayName}</span>
-                            <span class="calendar-day-number">${dayNumber}</span>
-                            <span class="calendar-day-name" style="font-size: 0.7rem; margin-top: 0.25rem;">${monthName}</span>
-                        </div>
-                        <div class="calendar-time-slots">
-                            ${daySlots.length > 0 
-                                ? daySlots.map(slotISO => {
-                                    const dateObj = new Date(slotISO);
-                                    const time = dateObj.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
-                                    return `<button type="button" class="time-slot-btn" data-value="${slotISO}">${time}</button>`;
-                                }).join('')
-                                : `<div class="calendar-empty-day">אין זמנים</div>`
-                            }
-                        </div>
-                    </div>
-                `;
-            });
-
-            calendarHTML += '</div>';
-            timeSlotsContainer.innerHTML = calendarHTML;
-            formButtons.style.display = 'flex';
-            submitBtn.style.display = 'inline-block';
-        }
-        timeSlotsContainer.addEventListener('click', (e) => {
-            const slotBtn = e.target.closest('.time-slot-btn');
-            if (slotBtn) {
-                document.querySelectorAll('.time-slot-btn').forEach(slot => slot.classList.remove('selected'));
-                slotBtn.classList.add('selected');
-                selectedSlot = slotBtn.dataset.value;
-            }
-        });
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!selectedSlot) {
-                alert('נא לבחור שעה.');
-                return;
-            }
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'קובע פגישה...';
-            const formData = new FormData(form);
-            const data = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                details: formData.get('details'),
-                dateTime: selectedSlot,
-                lang: 'he'
-            };
-            try {
-                const result = await requestSchedule('/book', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-
-                form.style.display = 'none';
-                formMessage.style.display = 'block';
-                formMessage.className = 'success';
-                formMessage.innerHTML = "<h3>תודה!</h3><p>פגישתך נקבעה. אימייל אישור נשלח אליך.</p>";
-            } catch (error) {
-                console.error('Error submitting form:', error);
-                formMessage.style.display = 'block';
-                formMessage.className = 'error';
-                formMessage.innerHTML = "<h3>שגיאה</h3><p>משהו השתבש. אנא נסה שוב או צור איתי קשר ישירות.</p>";
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'שליחה וקביעת פגישה';
-            }
-        });
-    </script>
-    <script>
-        // Wave Net Animation
-        const canvas = document.getElementById('waveCanvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        let time = 0;
-        const waveSpeed = 0.015;
-        const waveAmplitude = 40;
-        const gridPoints = [];
-
-        function initGrid() {
-            gridPoints.length = 0;
-            const horizonY = canvas.height * 0.4;
-            const rows = 25;
-            const cols = 30;
-            for (let i = 0; i < rows; i++) {
-                const row = [];
-                const depth = i / rows;
-                const y = horizonY + (canvas.height - horizonY) * Math.pow(depth, 2);
-                for (let j = 0; j < cols; j++) {
-                    const xPercent = j / (cols - 1);
-                    const perspectiveWidth = 1 - depth * 0.8;
-                    const x = canvas.width * 0.5 + (xPercent - 0.5) * canvas.width * perspectiveWidth;
-                    row.push({ x, y, originalX: x, originalY: y, depth, z: 0 });
-                }
-                gridPoints.push(row);
-            }
-        }
-        initGrid();
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            initGrid();
-        });
-
-        function drawWaveNet() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < gridPoints.length; i++) {
-                for (let j = 0; j < gridPoints[i].length; j++) {
-                    const point = gridPoints[i][j];
-                    const wavePhase = (point.originalX * 0.005 + time * 2) + (point.depth * Math.PI);
-                    const waveAmplitudeAdjusted = waveAmplitude * (1 - point.depth * 0.7);
-                    const wave = Math.sin(wavePhase) * waveAmplitudeAdjusted * 0.5;
-                    point.z = wave;
-                    point.y = point.originalY + wave;
-                }
-            }
-
-            for (let i = 0; i < gridPoints.length; i++) {
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - gridPoints[i][0].depth * 0.5)})`;
-                ctx.lineWidth = 1 * (1 - gridPoints[i][0].depth * 0.5);
-                for (let j = 0; j < gridPoints[i].length; j++) {
-                    const point = gridPoints[i][j];
-                    if (j === 0) ctx.moveTo(point.x, point.y);
-                    else ctx.lineTo(point.x, point.y);
-                }
-                ctx.stroke();
-            }
-
-            for (let j = 0; j < gridPoints[0].length; j++) {
-                ctx.beginPath();
-                for (let i = 0; i < gridPoints.length; i++) {
-                    const point = gridPoints[i][j];
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - point.depth * 0.5)})`;
-                    ctx.lineWidth = 1 * (1 - point.depth * 0.5);
-                    if (i === 0) ctx.moveTo(point.x, point.y);
-                    else ctx.lineTo(point.x, point.y);
-                }
-                ctx.stroke();
-            }
-
-            for (let i = 0; i < gridPoints.length; i++) {
-                for (let j = 0; j < gridPoints[i].length; j++) {
-                    const point = gridPoints[i][j];
-                    const brightness = 0.8 * (1 - point.depth * 0.7) * (1 + point.z / waveAmplitude * 0.5);
-                    const size = 8 * (1 - point.depth * 0.7);
-                    const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, size);
-                    gradient.addColorStop(0, `rgba(255, 255, 255, ${brightness})`);
-                    gradient.addColorStop(0.5, `rgba(255, 255, 255, ${brightness * 0.4})`);
-                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                    ctx.fillStyle = gradient;
-                    ctx.beginPath();
-                    ctx.arc(point.x, point.y, size, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = `rgba(255, 255, 255, ${brightness})`;
-                    ctx.beginPath();
-                    ctx.arc(point.x, point.y, 2 * (1 - point.depth * 0.5), 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            const fogGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            fogGradient.addColorStop(0, 'rgba(10, 10, 10, 0.9)');
-            fogGradient.addColorStop(0.3, 'rgba(10, 10, 10, 0.3)');
-            fogGradient.addColorStop(0.5, 'rgba(10, 10, 10, 0)');
-            fogGradient.addColorStop(1, 'rgba(10, 10, 10, 0)');
-            ctx.fillStyle = fogGradient;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            time += waveSpeed;
-            requestAnimationFrame(drawWaveNet);
-        }
-        drawWaveNet();
-
-        const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 50; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 20 + 's';
-            particle.style.animationDuration = (20 + Math.random() * 10) + 's';
-            particlesContainer.appendChild(particle);
-        }
-
-    </script>
-<script src="nav.js" type="module"></script>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
+
 </html>

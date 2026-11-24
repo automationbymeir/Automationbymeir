@@ -368,6 +368,7 @@ if (form) {
 
     const fd = new FormData(form);
     fd.append('brief', fd.get('details'));
+    fd.append('lang', isHe ? 'he' : 'en');
     try {
       await requestSchedule('/brief', { method: 'POST', body: fd });
       form.hidden = true;

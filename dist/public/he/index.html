@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>ABM — ארכיטקטורת AI ואוטומציה לעסקים | Automation by Meir</title>
+  <meta name="description"
+    content="סוכני AI מותאמים אישית, אוטומציית תהליכים ואינטגרציות ERP שנבנים סביב האופן שבו העסק שלכם עובד. תמחור קבוע מראש, פיתוח ישיר ובעלות מלאה על הקוד.">
+  <link rel="canonical" href="https://www.automationbymeir.com/he/">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:title" content="ABM — ארכיטקטורת AI ואוטומציה לעסקים">
+  <meta property="og:description" content="מערכות אוטומציה ו-AI שמחזירות לצוות שלכם את השעות שלו.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+</head>
+
+<body id="top">
+
+  <!-- ── סרגל עליון קומפקטי וארכיטקטוני ── -->
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="#services">יכולות</a>
+      <a href="#about">אודות ותהליך</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── מגירת ניווט נגללת ── -->
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">ניווט ראשי</div>
+              <ul class="drawer-links">
+                <li><a href="/he/showcases.html">תיקי עבודות (Showcases) <span>←</span></a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים (Plans) <span>←</span></a></li>
+                <li><a href="#services">תחומי התמחות <span>←</span></a></li>
+                <li><a href="#about">אודות ותהליך עבודה <span>←</span></a></li>
+                <li><a href="#contact">תיאום שיחת היכרות <span>←</span></a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="drawer-group-label">כלים ועמודי המשך</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/automation-playground.html">סביבת ההתנסות (Playground)</a></li>
+                <li><a href="/he/why-automation.html">למה אוטומציה (ROI)</a></li>
+                <li><a href="/blog">בלוג ומאמרים</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;" dir="ltr">WhatsApp · +972-54-463-9636 ↗</a>
+          <span>ליווי ופיתוח ישיר · הצעת מחיר קבועה מראש</span>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main>
+
+    <!-- ── 1. Hero ממוקד ומדויק ── -->
+    <section class="hero-section" id="hero">
+      <div id="hero-canvas-container" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="eyebrow">ארכיטקטורת AI ואוטומציה עסקית</div>
+        <h1 class="hero-title">אוטומציה שמחזירה לצוות שלכם את השעות שלו.</h1>
+        <p class="hero-subtitle">
+          סוכני AI, חיבורי מערכות וצינורות נתונים בהתאמה אישית — בתכנון ובנייה ישירה של ארכיטקט בכיר אחד, במחיר קבוע וידוע מראש.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">
+            תיאום שיחת ייעוץ חינם
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+
+          <button type="button" class="btn-intro" data-open-intro>
+            <span class="intro-thumb" style="background:linear-gradient(135deg, rgba(52,177,255,0.22), rgba(114,255,163,0.22));display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#72FFA3" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+            </span>
+            <span>צפו בסרטון ההיכרות</span>
+            <span class="intro-duration">2:45 דק׳</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-rail" aria-hidden="true"><span>גללו</span></div>
+    </section>
+
+    <!-- ── 2. פרויקטים נבחרים (בהשראת ה-WORKS של Dooble) ── -->
+    <section class="section section-surface works-section" id="projects" aria-labelledby="works-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">פרויקטים נבחרים</div>
+          <h2 class="section-title" id="works-heading">מערכות חיות שמייצרות חיסכון מדיד</h2>
+        </div>
+        <div class="carousel-controls" aria-label="דפדוף בפרויקטים">
+          <a href="/he/showcases.html" class="text-link" style="margin-inline-end:8px;">לכל תיקי העבודות ←</a>
+          <button type="button" class="carousel-btn" id="works-prev" aria-label="הפרויקט הקודם">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="carousel-btn" id="works-next" aria-label="הפרויקט הבא">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="works-track" id="works-track">
+        <a href="/he/showcase-fbs-erp-automation.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_fbs_realistic.jpg" alt="מערך AI ו-ERP אוטונומי עבור FBS Fahnen" width="1280" height="800" fetchpriority="high">
+            <span class="work-kpi-pill">פחות מ-30 שניות להצעה</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">AI &amp; ERP · תעשייה וייצור B2B</span>
+            <h3 class="work-title">מערך הצעות מחיר ו-ERP אוטונומי (FBS Fahnen)</h3>
+            <p class="work-desc">3 מנועי AI שמפענחים פניות והזמנות רכש ב-PDF, מחשבים תמחור ושילוח ומפיקים מסמכי Easybill ופולואפ אוטומטי.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-power-automate.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_onboarding_realistic.jpg" alt="מערכת קליטת סטודנטים אוטומטית" width="1280" height="800" loading="lazy">
+            <span class="work-kpi-pill">80% חיסכון בזמן קליטה</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">אוטומציית תהליכים · חינוך והכשרה</span>
+            <h3 class="work-title">אונבורדינג אוטומטי מקצה לקצה</h3>
+            <p class="work-desc">חיבור חמש פלטפורמות נפרדות לתהליך אוטומטי אחד שהחליף שבוע שלם של מיילים והזנת נתונים ידנית.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-retail-data-platform.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_retail_realistic.jpg" alt="פלטפורמת נתונים לקמעונאות" width="1280" height="800" loading="lazy">
+            <span class="work-kpi-pill">100% מיפוי בזמן אמת</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">הנדסת נתונים · E-Commerce</span>
+            <h3 class="work-title">פלטפורמת מודיעין נתוני ספקים</h3>
+            <p class="work-desc">קליטה אוטומטית של קטלוגים מריבוי ספקים ונרמול חכם מבוסס AI בענן בזמן אמת.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase-job-post-pro.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_brief_realistic.jpg" alt="מערכת יצירת בריפים מבוססת AI" width="1280" height="800" fetchpriority="low" loading="lazy">
+            <span class="work-kpi-pill">פחות מ-60 שנ׳ · 169 שדות</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">מערכות LLM · סוכנויות פרסום</span>
+            <h3 class="work-title">מחולל בריפים אוטומטי ב-AI</h3>
+            <p class="work-desc">הופך מידע גולמי משיחת לקוח למסמך בריף מלוטש ומוכן להגשה בתוך שניות בודדות.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+
+        <a href="/he/showcase2.html" class="work-card">
+          <div class="work-media">
+            <img src="/logos/showcase_analytics_realistic.jpg" alt="דשבורד אנליטיקס ניהולי" width="1280" height="800" fetchpriority="low" loading="lazy">
+            <span class="work-kpi-pill">50+ דוחות חיים</span>
+          </div>
+          <div class="work-body">
+            <span class="work-discipline">BI ניהולי · חברות טכנולוגיה</span>
+            <h3 class="work-title">מרכז שליטה ואנליטיקס ארגוני</h3>
+            <p class="work-desc">איחוד נתוני CRM, פרסום וגבייה למסך הנהלה אחד שמתעדכן אוטומטית בזמן אמת.</p>
+            <span class="work-more">לחקר המקרה המלא ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── 3. פס לקוחות נקי ומונוכרומטי ── -->
+    <section class="clients-strip" id="trusted-by" aria-label="לקוחות בארץ ובעולם">
+      <div class="clients-label">בין לקוחותינו</div>
+      <div class="clients-marquee">
+        <div class="clients-track">
+          <div class="clients-set">
+            <a class="client-mark" href="https://fbs-fahnen.com/" target="_blank" rel="noopener"><img src="/logos/clients/fbsfahnen.png" alt="FBS Fahnen GmbH"></a>
+            <a class="client-mark" href="https://www.hatfieldwickeducation.co.uk/" target="_blank" rel="noopener"><img src="/logos/clients/hatfieldwick.png" alt="Hatfield Wick Education"></a>
+            <a class="client-mark" href="https://www.profitforge.ai/" target="_blank" rel="noopener"><img src="/logos/clients/profitforge.webp" alt=""><span>ProfitForge</span></a>
+            <a class="client-mark" href="https://petach.ai/" target="_blank" rel="noopener"><img src="/logos/clients/petach.png" alt=""><span>Petach.ai</span></a>
+            <a class="client-mark" href="https://crownsensor.com/" target="_blank" rel="noopener"><img src="/logos/clients/crownsensor.png" alt="Crown EAS"></a>
+            <a class="client-mark" href="https://www.ayra.app/" target="_blank" rel="noopener"><img src="/logos/clients/ayra.png" alt=""><span>Ayra</span></a>
+            <a class="client-mark" href="https://rickyrescue.com/" target="_blank" rel="noopener"><img src="/logos/clients/rickyrescue.png" alt="Ricky Rescue"></a>
+            <a class="client-mark" href="https://www.sarandimfg.com/" target="_blank" rel="noopener"><img src="/logos/clients/sarandimfg.png" alt="Sarandi Manufacturing"></a>
+          </div>
+          <div class="clients-set" aria-hidden="true">
+            <a class="client-mark" href="https://fbs-fahnen.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/fbsfahnen.png" alt=""></a>
+            <a class="client-mark" href="https://www.hatfieldwickeducation.co.uk/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/hatfieldwick.png" alt=""></a>
+            <a class="client-mark" href="https://www.profitforge.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/profitforge.webp" alt=""><span>ProfitForge</span></a>
+            <a class="client-mark" href="https://petach.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/petach.png" alt=""><span>Petach.ai</span></a>
+            <a class="client-mark" href="https://crownsensor.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/crownsensor.png" alt=""></a>
+            <a class="client-mark" href="https://www.ayra.app/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/ayra.png" alt=""><span>Ayra</span></a>
+            <a class="client-mark" href="https://rickyrescue.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/rickyrescue.png" alt=""></a>
+            <a class="client-mark" href="https://www.sarandimfg.com/" target="_blank" rel="noopener" tabindex="-1"><img src="/logos/clients/sarandimfg.png" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. גריד יכולות אינטראקטיבי בן 4 עמודות ── -->
+    <section class="section" id="services" aria-labelledby="capabilities-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">יכולות ליבה</div>
+          <h2 class="section-title" id="capabilities-heading">מערכות שנבנות סביב איך שהעסק שלכם באמת עובד</h2>
+        </div>
+      </div>
+
+      <div class="capabilities-grid" id="capabilities-grid">
+        <article class="cap-card is-active" tabindex="0">
+          <div>
+            <div class="cap-num">01</div>
+            <h3 class="cap-title">סוכני AI ותהליכי LLM</h3>
+            <p class="cap-detail">הטמעת מודלים של OpenAI, Gemini ו-Claude ישירות בתוך כלי העבודה היומיומיים — לפענוח מיילים, מסמכי PDF וקבלת החלטות חכמה.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">OpenAI · Gemini · Claude</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">02</div>
+            <h3 class="cap-title">אוטומציה ואינטגרציית API</h3>
+            <p class="cap-detail">חיבור חלק בין Google Workspace, Microsoft 365, מערכות CRM ו-ERP לצינור עבודה יציב, מנוטר וללא העתק-הדבק ידני.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">Apps Script · Power Automate · REST</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15M15.5 7.5L13 15M9 6h6"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">03</div>
+            <h3 class="cap-title">דשבורדים ובינה עסקית חיה</h3>
+            <p class="cap-detail">הפיכת גיליונות מפוזרים, נתוני שיווק ותזרים לממשק ניהולי מהיר וברור שמתעדכן אוטומטית בזמן אמת.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">Firebase · BigQuery · Sheets</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="cap-card" tabindex="0">
+          <div>
+            <div class="cap-num">04</div>
+            <h3 class="cap-title">הפקת מסמכים ופורטלים</h3>
+            <p class="cap-detail">יצירה אוטומטית של הצעות מחיר, דוחות PDF מעוצבים ופורטלי לקוחות Full-Stack — בבעלות מלאה שלכם על קוד המקור.</p>
+          </div>
+          <div class="cap-bottom">
+            <span class="cap-tags">PDF אוטומטי · פורטלים מותאמים</span>
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 5. מטריצת מגזרים 2×2 + המלצות נבחרות ── -->
+    <section class="section section-surface" id="industries" aria-labelledby="sectors-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">עם מי אנחנו עובדים</div>
+          <h2 class="section-title" id="sectors-heading">מותאם לצוותים רזים שמנהלים אופרציה מורכבת</h2>
+        </div>
+      </div>
+
+      <div class="sectors-matrix">
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">תעשייה, סחר ו-B2B</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">תמחור הצעות מחיר אוטונומי, קריאת הזמנות רכש מ-PDF, סנכרון מלאי ספקים והפקת תעודות משלוח וחשבוניות ב-ERP.</p>
+        </div>
+
+        <div class="sector-cell featured-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">סטארטאפים וחברות SaaS</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">כלי תפעול פנימיים, אינטגרציות API וצינורות נתונים שמאפשרים לצוות הפיתוח להתמקד במוצר הליבה במקום באדמיניסטרציה.</p>
+        </div>
+
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">סוכנויות ופירמות ייעוץ</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">יצירת בריפים והצעות מחיר בשניות, קליטת לקוחות אוטומטית ודוחות ביצועים חיים שחוסכים שעות של עבודה שבועית.</p>
+        </div>
+
+        <div class="sector-cell">
+          <div class="sector-left">
+            <h3 class="sector-title">פיננסים, חינוך ושירותי בריאות</h3>
+            <div class="sector-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>
+            </div>
+          </div>
+          <p class="sector-copy">דיווחי נוכחות ובקרה אוטומטיים, התאמות פיננסיות, קליטת תלמידים ומטופלים ואפס טעויות אנוש.</p>
+        </div>
+      </div>
+
+      <div class="quotes-row" aria-label="המלצות לקוחות">
+        <blockquote class="quote-card">
+          <p class="quote-text">״הבינו בדיוק מה אנחנו צריכים ובנו את המערכת עם מחשבה הנדסית קדימה — בתוך ימים ספורים.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/profitforge.webp" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">ProfitForge</div>
+              <div class="quote-role">פלטפורמת דאטה ו-AI · ארה״ב</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="quote-card">
+          <p class="quote-text">״מקצועיות, ירידה לפרטים והבנה עמוקה של אוטומציה בכל שלב. מאיר התעלה על הציפיות שלנו לאורך כל הדרך.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/hatfieldwick.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">Hatfield Wick Education</div>
+              <div class="quote-role">אוטומציה רב-מערכתית · בריטניה</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="quote-card">
+          <p class="quote-text">״הזמינות ואיכות הפיתוח בשלב הראשון הפכו את העבודה המשותפת לשותפות ארוכת טווח בכל פרויקט אוטומציה שלנו.״</p>
+          <footer class="quote-author">
+            <img src="/logos/clients/petach.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+            <div>
+              <div class="quote-name">Petach.ai</div>
+              <div class="quote-role">מערכות AI · ארה״ב</div>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ── 6. חלוקה אסימטרית 50/50: אודות + תהליך ב-3 שלבים ── -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="split-section">
+        <div class="about-panel">
+          <div class="eyebrow">אודות ABM</div>
+          <div class="founder-row">
+            <picture>
+              <source srcset="/logos/profile.webp" type="image/webp">
+              <img src="/profile.jpeg" alt="מאיר הורביץ" class="founder-avatar" width="76" height="76" loading="lazy">
+            </picture>
+            <div>
+              <h2 class="founder-name" id="about-heading">מאיר הורביץ</h2>
+              <div class="founder-title">מייסד וארכיטקט אוטומציה ו-AI ראשי</div>
+              <a href="https://www.linkedin.com/in/meir-horwitz-81972189/" target="_blank" rel="noopener" class="founder-linkedin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                פרופיל LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="about-bio">
+            עם יותר מ-8 שנות ניסיון בארכיטקטורת אוטומציה, מערכות AI ופיתוח ענן, אני מלווה ומפתח ישירות מול מנכ״לים ומנהלי תפעול — בלי מתווכים, בלי הפתעות של שעות נוספות, ועם בעלות מלאה שלכם על כל שורת קוד.
+          </p>
+
+          <div class="metrics-bar">
+            <div class="metric-item"><strong>8+</strong><span>שנות ניסיון</span></div>
+            <div class="metric-item"><strong>50+</strong><span>מערכות חיות</span></div>
+            <div class="metric-item"><strong>100%</strong><span>בעלות על הקוד</span></div>
+            <div class="metric-item"><strong>קבוע</strong><span>תמחור מראש</span></div>
+          </div>
+        </div>
+
+        <div id="how-we-work">
+          <div class="eyebrow">תהליך העבודה</div>
+          <h2 class="section-title" style="margin-bottom: 24px;">מצוואר בקבוק למערכת עובדת בשלושה צעדים</h2>
+
+          <div class="process-list">
+            <div class="process-item">
+              <span class="process-step-num">01</span>
+              <div>
+                <h3>שיחת אפיון והיכרות חינם (30 דק׳)</h3>
+                <p>ממפים יחד את התהליך הנוכחי, מזהים איפה מסתתר החיסכון הגדול ביותר ומגדירים איך נראית הצלחה — ללא התחייבות.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-step-num">02</span>
+              <div>
+                <h3>תוכנית ארכיטקטורה והצעת מחיר סגורה</h3>
+                <p>בתוך 2–3 ימי עסקים תקבלו מסמך אפיון ברור, תרשים מערכות, לוח זמנים ומחיר פיקס לפני שנכתבת שורת קוד אחת.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <span class="process-step-num">03</span>
+              <div>
+                <h3>פיתוח שקוף ומסירה מלאה</h3>
+                <p>עדכוני וידאו ב-Loom עם התקדמות הפיתוח, בדיקות משותפות בזמן אמת, תיעוד מלא וזמינות ישירה בוואטסאפ ובמייל.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-links">
+            <a href="/he/plans.html" class="text-link">לתוכניות ומחירים ←</a>
+            <a href="/he/showcases.html" class="text-link">לכל תיקי העבודות ←</a>
+            <a href="/automation-playground.html" class="text-link">התנסו בסימולטור האוטומציה ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. שאלות נפוצות (Accordion נגיש ותמציתי) ── -->
+    <section class="section section-surface" id="faq" aria-labelledby="faq-heading">
+      <div class="faq-layout">
+        <div>
+          <div class="eyebrow">שאלות נפוצות</div>
+          <h2 class="section-title" id="faq-heading">כל מה שחשוב לדעת מראש</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>האם נצטרך להחליף את המערכות שהצוות כבר עובד איתן?</summary>
+            <p class="faq-answer">לא. האוטומציות נבנות בדיוק מעל הכלים הקיימים שלכם — Google Workspace, Microsoft 365, Monday.com, Slack, Easybill או ה-CRM שלכם — ומחברות ביניהם בצורה חלקה.</p>
+          </details>
+          <details>
+            <summary>למה פיתוח מותאם במקום חיבור פשוט ב-Zapier או Make?</summary>
+            <p class="faq-answer">לתהליך דו-שלבי פשוט — כלים מוכנים מספיקים בהחלט. אנחנו נכנסים לתמונה כשיש לוגיקה עסקית מורכבת, מסמכי PDF, נפחי מידע גבוהים או מקרי קצה שדורשים מערכת ענן יציבה בבעלותכם וללא עלות חודשית מתנפחת לכל פעולה.</p>
+          </details>
+          <details>
+            <summary>מה סדר הגודל של העלויות?</summary>
+            <p class="faq-answer">אוטומציות ממוקדות (QuickWin) מתחילות ב-$300, ומערכות רב-שלביות נעות לרוב בין $900 ל-$5,000. כל פרויקט מתומחר מראש במחיר קבוע וסגור.</p>
+          </details>
+          <details>
+            <summary>מה קורה אחרי ההשקה אם נדרשות התאמות?</summary>
+            <p class="faq-answer">כל מסירה כוללת 14 ימי אחריות מלאה לתיקונים והתאמות לפי האפיון ללא עלות, לצד אפשרות לליווי שוטף וניטור פרואקטיבי בזמינות ישירה.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. יצירת קשר ותיאום פגישה חי ── -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">בואו נדבר</div>
+          <h2 class="section-title" id="contact-heading">יש לכם תהליך ידני שגוזל זמן? בואו נמפה אותו.</h2>
+          <div class="contact-direct">
+            <p style="margin:0;">תאמו שיחת וידאו קצרה של 30 דקות ישירות מהיומן, שלחו הודעה בוואטסאפ או השאירו פנייה קצרה ואחזור אליכם תוך יום עסקים אחד.</p>
+            <div>מייל ישיר: <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a></div>
+            <a href="https://wa.me/972544639636?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94" target="_blank" rel="noopener noreferrer" class="contact-wa-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15s-.78.97-.96 1.17-.35.22-.65.07a8.16 8.16 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.07c-.17-.3 0-.46.13-.6s.3-.36.44-.53.15-.3.22-.5.04-.37-.02-.52-.68-1.64-.93-2.24c-.24-.59-.49-.51-.68-.52H8c-.2 0-.5.07-.77.37S6 8.3 6 9.5c0 1.2.87 2.36 1 2.53s1.72 2.63 4.17 3.69c.58.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.66-1.16s.21-1.06.15-1.16-.23-.21-.53-.36z"/><path d="M12 2a10 10 0 0 0-8.67 14.95L2 22l5.2-1.36A10 10 0 1 0 12 2zm0 18.46a8.46 8.46 0 0 1-4.3-1.18l-.3-.18-3.15.82.84-3.07-.2-.31A8.46 8.46 0 1 1 12 20.46z"/></svg>
+              <span>שיחה בוואטסאפ · <span dir="ltr">+972-54-463-9636</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="projectForm" action="/api/schedule/book" method="POST" aria-labelledby="contact-heading" novalidate>
+            <div id="step1" class="form-step">
+              <div class="field-row">
+                <div class="field">
+                  <label for="name">שם מלא <span aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required autocomplete="name" enterkeyhint="next" data-error="name-error">
+                  <div id="name-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נא להזין שם מלא.</div>
+                </div>
+
+                <div class="field">
+                  <label for="email">אימייל עסקי <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-error="email-error">
+                  <div id="email-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נא להזין כתובת אימייל תקינה.</div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="details">איזה תהליך תרצו להפוך לאוטומטי? <span aria-hidden="true">*</span></label>
+                <textarea id="details" name="details" required data-error="details-error"></textarea>
+                <div id="details-error" class="error-msg"><span role="img" aria-label="שגיאה">⚠</span> נשמח למשפט או שניים על האתגר הנוכחי.</div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="toStep2" class="btn-primary" style="flex:1.2;">
+                  בחירת מועד לשיחת 30 דק׳ ←
+                </button>
+                <button type="button" id="sendMessageBtn" class="btn-secondary" style="flex:0.8;">
+                  שליחת הודעה בלבד
+                </button>
+              </div>
+            </div>
+
+            <div id="step2" class="form-step" hidden>
+              <h3 id="step2-heading" tabindex="-1" style="margin:0 0 6px;font-size:1.25rem;font-weight:500;">בחרו מועד נוח לשיחה</h3>
+              <p style="margin:0;font-size:0.85rem;color:var(--text-muted);">השעות מוצגות לפי אזור הזמן המקומי שלכם.</p>
+              <div id="slotsLoader" class="loader" hidden></div>
+              <div id="timeSlots"></div>
+              <div class="form-actions" style="margin-top:20px;">
+                <button type="button" id="toStep1" class="btn-secondary">חזרה</button>
+                <button type="submit" id="submitBtn" class="btn-primary" style="flex:1;">אישור ותיאום שיחה</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="form-message" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── פוטר ארכיטקטוני נקי ── -->
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="#top" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="#services">יכולות</a>
+        <a href="/he/why-automation.html">למה אוטומציה</a>
+        <a href="/automation-playground.html">סימולטור</a>
+        <a href="/blog">בלוג</a>
+        <a href="/" lang="en">English</a>
+      </nav>
+
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
+
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── מודאל סרטון היכרות חלק וללא קפיצות (<dialog closedby="any">) ── -->
+  <dialog id="intro-video-dialog" class="video-dialog" closedby="any" aria-labelledby="intro-video-title">
+    <div class="video-dialog-bar">
+      <h2 id="intro-video-title" class="video-dialog-title">
+        <img src="/abm_logo.svg" alt="" class="abm-brand-img" style="height:22px;width:auto;">
+        <span>היכרות — מאיר הורביץ</span>
+      </h2>
+      <button type="button" id="intro-video-close" class="video-dialog-close" aria-label="סגירת וידאו">✕</button>
+    </div>
+    <div class="video-player-wrap">
+      <video id="intro-video-player" controls preload="metadata" playsinline poster="/abm-intro-poster.jpg">
+        <source src="/abm-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </dialog>
+
+  <!-- ── באנר עוגיות קומפקטי ── -->
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנחנו משתמשים בעוגיות אנליטיקה לשיפור חוויית הגלישה רק באישורך. <a href="/privacy-policy.html" style="color:var(--brand-mint);">מדיניות פרטיות</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">דחייה</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
+  </div>
+
+  <script type="module" src="/abm-redesign.js"></script>
+</body>
+
+</html>
