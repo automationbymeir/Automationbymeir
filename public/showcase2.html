@@ -14,15 +14,65 @@
   <link rel="canonical" href="https://www.automationbymeir.com/showcase2.html">
   <meta name="description" content="How a custom analytics platform eliminated manual spreadsheet reporting — automated data pipelines, dashboards and scheduled reports.">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-  <link rel="stylesheet" href="showcase-base.css">
-  <script src="nav.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  
 </head>
-<body>
+<body id="top">
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html" aria-current="page">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/#services">Capabilities</a>
+      <a href="/#about">About &amp; Process</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/he/showcase2.html" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Explore</div>
+              <ul class="drawer-links">
+                <li><a href="/">Home <span>→</span></a></li>
+                <li><a href="/showcases.html" aria-current="page">All Showcases <span>→</span></a></li>
+                <li><a href="/plans.html">Plans &amp; Pricing <span>→</span></a></li>
+                <li><a href="/#contact">Book a Consultation <span>→</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
 <main>
   <!-- ── Hero ── -->
   <section class="sc-hero">
-    <div class="sc-page">
+    <div class="sc-page"><a href="/showcases.html" class="sc-back-link">← All Showcases</a>
       <span class="sc-badge">Enterprise Analytics Platform</span>
       <h1>Business Analytics<br>System</h1>
       <p class="sc-subtitle">
@@ -241,26 +291,32 @@
       <h2>Want automated reporting for your team?</h2>
       <p>Let's build a BI system that works while you sleep.</p>
       <a href="/index.html#contact" class="sc-btn">Want results like this? Book a free 30-minute call</a>
-      <a href="index.html" class="sc-btn sc-btn-ghost">← Back to Home</a>
+      <a href="/showcases.html" class="sc-btn sc-btn-ghost">← Back to Home</a>
     </div>
   </section>
 </main>
 
-<footer class="sc-footer">
-  <div class="sc-page">
-    <div class="sc-footer-inner">
-      <span class="sc-footer-brand">&lt;&gt; Automation by Meir</span>
-      <nav class="sc-footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="/he/">עברית</a>
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/showcases.html">Showcases</a>
+        <a href="/plans.html">Plans</a>
+        <a href="/#services">Capabilities</a>
+        <a href="/he/showcase2.html" lang="he">עברית</a>
       </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
     </div>
-  </div>
-</footer>
-
-<script src="footer-consent.js?v=3"></script>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. All rights reserved.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

@@ -164,19 +164,15 @@ function initFooterAndConsent() {
           <ul class="footer-links">
             <li><a href="/index.html#contact">Contact</a></li>
             <li><a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a></li>
+            <li><a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer">WhatsApp: +972-54-463-9636</a></li>
+            <li><a href="/showcases.html">All Showcases</a></li>
+            <li><a href="/plans.html">Plans & Pricing</a></li>
             <li><a href="/automation-playground.html">Automation Playground</a></li>
-            <li><a href="/payment.html">Packages & Pricing</a></li>
-            <li><a href="/about-me.html">About Me</a></li>
-            <li><a href="#" onclick="SaaSBrowser.requestReview(); return false;">Leave a Review</a></li>
+            <li><a href="/about-me.html">About ABM</a></li>
           </ul>
-          <div style="margin-top: 1.2rem;">
-            <a href="https://saasbrowser.com/en/saas/1517278/automations-by-meir" target="_blank" rel="nofollow noopener" style="display: inline-block;">
-              <img src="https://files.saasbrowser.com/x7zl7y68jp7ltalvnrog445bdnse" alt="Automations By Meir - SaaS discovery platform verified badge" width="130" height="86" style="display: block; border-radius: 8px; background: #fff; padding: 4px; box-sizing: border-box; max-width: 100%; height: auto;" />
-            </a>
-          </div>
         </div>
         <div class="footer-section">
-          <h4>Services</h4>
+          <h4>Capabilities</h4>
           <ul class="footer-links">
             <li><a href="/services/process-automation.html">Process Automation</a></li>
             <li><a href="/services/ai-powered-systems.html">AI-Powered Systems</a></li>

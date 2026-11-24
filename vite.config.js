@@ -2,9 +2,8 @@ import { defineConfig } from 'vite'
 import { resolve } from 'path'
 
 export default defineConfig({
-  // --- Server & Env settings ---
   plugins: [],
-  envDir: './',           // look for .env files in project root
+  envDir: './',
   envPrefix: 'PAYPAL',
 
   server: {
@@ -18,20 +17,25 @@ export default defineConfig({
     },
   },
 
-  // --- Multi-page build settings ---
   resolve: {
     alias: {
       'three/addons': resolve(__dirname, 'node_modules/three/examples/jsm'),
     },
   },
+
   build: {
     rollupOptions: {
       input: {
-        // HTML pages that should become entry points
         main: resolve(__dirname, 'public/index.html'),
+        hebrew: resolve(__dirname, 'public/he/index.html'),
+        hebrewLegacy: resolve(__dirname, 'public/index-he.html'),
+        showcases: resolve(__dirname, 'public/showcases.html'),
+        showcasesHe: resolve(__dirname, 'public/he/showcases.html'),
+        plans: resolve(__dirname, 'public/plans.html'),
+        plansHe: resolve(__dirname, 'public/he/plans.html'),
+        payment: resolve(__dirname, 'public/payment.html'),
+        paymentHe: resolve(__dirname, 'public/he/payment.html'),
         playground: resolve(__dirname, 'public/automation-playground.html'),
-        hebrew: resolve(__dirname, 'public/index-he.html'),
-        payment: resolve(__dirname, 'public/payment.html'),   // ← fixed path
       },
     },
   },
