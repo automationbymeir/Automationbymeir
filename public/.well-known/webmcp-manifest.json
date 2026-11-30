@@ -1,0 +1,46 @@
+{
+  "protocol": "WebMCP",
+  "site": "https://www.automationbymeir.com",
+  "organization": "ABM — Automation by Meir",
+  "registrationApi": "document.modelContext.registerTool",
+  "openapi": "https://www.automationbymeir.com/openapi.json",
+  "llmsTxt": "https://www.automationbymeir.com/llms.txt",
+  "tools": [
+    {
+      "name": "get_services_and_pricing",
+      "title": "Get ABM Services & Fixed-Price Packages",
+      "description": "Returns structured information about ABM's AI and workflow automation capabilities, fixed-price USD packages (Basic US$300, Standard US$900, Premium US$1,500), delivery timelines, 14-day warranty, and contact channels.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_case_studies",
+      "title": "Search Production Case Studies",
+      "description": "Returns ABM's verified production automation case studies with architecture summaries, technologies used, and direct URLs, optionally filtered by keyword.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_available_consultation_slots",
+      "title": "Get Available 30-Minute Consultation Slots",
+      "description": "Fetches real-time available 30-minute consultation slots for the next 7 days from Meir Horwitz's calendar.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "book_consultation",
+      "title": "Book Free 30-Minute Consultation",
+      "description": "Schedules a free 30-minute Google Meet consultation with Meir Horwitz using an available ISO 8601 dateTime slot.",
+      "readOnlyHint": false
+    },
+    {
+      "name": "submit_project_brief",
+      "title": "Submit Project Brief for Fixed-Price Quote",
+      "description": "Sends a project inquiry or technical brief directly to Meir Horwitz and emails an instant receipt confirmation.",
+      "readOnlyHint": false
+    },
+    {
+      "name": "request_automation_checklist",
+      "title": "Request 10-Point Automation Checklist",
+      "description": "Emails ABM's 10-Point Business Automation Checklist to the provided email address.",
+      "readOnlyHint": false
+    }
+  ]
+}

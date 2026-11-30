@@ -8,6 +8,7 @@
 //   OPINLY_CDN_NAMESPACE - company CDN namespace (image host prefix)
 
 import functions from "firebase-functions";
+import { sendAgentFriendly404 } from "./notFound.js";
 
 const OPINLY_API = "https://sdk.opinly.ai/v1";
 const SITE = "https://www.automationbymeir.com";
@@ -327,18 +328,18 @@ export const blog = functions
         if (html) {
           res.status(200).send(html);
         } else {
-          res.redirect(302, "/blog");
+          sendAgentFriendly404(req, res);
         }
         return;
       }
-      res.redirect(302, "/blog");
+      sendAgentFriendly404(req, res);
     } catch (e) {
       console.error("blog render failed", e);
       res.status(200).send(page({
         title: "Blog | Automation by Meir",
         description: "Practical automation notes from Automation by Meir.",
         canonical: `${SITE}/blog`,
-        body: EMPTY_BODY,
+        body: emptyBody(UI.en),
       }));
     }
   });

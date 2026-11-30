@@ -1,53 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found | Automation by Meir</title>
+  <title>404 — Page Not Found | ABM — Automation by Meir</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <script src="/webmcp.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
-      background: #1E1E21;
-      color: #fff;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0D0E11;
+      color: #F3F5F8;
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 24px;
     }
-    h1 { font-size: 5rem; font-weight: 300; margin: 0; color: #72FFA3; }
-    p { color: #9a9a9a; margin: 16px 0 32px; }
-    a.btn {
-      display: inline-block;
-      background: #00e676;
-      color: #000;
-      font-weight: 600;
-      padding: 14px 32px;
-      border-radius: 8px;
-      text-decoration: none;
-      margin: 0 8px;
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #13151B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 40px 36px;
+      text-align: left;
     }
-    a.link { color: #72FFA3; }
+    .code {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #34B1FF;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    h1 { font-size: 2rem; font-weight: 500; margin: 0 0 12px; letter-spacing: -0.02em; }
+    p { color: #9DA5B4; line-height: 1.6; margin: 0 0 24px; font-size: 0.98rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    a.btn-primary {
+      background: #FFFFFF;
+      color: #0D0E11;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    a.btn-secondary {
+      background: #191C24;
+      color: #F3F5F8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 500;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .meta-links {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+    .meta-links a { color: #72FFA3; text-decoration: none; }
+    .meta-links a:hover { text-decoration: underline; }
   </style>
 </head>
-
 <body>
-  <div>
-    <img src="/ma_logo.svg" alt="Automation by Meir" height="40">
-    <h1>404</h1>
-    <p>This page doesn't exist — but your automation project could.</p>
-    <a class="btn" href="/index.html">Back to Home</a>
-    <p style="margin-top: 24px;">Or check out the <a class="link" href="/index.html#projects">featured projects</a>
-      or <a class="link" href="mailto:service@automationbymeir.com">email me</a>.</p>
-  </div>
+  <main class="card">
+    <img src="/abm_logo.svg" alt="ABM — Automation by Meir" height="38" style="display:block;margin-bottom:24px;">
+    <div class="code">Error 404 · Resource Not Found</div>
+    <h1>This page doesn’t exist.</h1>
+    <p>The requested page could not be found on <strong>automationbymeir.com</strong>. Use the links below to navigate to our active pages or machine-readable indexes.</p>
+    <div class="actions">
+      <a class="btn-primary" href="/">Back to Homepage</a>
+      <a class="btn-secondary" href="/pricing">Plans &amp; Pricing</a>
+      <a class="btn-secondary" href="/showcases.html">Showcases</a>
+    </div>
+    <nav class="meta-links" aria-label="Site indexes">
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/.well-known/ard.json">ARD Manifest</a>
+      <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a>
+    </nav>
+  </main>
 </body>
-
 </html>

@@ -1,0 +1,103 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:automationbymeir.com:api:consultation-scheduling",
+      "displayName": "ABM Consultation Scheduling & Project Brief API",
+      "type": "application/openapi+json",
+      "url": "https://www.automationbymeir.com/openapi.json",
+      "description": "Public OpenAPI 3.1 service enabling AI agents to list real-time 30-minute consultation slots, schedule a Google Meet discovery call with Principal Automation Architect Meir Horwitz, or submit a project brief for a fixed-price automation proposal.",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T15:00:00Z",
+      "tags": [
+        "automation",
+        "ai-agents",
+        "workflow-automation",
+        "erp-integration",
+        "consultation",
+        "scheduling"
+      ],
+      "capabilities": [
+        "ListConsultationSlots",
+        "BookConsultation",
+        "SubmitProjectBrief",
+        "RequestAutomationChecklist"
+      ],
+      "representativeQueries": [
+        "Check Meir Horwitz's available consultation slots this week",
+        "Book a free 30-minute AI and workflow automation consultation with ABM",
+        "Submit a project brief for a fixed-price ERP or AI automation quote",
+        "How much does custom AI workflow automation cost at Automation by Meir?"
+      ],
+      "trustManifest": {
+        "identity": "https://www.automationbymeir.com",
+        "identityType": "https"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:automationbymeir.com:webmcp:site-tools",
+      "displayName": "ABM In-Page WebMCP Browser Tools",
+      "type": "application/json",
+      "url": "https://www.automationbymeir.com/.well-known/webmcp-manifest.json",
+      "description": "WebMCP tool manifest describing the structured client-side tools registered via document.modelContext.registerTool() on automationbymeir.com for pricing inspection, case-study lookup, live slot discovery, and direct booking.",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T15:00:00Z",
+      "tags": [
+        "webmcp",
+        "browser-agents",
+        "pricing",
+        "case-studies",
+        "booking"
+      ],
+      "capabilities": [
+        "get_services_and_pricing",
+        "get_case_studies",
+        "get_available_consultation_slots",
+        "book_consultation",
+        "submit_project_brief",
+        "request_automation_checklist"
+      ],
+      "representativeQueries": [
+        "What fixed-price AI automation packages does ABM offer?",
+        "Show verified ERP and Power Automate case studies by Automation by Meir",
+        "Schedule a discovery call directly on automationbymeir.com"
+      ],
+      "trustManifest": {
+        "identity": "https://www.automationbymeir.com",
+        "identityType": "https"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:automationbymeir.com:docs:llms-navigation",
+      "displayName": "ABM AI Navigation Index (llms.txt)",
+      "type": "text/plain",
+      "url": "https://www.automationbymeir.com/llms.txt",
+      "description": "Token-efficient Markdown navigation map of ABM services, fixed-price USD packages, verified production case studies, bilingual English/Hebrew pages, and full technical documentation.",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T15:00:00Z",
+      "tags": [
+        "llms-txt",
+        "documentation",
+        "pricing",
+        "services",
+        "portfolio"
+      ],
+      "capabilities": [
+        "ServiceDiscovery",
+        "PricingDiscovery",
+        "CaseStudyIndex"
+      ],
+      "representativeQueries": [
+        "What does Automation by Meir (ABM) build and who is it for?",
+        "Compare Basic, Standard, and Premium fixed-price plans at ABM",
+        "Read technical case studies of AI and workflow automation systems built by Meir Horwitz"
+      ],
+      "trustManifest": {
+        "identity": "https://www.automationbymeir.com",
+        "identityType": "https"
+      }
+    }
+  ]
+}

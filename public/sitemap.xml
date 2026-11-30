@@ -2,10 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.automationbymeir.com/</loc></url>
   <url><loc>https://www.automationbymeir.com/he/</loc></url>
-  <url><loc>https://www.automationbymeir.com/showcases.html</loc></url>
-  <url><loc>https://www.automationbymeir.com/he/showcases.html</loc></url>
+  <url><loc>https://www.automationbymeir.com/pricing</loc></url>
   <url><loc>https://www.automationbymeir.com/plans.html</loc></url>
   <url><loc>https://www.automationbymeir.com/he/plans.html</loc></url>
+  <url><loc>https://www.automationbymeir.com/showcases.html</loc></url>
+  <url><loc>https://www.automationbymeir.com/he/showcases.html</loc></url>
   <url><loc>https://www.automationbymeir.com/payment.html</loc></url>
   <url><loc>https://www.automationbymeir.com/he/payment.html</loc></url>
   <url><loc>https://www.automationbymeir.com/automation-playground.html</loc></url>
@@ -29,6 +30,8 @@
   <url><loc>https://www.automationbymeir.com/services/document-generation.html</loc></url>
   <url><loc>https://www.automationbymeir.com/services/web-development.html</loc></url>
   <url><loc>https://www.automationbymeir.com/services/data-dashboards.html</loc></url>
+  <url><loc>https://www.automationbymeir.com/llms.txt</loc></url>
+  <url><loc>https://www.automationbymeir.com/llms-full.txt</loc></url>
   <url><loc>https://www.automationbymeir.com/blog</loc></url>
   <url><loc>https://www.automationbymeir.com/blog/business-automation-by-industry-what-fits-your-business</loc></url>
   <url><loc>https://www.automationbymeir.com/blog/business-automation-why-israeli-businesses-lose-hours</loc></url>

@@ -6,7 +6,10 @@
     "public": "public",
     "ignore": [
       "firebase.json",
-      "**/.*",
+      "**/.DS_Store",
+      "**/.git/**",
+      "**/.firebase/**",
+      "**/.env*",
       "**/node_modules/**",
       "**/index [0-9].html"
     ],
@@ -51,8 +54,28 @@
         "function": "blog"
       },
       {
+        "source": "/pricing",
+        "destination": "/plans.html"
+      },
+      {
+        "source": "/pricing.html",
+        "destination": "/plans.html"
+      },
+      {
+        "source": "/he/pricing",
+        "destination": "/he/plans.html"
+      },
+      {
+        "source": "/he/pricing.html",
+        "destination": "/he/plans.html"
+      },
+      {
         "source": "/he",
         "destination": "/he/index.html"
+      },
+      {
+        "source": "**",
+        "function": "notFound"
       }
     ],
     "headers": [
@@ -78,6 +101,78 @@
           {
             "key": "Strict-Transport-Security",
             "value": "max-age=31536000; includeSubDomains"
+          },
+          {
+            "key": "Link",
+            "value": "</llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", </.well-known/ard.json>; rel=\"ard\"; type=\"application/json\", </openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+          }
+        ]
+      },
+      {
+        "source": "/llms*.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "**/*.md",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/markdown; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/**",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/openapi.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/openapi+json; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
           }
         ]
       },

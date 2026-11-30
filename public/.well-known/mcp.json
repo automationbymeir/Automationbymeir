@@ -1,0 +1,14 @@
+{
+  "name": "abm-automation-by-meir",
+  "title": "ABM — Automation by Meir",
+  "version": "1.0.0",
+  "description": "Agentic capabilities for Automation by Meir (ABM): fixed-price AI & workflow automation packages, case studies, live consultation slot availability, and booking.",
+  "homepage": "https://www.automationbymeir.com",
+  "documentation": "https://www.automationbymeir.com/llms-full.txt",
+  "openapi": "https://www.automationbymeir.com/openapi.json",
+  "ard": "https://www.automationbymeir.com/.well-known/ard.json",
+  "webmcp": {
+    "script": "https://www.automationbymeir.com/webmcp.js",
+    "manifest": "https://www.automationbymeir.com/.well-known/webmcp-manifest.json"
+  }
+}

@@ -2,6 +2,8 @@
 // ABM — Automation by Meir · Redesigned Client Architecture
 // ============================================================================
 
+import './webmcp.js';
+
 const isHe = document.documentElement.lang === 'he';
 document.documentElement.style.setProperty('--doc-dir', isHe ? 'rtl' : 'ltr');
 
@@ -9,8 +11,8 @@ document.documentElement.style.setProperty('--doc-dir', isHe ? 'rtl' : 'ltr');
 
 const normPath = (p) => {
   let clean = (p || '/').replace(/\/index\.html$/, '/');
-  if (clean === '/payment.html') clean = '/plans.html';
-  if (clean === '/he/payment.html') clean = '/he/plans.html';
+  if (clean === '/payment.html' || clean === '/pricing' || clean === '/pricing.html') clean = '/plans.html';
+  if (clean === '/he/payment.html' || clean === '/he/pricing' || clean === '/he/pricing.html') clean = '/he/plans.html';
   return clean;
 };
 const currentPath = normPath(window.location.pathname);

@@ -40,6 +40,17 @@
   // Exposed so the cookie banner can trigger loading on Accept.
   window.abmLoadAnalytics = loadAnalytics;
 
+  // Load WebMCP in-page agent tools (cookie-free, zero tracking).
+  try {
+    if (!window.__abmWebMcpScriptInjected) {
+      window.__abmWebMcpScriptInjected = true;
+      var wmcp = document.createElement('script');
+      wmcp.defer = true;
+      wmcp.src = '/webmcp.js';
+      document.head.appendChild(wmcp);
+    }
+  } catch (e) {}
+
   try {
     if (localStorage.getItem(CONSENT_KEY) === 'true') loadAnalytics();
   } catch (e) { /* localStorage unavailable — stay unloaded */ }

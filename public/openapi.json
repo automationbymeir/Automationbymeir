@@ -1,0 +1,194 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ABM — Automation by Meir Public Consultation & Inquiry API",
+    "version": "1.0.0",
+    "description": "Public HTTP API for checking real-time consultation availability, booking a free 30-minute Google Meet consultation, submitting project briefs for fixed-price quotes, and requesting the 10-Point Business Automation Checklist.",
+    "contact": {
+      "name": "Meir Horwitz — ABM",
+      "url": "https://www.automationbymeir.com",
+      "email": "service@automationbymeir.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.automationbymeir.com",
+      "description": "Production HTTPS origin"
+    }
+  ],
+  "paths": {
+    "/api/schedule/": {
+      "get": {
+        "operationId": "getScheduleServiceStatus",
+        "summary": "Health check for the ABM scheduling service",
+        "responses": {
+          "200": {
+            "description": "Scheduling service is online",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["success"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedule/slots": {
+      "get": {
+        "operationId": "listConsultationSlots",
+        "summary": "List open 30-minute consultation slots for the next 7 days",
+        "description": "Returns available ISO 8601 date-time strings (Asia/Jerusalem timezone offset included) checked in real time against Meir Horwitz's Google Calendar.",
+        "responses": {
+          "200": {
+            "description": "Available consultation time slots",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "slots": {
+                      "type": "array",
+                      "items": { "type": "string", "format": "date-time" }
+                    }
+                  },
+                  "required": ["success", "slots"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedule/book": {
+      "post": {
+        "operationId": "bookConsultation",
+        "summary": "Book a free 30-minute consultation call with Meir Horwitz",
+        "description": "Creates a Google Calendar event with a Google Meet video link and sends confirmation emails to the attendee and Meir Horwitz.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "Full name of the attendee" },
+                  "email": { "type": "string", "format": "email", "description": "Attendee email address for the calendar invite" },
+                  "details": { "type": "string", "description": "Brief summary of the workflow or automation goal" },
+                  "dateTime": { "type": "string", "format": "date-time", "description": "ISO 8601 slot selected from GET /api/schedule/slots" },
+                  "lang": { "type": "string", "enum": ["en", "he"], "default": "en" }
+                },
+                "required": ["name", "email", "dateTime"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consultation scheduled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" },
+                    "meetLink": { "type": "string", "format": "uri" }
+                  },
+                  "required": ["success", "message"]
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid input or slot outside business hours" },
+          "409": { "description": "Selected time slot is no longer available" }
+        }
+      }
+    },
+    "/api/schedule/brief": {
+      "post": {
+        "operationId": "submitProjectBrief",
+        "summary": "Submit an asynchronous project brief for a fixed-price quote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string", "format": "email" },
+                  "brief": { "type": "string", "description": "Project scope, tools, and desired outcomes" },
+                  "lang": { "type": "string", "enum": ["en", "he"], "default": "en" }
+                },
+                "required": ["name", "email", "brief"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Brief received and confirmation email sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["success"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedule/subscribe-checklist": {
+      "post": {
+        "operationId": "requestAutomationChecklist",
+        "summary": "Email the 10-Point Business Automation Checklist",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "name": { "type": "string" }
+                },
+                "required": ["email"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checklist emailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["success"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

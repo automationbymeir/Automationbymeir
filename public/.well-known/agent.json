@@ -1,0 +1,31 @@
+{
+  "name": "ABM — Automation by Meir",
+  "description": "Custom AI agents, ERP integrations, and workflow automation architecture with fixed upfront pricing, 100% source-code ownership, and direct execution by Principal Architect Meir Horwitz.",
+  "url": "https://www.automationbymeir.com",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "ABM — Automation by Meir",
+    "url": "https://www.automationbymeir.com"
+  },
+  "documentationUrl": "https://www.automationbymeir.com/llms-full.txt",
+  "openapiUrl": "https://www.automationbymeir.com/openapi.json",
+  "ardUrl": "https://www.automationbymeir.com/.well-known/ard.json",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "pricing-and-services",
+      "name": "Fixed-Price AI & Automation Packages",
+      "description": "Inspect transparent fixed-price packages (US$300, US$900, US$1,500) and custom enterprise automation capabilities.",
+      "tags": ["pricing", "automation", "ai-agents", "erp"]
+    },
+    {
+      "id": "consultation-scheduling",
+      "name": "Live Consultation Slot Lookup & Booking",
+      "description": "Query open 30-minute slots via GET /api/schedule/slots and book a Google Meet consultation via POST /api/schedule/book.",
+      "tags": ["scheduling", "consultation", "google-meet"]
+    }
+  ]
+}

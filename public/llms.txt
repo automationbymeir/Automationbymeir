@@ -1,0 +1,47 @@
+# ABM — Automation by Meir
+
+> ABM (Automation by Meir) is a boutique AI and workflow architecture studio led by Principal Automation Architect Meir Horwitz. ABM designs, builds, and deploys bespoke AI agents, ERP/CRM integrations, automated document pipelines, and cloud software at transparent fixed upfront prices with 100% client source-code ownership and a 14-day post-delivery fix warranty.
+
+ABM works directly with founders, COOs, and operations leaders worldwide (serving clients in English and Hebrew). Every engagement is scoped upfront with zero hourly billing surprises and executed directly by one senior architect with 8+ years of engineering experience and 50+ live production systems.
+
+## Core Pages & Pricing
+
+- [Homepage (English)](https://www.automationbymeir.com/): Overview of ABM capabilities, selected case studies, process, and direct consultation booking.
+- [Homepage (Hebrew)](https://www.automationbymeir.com/he/): עמוד הבית בעברית — ארכיטקטורת AI ואוטומציה עסקית בהתאמה אישית.
+- [Plans & Fixed-Price Pricing](https://www.automationbymeir.com/pricing): Transparent fixed-price automation packages — Basic QuickWin (US$300), Standard BuildOut (US$900), Premium Multi-System (US$1,500), plus custom-scoped agreements.
+- [Plans & Pricing (Markdown)](https://www.automationbymeir.com/pricing.md): Clean Markdown breakdown of all fixed-price tiers, deliverables, delivery timelines, and warranty terms.
+- [Showcases & Case Studies](https://www.automationbymeir.com/showcases.html): Portfolio of deployed production systems with measurable ROI metrics.
+- [About Meir Horwitz](https://www.automationbymeir.com/about-me.html): Background, engineering philosophy, and direct-architect delivery model.
+- [Why Automate (ROI Guide)](https://www.automationbymeir.com/why-automation.html): Breakdown of operational ROI when replacing manual workflows with deterministic automation and AI agents.
+- [Interactive Automation Playground](https://www.automationbymeir.com/automation-playground.html): Live interactive workflow simulator.
+
+## Capabilities & Services
+
+- [AI-Powered Systems](https://www.automationbymeir.com/services/ai-powered-systems.html): Custom LLM agents (Claude, Gemini, OpenAI), RAG pipelines, structured extraction, and human-in-the-loop guardrails.
+- [API & ERP Integration](https://www.automationbymeir.com/services/api-integration.html): Bidirectional webhooks, REST/GraphQL connectors, ERP/CRM synchronization, and fault-tolerant retry queues.
+- [Business Process Automation](https://www.automationbymeir.com/services/process-automation.html): End-to-end orchestration across Microsoft Power Automate, Google Workspace / Apps Script, n8n, Make, and Node.js/Python cloud workers.
+- [Automated Document Generation](https://www.automationbymeir.com/services/document-generation.html): Branded proposals, contracts, invoices, and dynamic PDF/HTML reporting pipelines.
+- [Custom Web Applications & Portals](https://www.automationbymeir.com/services/web-development.html): Internal operations portals, client dashboards, and serverless cloud backends (Firebase, GCP, AWS, Cloudflare).
+- [Data Pipelines & Executive Dashboards](https://www.automationbymeir.com/services/data-dashboards.html): Automated ETL, multi-source reconciliation, and real-time KPI dashboards.
+
+## Production Case Studies
+
+- [FBS ERP & Operations Automation](https://www.automationbymeir.com/showcase-fbs-erp-automation.html): Multi-department ERP automation eliminating manual order and inventory bottlenecks.
+- [Automated Student Onboarding](https://www.automationbymeir.com/showcase-power-automate.html): Microsoft Power Automate pipeline cutting onboarding administration from hours to minutes.
+- [Retail Data Intelligence Platform](https://www.automationbymeir.com/showcase-retail-data-platform.html): Automated retail data ingestion, normalization, and executive analytics.
+- [Job Post Pro](https://www.automationbymeir.com/showcase-job-post-pro.html): AI-driven recruitment content and multi-channel publishing workflow.
+- [Business Analytics System](https://www.automationbymeir.com/showcase2.html): Automated financial and operational KPI aggregation dashboard.
+
+## Agentic Interfaces, APIs & Full Documentation
+
+- [Full AI Context Reference (llms-full.txt)](https://www.automationbymeir.com/llms-full.txt): Complete single-file Markdown documentation of ABM services, pricing tiers, case studies, and live API endpoints.
+- [Agentic Resource Discovery Catalog](https://www.automationbymeir.com/.well-known/ard.json): ARD manifest cataloging ABM APIs, WebMCP browser tools, and agentic capabilities.
+- [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/schedule/slots`), booking (`POST /api/schedule/book`), and project brief submission (`POST /api/schedule/brief`).
+- [XML Sitemap](https://www.automationbymeir.com/sitemap.xml): Canonical index of all public pages in English and Hebrew.
+
+## Optional
+
+- [ABM Insights & Blog](https://www.automationbymeir.com/blog): Practical engineering guides on AI agents, workflow automation, and business ROI.
+- [Homepage Summary (Markdown)](https://www.automationbymeir.com/index.md): Plain Markdown edition of the ABM homepage.
+- [Privacy Policy](https://www.automationbymeir.com/privacy-policy.html): Data handling and privacy commitments.
+- [Terms of Service](https://www.automationbymeir.com/terms.html): Standard engagement and website terms.

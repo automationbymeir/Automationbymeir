@@ -1,0 +1,126 @@
+# ABM — Automation by Meir (Full Reference)
+
+> Comprehensive machine-readable reference covering company identity, fixed-price packages, engineering capabilities, verified production case studies, in-page WebMCP tools, and public HTTP APIs for ABM (`https://www.automationbymeir.com`).
+
+## 1. Identity & Contact
+
+- **Brand Name:** ABM — Automation by Meir
+- **Founder & Principal Architect:** Meir Horwitz (מאיר הורביץ)
+- **Website (English):** https://www.automationbymeir.com/
+- **Website (Hebrew):** https://www.automationbymeir.com/he/
+- **Pricing URL:** https://www.automationbymeir.com/pricing (canonical HTML: https://www.automationbymeir.com/plans.html)
+- **Email:** service@automationbymeir.com
+- **Phone / WhatsApp:** +972-54-463-9636 (https://wa.me/972544639636)
+- **LinkedIn:** https://www.linkedin.com/in/meir-horwitz/
+- **Operating Timezone:** Asia/Jerusalem (UTC+2 / UTC+3 DST), serving global clients in English and Hebrew
+- **Experience:** 8+ years architecting automation, AI pipelines, and cloud software; 50+ live production systems delivered
+
+## 2. Core Delivery Guarantees
+
+1. **Fixed Upfront Pricing:** Every project or package is quoted at a locked fixed price before work begins — zero hourly billing surprises.
+2. **100% Source-Code Ownership:** Clients receive complete ownership of all source code, prompts, schemas, credentials, and deployment configurations upon delivery.
+3. **Direct Principal Execution:** All architecture, engineering, testing, and handoff are performed directly by Meir Horwitz — no junior agency handoffs.
+4. **14-Day Free Fix Warranty:** Every delivered system includes a 14-day warranty window; any behavior deviating from the agreed specification is fixed at no additional cost.
+
+## 3. Fixed-Price Packages (USD)
+
+All packages can be selected and paid online at https://www.automationbymeir.com/pricing or https://www.automationbymeir.com/plans.html (Hebrew: https://www.automationbymeir.com/he/plans.html). Prices are listed in US Dollars (`USD`) before applicable local taxes/payment processing fees.
+
+### 3.1 Basic · QuickWin — US$300
+- **Price:** 300.00 USD
+- **Tagline:** Prompt Engineering & Single-Workflow Kickstart
+- **Deliverables:**
+  - Focused 1-on-1 discovery session to map workflow goals
+  - Integration of an AI model (Claude, Gemini, or OpenAI) into an existing app or workspace
+  - Database or spreadsheet connection
+  - Full source code with inline documentation
+  - Live delivery walkthrough
+- **Standard Delivery:** 2 business days (1-day rush option: +US$30)
+
+### 3.2 Standard · BuildOut — US$900 (Most Popular)
+- **Price:** 900.00 USD
+- **Tagline:** Complete AI Integration & End-to-End Support
+- **Deliverables:**
+  - In-depth multi-step workflow and bottleneck analysis
+  - Core prompt architecture with Claude, Gemini, or ChatGPT
+  - Full integration into application and database with error handling
+  - Complete source code, technical documentation, and Loom walkthrough videos
+  - 1 full revision round included
+- **Standard Delivery:** 7 business days (5-day rush option: +US$50)
+
+### 3.3 Premium · Multi-System — US$1,500
+- **Price:** 1500.00 USD
+- **Tagline:** Full-Stack Multi-System AI & ERP Orchestration
+- **Deliverables:**
+  - Comprehensive multi-department workflow optimization and system architecture
+  - Advanced prompt engineering, structured outputs, and multi-platform connectors (ERP, CRM, Cloud)
+  - Database integration with automated validation gates and audit logging
+  - Complete source code, engineering documentation, and live team training
+  - 2 full revision rounds included
+- **Standard Delivery:** 10 business days (7-day rush option: +US$100)
+
+### 3.4 Custom Scoped Architecture
+- For enterprise ERP integrations, custom SaaS/internal portals, or multi-agent systems exceeding standard tiers, book a free 30-minute consultation or submit a project brief for a locked fixed-price proposal within 1 business day.
+
+## 4. Capabilities & Tech Stack
+
+- **AI & Agentic Systems:** Anthropic Claude, Google Gemini, OpenAI, RAG pipelines, tool calling, structured JSON extraction, voice/document intake, human-in-the-loop approval flows.
+- **Workflow Orchestration:** Microsoft Power Automate, Google Apps Script, n8n, Make, Zapier, custom Node.js / TypeScript / Python / Go cloud microservices.
+- **Cloud & Data:** Google Cloud Platform (Cloud Functions, Cloud Run, Firestore, BigQuery), Firebase, Cloudflare Workers, PostgreSQL, Airtable, Google Sheets, Excel/SharePoint.
+- **ERP, CRM & Messaging:** Priority ERP, Monday.com, HubSpot, Salesforce, Zoho, WhatsApp Business API, Slack, Gmail, Microsoft 365, PayPal, Stripe.
+
+## 5. Production Case Studies
+
+1. **FBS ERP & Operations Automation** (`https://www.automationbymeir.com/showcase-fbs-erp-automation.html`): End-to-end ERP synchronization and automated operational workflows removing manual double-entry across departments.
+2. **Automated Student Onboarding** (`https://www.automationbymeir.com/showcase-power-automate.html`): Power Automate orchestration automating intake forms, document provisioning, permissions, and welcome communications.
+3. **Retail Data Intelligence Platform** (`https://www.automationbymeir.com/showcase-retail-data-platform.html`): Multi-store retail ETL pipeline normalizing POS and inventory data into real-time executive dashboards.
+4. **Job Post Pro** (`https://www.automationbymeir.com/showcase-job-post-pro.html`): AI-assisted job requisition drafting, formatting, and publishing system.
+5. **Business Analytics System** (`https://www.automationbymeir.com/showcase2.html`): Automated cross-channel revenue and operations KPI reporting suite.
+
+## 6. Public HTTP APIs (Direct Agent & Client Access)
+
+OpenAPI 3.1 schema: `https://www.automationbymeir.com/openapi.json`
+
+### 6.1 List Available Consultation Slots
+- **Endpoint:** `GET https://www.automationbymeir.com/api/schedule/slots`
+- **Authentication:** None (public read-only)
+- **Response (`200 application/json`):**
+  ```json
+  {
+    "success": true,
+    "slots": [
+      "2026-12-01T09:00:00.000+02:00",
+      "2026-12-01T09:30:00.000+02:00"
+    ]
+  }
+  ```
+
+### 6.2 Book a Free 30-Minute Consultation
+- **Endpoint:** `POST https://www.automationbymeir.com/api/schedule/book`
+- **Content-Type:** `application/json`
+- **Request Body:**
+  ```json
+  {
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "details": "Automating invoice intake into ERP",
+    "dateTime": "2026-12-01T10:00:00.000+02:00",
+    "lang": "en"
+  }
+  ```
+- **Response (`200 application/json`):** Returns `{ "success": true, "message": "Meeting scheduled successfully.", "meetLink": "https://meet.google.com/..." }` and emails calendar invitations to both parties.
+
+### 6.3 Submit a Project Brief (Async Inquiry)
+- **Endpoint:** `POST https://www.automationbymeir.com/api/schedule/brief`
+- **Content-Type:** `multipart/form-data` (fields: `name`, `email`, `brief` or `details`, optional `lang` `"en"` | `"he"`, optional `files` attachments)
+- **Response (`200 application/json`):** `{ "success": true, "message": "Brief submitted successfully." }`
+
+## 7. In-Page WebMCP Tools (`document.modelContext.registerTool`)
+
+When an AI browser agent visits `automationbymeir.com`, the site registers structured WebMCP tools on `document.modelContext`:
+- `get_services_and_pricing`: Read structured service catalog, USD package pricing, delivery timelines, and guarantees.
+- `get_case_studies`: Query verified ABM production case studies by keyword or category.
+- `get_available_consultation_slots`: Fetch live 30-minute consultation slots from `/api/schedule/slots`.
+- `book_consultation`: Schedule a free 30-minute Google Meet consultation with Meir Horwitz.
+- `submit_project_brief`: Send a project inquiry/brief directly to Meir Horwitz for a fixed-price quote.
+- `request_automation_checklist`: Send the 10-Point Business Automation Checklist to a specified email address.

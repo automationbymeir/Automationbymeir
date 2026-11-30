@@ -29,6 +29,7 @@ import {
   createChecklistEmailContent,
   createChecklistNotificationEmailContent,
 } from "./emailTemplates.js";
+import { sendAgentFriendly404 } from "./notFound.js";
 
 const runtimeConfig = functions.config() ?? {};
 const schedulingConfig = runtimeConfig.scheduling ?? {};
@@ -691,6 +692,7 @@ scheduleRouter.post("/book", async (req, res) => {
 
 app.use(scheduleRouter);
 app.use("/api/schedule", scheduleRouter);
+app.use((req, res) => sendAgentFriendly404(req, res));
 
 export const schedule = functions
   .region("us-central1")
@@ -698,3 +700,4 @@ export const schedule = functions
   .https.onRequest(app);
 
 export { blog } from "./blog.js";
+export { notFound } from "./notFound.js";
