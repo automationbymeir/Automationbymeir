@@ -2,32 +2,33 @@
   "entries": [
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
-      "identifier": "urn:air:automationbymeir.com:api:consultation-scheduling",
-      "displayName": "ABM Consultation Scheduling & Project Brief API",
-      "type": "application/openapi+json",
-      "url": "https://www.automationbymeir.com/openapi.json",
-      "description": "Public OpenAPI 3.1 service enabling AI agents to list real-time 30-minute consultation slots, schedule a Google Meet discovery call with Principal Automation Architect Meir Horwitz, or submit a project brief for a fixed-price automation proposal.",
+      "identifier": "urn:air:automationbymeir.com:mcp:abm-mcp-server",
+      "displayName": "Automation by Meir MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.automationbymeir.com/.well-known/mcp/server-card.json",
+      "description": "Remote Streamable HTTP Model Context Protocol (MCP) server exposing ABM pricing, case studies, live 30-minute consultation slots, Google Meet booking, and project brief submission.",
       "version": "1.0.0",
-      "updatedAt": "2026-11-30T15:00:00Z",
+      "updatedAt": "2026-11-30T16:00:00Z",
       "tags": [
+        "mcp",
+        "streamable-http",
         "automation",
         "ai-agents",
-        "workflow-automation",
-        "erp-integration",
-        "consultation",
-        "scheduling"
+        "scheduling",
+        "pricing"
       ],
       "capabilities": [
-        "ListConsultationSlots",
-        "BookConsultation",
-        "SubmitProjectBrief",
-        "RequestAutomationChecklist"
+        "get_services_and_pricing",
+        "get_case_studies",
+        "list_consultation_slots",
+        "book_consultation",
+        "submit_project_brief",
+        "request_automation_checklist"
       ],
       "representativeQueries": [
-        "Check Meir Horwitz's available consultation slots this week",
-        "Book a free 30-minute AI and workflow automation consultation with ABM",
-        "Submit a project brief for a fixed-price ERP or AI automation quote",
-        "How much does custom AI workflow automation cost at Automation by Meir?"
+        "Connect to Automation by Meir's MCP server",
+        "List open consultation slots with Meir Horwitz via MCP",
+        "Book a 30-minute AI automation consultation with ABM"
       ],
       "trustManifest": {
         "identity": "https://www.automationbymeir.com",
@@ -36,32 +37,28 @@
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
-      "identifier": "urn:air:automationbymeir.com:webmcp:site-tools",
-      "displayName": "ABM In-Page WebMCP Browser Tools",
-      "type": "application/json",
-      "url": "https://www.automationbymeir.com/.well-known/webmcp-manifest.json",
-      "description": "WebMCP tool manifest describing the structured client-side tools registered via document.modelContext.registerTool() on automationbymeir.com for pricing inspection, case-study lookup, live slot discovery, and direct booking.",
+      "identifier": "urn:air:automationbymeir.com:api:consultation-scheduling-v1",
+      "displayName": "Automation by Meir REST API v1",
+      "type": "application/openapi+json",
+      "url": "https://www.automationbymeir.com/openapi.json",
+      "description": "Versioned OpenAPI 3.1 REST API (`/api/v1`) with Idempotency-Key support, RFC 9457 typed JSON errors, and a 180-day Sunset/Deprecation policy.",
       "version": "1.0.0",
-      "updatedAt": "2026-11-30T15:00:00Z",
+      "updatedAt": "2026-11-30T16:00:00Z",
       "tags": [
-        "webmcp",
-        "browser-agents",
-        "pricing",
-        "case-studies",
-        "booking"
+        "openapi",
+        "rest-api",
+        "idempotency",
+        "consultation"
       ],
       "capabilities": [
-        "get_services_and_pricing",
-        "get_case_studies",
-        "get_available_consultation_slots",
-        "book_consultation",
-        "submit_project_brief",
-        "request_automation_checklist"
+        "ListConsultationSlots",
+        "BookConsultation",
+        "SubmitProjectBrief",
+        "RequestAutomationChecklist"
       ],
       "representativeQueries": [
-        "What fixed-price AI automation packages does ABM offer?",
-        "Show verified ERP and Power Automate case studies by Automation by Meir",
-        "Schedule a discovery call directly on automationbymeir.com"
+        "Check Meir Horwitz's available consultation slots via REST API",
+        "Read Automation by Meir API documentation and OpenAPI schema"
       ],
       "trustManifest": {
         "identity": "https://www.automationbymeir.com",

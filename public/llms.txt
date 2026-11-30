@@ -34,9 +34,15 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 
 ## Agentic Interfaces, APIs & Full Documentation
 
+- [Automation by Meir API Documentation](https://www.automationbymeir.com/docs): Official developer guide for ABM REST API v1 (`/api/v1`), authentication, `Idempotency-Key` safe retries, RFC 9457 typed JSON error responses, and 180-day Sunset/Deprecation policy.
+- [Automation by Meir API Docs (Markdown)](https://www.automationbymeir.com/docs.md): Token-efficient Markdown edition of the ABM API documentation.
+- [Automation by Meir MCP Server](https://www.automationbymeir.com/mcp): Streamable HTTP Model Context Protocol server (`https://www.automationbymeir.com/api/v1/mcp`) and client setup guide for Claude, ChatGPT, and Cursor.
+- [MCP Server Card (SEP-2127)](https://www.automationbymeir.com/.well-known/mcp/server-card.json): Machine-readable MCP Server Card manifest.
+- [Automation by Meir SDK & CLI](https://www.automationbymeir.com/sdk): TypeScript/JavaScript SDK, Python client, OpenAPI code generation, and CLI commands.
 - [Full AI Context Reference (llms-full.txt)](https://www.automationbymeir.com/llms-full.txt): Complete single-file Markdown documentation of ABM services, pricing tiers, case studies, and live API endpoints.
-- [Agentic Resource Discovery Catalog](https://www.automationbymeir.com/.well-known/ard.json): ARD manifest cataloging ABM APIs, WebMCP browser tools, and agentic capabilities.
-- [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/schedule/slots`), booking (`POST /api/schedule/book`), and project brief submission (`POST /api/schedule/brief`).
+- [Agentic Resource Discovery Catalog](https://www.automationbymeir.com/.well-known/ard.json): ARD manifest cataloging ABM MCP server, REST v1 API, WebMCP browser tools, and docs.
+- [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/v1/schedule/slots`), booking (`POST /api/v1/schedule/book`), project brief submission (`POST /api/v1/schedule/brief`), and MCP (`POST /api/v1/mcp`).
+- [GitHub Organization](https://github.com/automationbymeir): Official GitHub profile for Automation by Meir.
 - [XML Sitemap](https://www.automationbymeir.com/sitemap.xml): Canonical index of all public pages in English and Hebrew.
 
 ## Optional

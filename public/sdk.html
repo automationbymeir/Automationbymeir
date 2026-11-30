@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>Automation by Meir SDK &amp; CLI | ABM Developer Tools</title>
+  <meta name="description"
+    content="Official TypeScript/JavaScript SDK, Python client, OpenAPI code generation, and CLI commands for the Automation by Meir (ABM) REST v1 and MCP APIs.">
+  <link rel="canonical" href="https://www.automationbymeir.com/sdk">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:title" content="Automation by Meir SDK &amp; CLI | Developer Tools">
+  <meta property="og:description" content="TypeScript SDK, Python client, and CLI workflows for the ABM REST v1 and MCP APIs.">
+  <meta property="og:url" content="https://www.automationbymeir.com/sdk">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Automation by Meir SDK & CLI",
+      "programmingLanguage": ["TypeScript", "Python", "Shell"],
+      "codeRepository": "https://github.com/automationbymeir",
+      "url": "https://www.automationbymeir.com/sdk",
+      "author": {
+        "@type": "Organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/"
+      }
+    }
+  </script>
+  <style>
+    .dev-container { max-width: 1040px; margin: 0 auto; padding: 32px 24px 96px; }
+    .dev-grid { display: grid; gap: 28px; margin-top: 32px; }
+    .dev-card { background: #13151B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px 30px; }
+    .dev-card h2 { margin: 0 0 12px; font-size: 1.38rem; font-weight: 500; color: #F3F5F8; }
+    .dev-card p, .dev-card li { color: #B4BCCB; line-height: 1.68; font-size: 0.96rem; }
+    .dev-pre {
+      background: #0D0E11;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #E5ECF6;
+      margin: 12px 0 0;
+    }
+    .dev-links-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .dev-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px;
+      border-radius: 999px; background: #191C24; border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F3F5F8; text-decoration: none; font-size: 0.88rem; font-weight: 500;
+    }
+    .dev-pill:hover { border-color: #34B1FF; color: #34B1FF; }
+  </style>
+</head>
+
+<body id="top">
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/docs">API Docs</a>
+      <a href="/mcp">MCP Server</a>
+      <a href="/sdk" aria-current="page">SDK &amp; CLI</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/he/" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Developer Platform</div>
+              <ul class="drawer-links">
+                <li><a href="/sdk" aria-current="page">SDK &amp; CLI Tools <span>→</span></a></li>
+                <li><a href="/docs">API Documentation <span>→</span></a></li>
+                <li><a href="/mcp">MCP Server <span>→</span></a></li>
+                <li><a href="/openapi.json">OpenAPI 3.1 Spec <span>→</span></a></li>
+                <li><a href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub Organization <span>↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="page-hero" aria-labelledby="sdk-heading">
+      <div class="page-hero-inner">
+        <div class="eyebrow">Client Libraries &amp; Terminal Workflows</div>
+        <h1 class="page-hero-title" id="sdk-heading">Automation by Meir SDK &amp; CLI</h1>
+        <p class="page-hero-sub">
+          Generate strongly typed SDK clients directly from ABM’s OpenAPI 3.1 specification or interact with the ABM REST v1 and MCP endpoints from your terminal.
+        </p>
+        <div class="dev-links-bar">
+          <a class="dev-pill" href="/docs">API Documentation</a>
+          <a class="dev-pill" href="/mcp">MCP Server</a>
+          <a class="dev-pill" href="/openapi.json">OpenAPI 3.1 Spec</a>
+          <a class="dev-pill" href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub · automationbymeir ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="dev-container">
+      <div class="dev-grid">
+        <section class="dev-card">
+          <h2>1. CLI Quickstart (MCP Inspector &amp; curl)</h2>
+          <p>Inspect and invoke ABM’s remote MCP tools interactively from any terminal without cloning a repository:</p>
+          <pre class="dev-pre"># Launch MCP Inspector against ABM's Streamable HTTP server
+npx @modelcontextprotocol/inspector --transport http --server-url https://www.automationbymeir.com/api/v1/mcp
+
+# List open 30-minute consultation slots via REST CLI
+curl -sS https://www.automationbymeir.com/api/v1/schedule/slots | jq '.slots[:5]'</pre>
+        </section>
+
+        <section class="dev-card">
+          <h2>2. Generate Typed SDK Clients from OpenAPI 3.1</h2>
+          <pre class="dev-pre"># Generate a zero-dependency TypeScript client from ABM's OpenAPI 3.1 spec
+npx openapi-typescript https://www.automationbymeir.com/openapi.json -o ./abm-api.d.ts</pre>
+        </section>
+
+        <section class="dev-card">
+          <h2>3. TypeScript / Node.js SDK Snippet (with Idempotency-Key)</h2>
+          <pre class="dev-pre">import crypto from 'node:crypto';
+
+const ABM_BASE = 'https://www.automationbymeir.com/api/v1';
+
+export async function listAbmSlots() {
+  const res = await fetch(`${ABM_BASE}/schedule/slots`, {
+    headers: { Accept: 'application/json', 'API-Version': '2026-11-30' },
+  });
+  const body = await res.json();
+  if (!res.ok) throw Object.assign(new Error(body.message), { code: body.code, hint: body.hint });
+  return body.slots;
+}
+
+export async function bookAbmConsultation(input, idempotencyKey = crypto.randomUUID()) {
+  const res = await fetch(`${ABM_BASE}/schedule/book`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Idempotency-Key': idempotencyKey,
+      'API-Version': '2026-11-30',
+    },
+    body: JSON.stringify(input),
+  });
+  const body = await res.json();
+  if (!res.ok) throw Object.assign(new Error(body.message), { code: body.code, hint: body.hint });
+  return body;
+}</pre>
+        </section>
+
+        <section class="dev-card">
+          <h2>4. Python SDK Snippet</h2>
+          <pre class="dev-pre">import uuid
+import httpx
+
+ABM_BASE = "https://www.automationbymeir.com/api/v1"
+
+def book_consultation(name: str, email: str, date_time: str, details: str) -> dict:
+    resp = httpx.post(
+        f"{ABM_BASE}/schedule/book",
+        headers={
+            "Idempotency-Key": str(uuid.uuid4()),
+            "API-Version": "2026-11-30",
+        },
+        json={"name": name, "email": email, "dateTime": date_time, "details": details},
+        timeout=15.0,
+    )
+    data = resp.json()
+    if resp.is_error:
+        raise RuntimeError(f"[{data.get('code')}] {data.get('message')} — Hint: {data.get('hint')}")
+    return data</pre>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/pricing">Plans &amp; Pricing</a>
+        <a href="/docs">API Docs</a>
+        <a href="/mcp">MCP Server</a>
+        <a href="/sdk" aria-current="page">SDK &amp; CLI</a>
+        <a href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/abm-redesign.js"></script>
+</body>
+
+</html>

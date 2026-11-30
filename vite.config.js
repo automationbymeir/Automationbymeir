@@ -35,6 +35,8 @@ export default defineConfig({
         plansHe: resolve(__dirname, 'public/he/plans.html'),
         payment: resolve(__dirname, 'public/payment.html'),
         paymentHe: resolve(__dirname, 'public/he/payment.html'),
+        docs: resolve(__dirname, 'public/docs.html'),
+        sdk: resolve(__dirname, 'public/sdk.html'),
         playground: resolve(__dirname, 'public/automation-playground.html'),
       },
     },

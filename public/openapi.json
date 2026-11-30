@@ -1,59 +1,72 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ABM — Automation by Meir Public Consultation & Inquiry API",
+    "title": "Automation by Meir (ABM) Public REST & MCP API",
     "version": "1.0.0",
-    "description": "Public HTTP API for checking real-time consultation availability, booking a free 30-minute Google Meet consultation, submitting project briefs for fixed-price quotes, and requesting the 10-Point Business Automation Checklist.",
+    "summary": "Versioned REST v1 API for consultation slot discovery, booking, project briefs, and MCP integration.",
+    "description": "Public versioned REST API (`/api/v1`) and Model Context Protocol (MCP) Streamable HTTP endpoint for **ABM — Automation by Meir**.\n\n### Versioning & Deprecation Policy\n- **URI Path Versioning:** All stable endpoints are versioned under `/api/v1/*` and emit `API-Version: 2026-11-30` and `X-API-Version: v1` response headers.\n- **Backwards Compatibility:** Additive fields and new endpoints are non-breaking within `v1`.\n- **Deprecation & Sunset Signaling:** Any deprecated endpoint or version remains operational for at least **180 days** before removal and emits RFC 9745 `Deprecation` (`@<unix-timestamp>`), RFC 8594 `Sunset` (HTTP-date), and `Link: <...>; rel=\"successor-version\", <https://www.automationbymeir.com/docs#versioning>; rel=\"deprecation\"` headers.\n\n### Idempotency\nAll `POST` write operations accept an `Idempotency-Key` header (1–255 chars, e.g. UUID v4). Retries within 24 hours with the same key and payload safely replay the original response (`Idempotent-Replayed: true`) without duplicating bookings or emails. Reusing a key with a different payload returns `422 IDEMPOTENCY_KEY_CONFLICT`.\n\n### Typed Error Model (RFC 9457)\nAll `4xx` and `5xx` error responses return `Content-Type: application/problem+json` conforming to `#/components/schemas/ProblemDetails` with machine-readable `code`, human-readable `message`/`detail`, and actionable `hint`.",
     "contact": {
       "name": "Meir Horwitz — ABM",
-      "url": "https://www.automationbymeir.com",
+      "url": "https://www.automationbymeir.com/docs",
       "email": "service@automationbymeir.com"
+    },
+    "license": {
+      "name": "Proprietary — Public Client & Agent Access",
+      "url": "https://www.automationbymeir.com/terms.html"
     }
+  },
+  "externalDocs": {
+    "description": "Automation by Meir API Documentation, Versioning Policy & MCP Guide",
+    "url": "https://www.automationbymeir.com/docs"
   },
   "servers": [
     {
       "url": "https://www.automationbymeir.com",
-      "description": "Production HTTPS origin"
+      "description": "Production HTTPS origin (v1 paths under /api/v1)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Scheduling",
+      "description": "Real-time consultation slot lookup, Google Meet booking, and project brief intake."
+    },
+    {
+      "name": "MCP",
+      "description": "Model Context Protocol (Streamable HTTP) JSON-RPC 2.0 endpoint."
     }
   ],
   "paths": {
-    "/api/schedule/": {
+    "/api/v1/schedule/slots": {
       "get": {
-        "operationId": "getScheduleServiceStatus",
-        "summary": "Health check for the ABM scheduling service",
-        "responses": {
-          "200": {
-            "description": "Scheduling service is online",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": { "type": "boolean" },
-                    "message": { "type": "string" }
-                  },
-                  "required": ["success"]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/schedule/slots": {
-      "get": {
+        "tags": ["Scheduling"],
         "operationId": "listConsultationSlots",
         "summary": "List open 30-minute consultation slots for the next 7 days",
-        "description": "Returns available ISO 8601 date-time strings (Asia/Jerusalem timezone offset included) checked in real time against Meir Horwitz's Google Calendar.",
+        "description": "Queries Meir Horwitz's live Google Calendar (`Asia/Jerusalem`) and returns open 30-minute ISO 8601 consultation slots.",
+        "parameters": [
+          {
+            "name": "API-Version",
+            "in": "header",
+            "required": false,
+            "description": "Optional date-based API version pin (e.g. `2026-11-30`).",
+            "schema": { "type": "string", "example": "2026-11-30" }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Available consultation time slots",
+            "headers": {
+              "API-Version": { "$ref": "#/components/headers/ApiVersion" },
+              "Deprecation": { "$ref": "#/components/headers/Deprecation" },
+              "Sunset": { "$ref": "#/components/headers/Sunset" }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
+                    "success": { "type": "boolean", "const": true },
+                    "timezone": { "type": "string", "example": "Asia/Jerusalem" },
+                    "durationMinutes": { "type": "integer", "example": 30 },
                     "slots": {
                       "type": "array",
                       "items": { "type": "string", "format": "date-time" }
@@ -63,15 +76,38 @@
                 }
               }
             }
-          }
+          },
+          "500": { "$ref": "#/components/responses/InternalServerError" }
         }
       }
     },
-    "/api/schedule/book": {
+    "/api/v1/schedule/book": {
       "post": {
+        "tags": ["Scheduling"],
         "operationId": "bookConsultation",
-        "summary": "Book a free 30-minute consultation call with Meir Horwitz",
-        "description": "Creates a Google Calendar event with a Google Meet video link and sends confirmation emails to the attendee and Meir Horwitz.",
+        "summary": "Book a free 30-minute Google Meet consultation",
+        "description": "Books a 30-minute Google Calendar + Google Meet consultation with Meir Horwitz and emails calendar invitations. Safe to retry when an `Idempotency-Key` header is supplied.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Unique client-generated key (e.g. UUID v4, 1–255 chars) ensuring network retries never create duplicate bookings.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "example": "550e8400-e29b-41d4-a716-446655440000"
+            }
+          },
+          {
+            "name": "API-Version",
+            "in": "header",
+            "required": false,
+            "description": "Optional date-based API version pin (e.g. `2026-11-30`).",
+            "schema": { "type": "string", "example": "2026-11-30" }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -79,54 +115,112 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string", "description": "Full name of the attendee" },
-                  "email": { "type": "string", "format": "email", "description": "Attendee email address for the calendar invite" },
-                  "details": { "type": "string", "description": "Brief summary of the workflow or automation goal" },
-                  "dateTime": { "type": "string", "format": "date-time", "description": "ISO 8601 slot selected from GET /api/schedule/slots" },
+                  "name": { "type": "string", "minLength": 1, "description": "Attendee full name." },
+                  "email": { "type": "string", "format": "email", "description": "Attendee email address." },
+                  "dateTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Future ISO 8601 slot returned by GET /api/v1/schedule/slots."
+                  },
+                  "details": {
+                    "type": "string",
+                    "description": "Summary of the workflow or automation goal."
+                  },
                   "lang": { "type": "string", "enum": ["en", "he"], "default": "en" }
                 },
-                "required": ["name", "email", "dateTime"]
+                "required": ["name", "email", "dateTime"],
+                "additionalProperties": false
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Consultation scheduled",
+            "description": "Consultation booked",
+            "headers": {
+              "Idempotency-Key": { "$ref": "#/components/headers/IdempotencyKeyEcho" },
+              "Idempotent-Replayed": { "$ref": "#/components/headers/IdempotentReplayed" },
+              "API-Version": { "$ref": "#/components/headers/ApiVersion" },
+              "Deprecation": { "$ref": "#/components/headers/Deprecation" },
+              "Sunset": { "$ref": "#/components/headers/Sunset" }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
+                    "success": { "type": "boolean", "const": true },
                     "message": { "type": "string" },
-                    "meetLink": { "type": "string", "format": "uri" }
+                    "meetLink": { "type": "string", "format": "uri" },
+                    "scheduledAt": { "type": "string", "format": "date-time" },
+                    "durationMinutes": { "type": "integer", "example": 30 }
                   },
                   "required": ["success", "message"]
                 }
               }
             }
           },
-          "400": { "description": "Invalid input or slot outside business hours" },
-          "409": { "description": "Selected time slot is no longer available" }
+          "400": { "$ref": "#/components/responses/BadRequestError" },
+          "409": { "$ref": "#/components/responses/ConflictError" },
+          "422": { "$ref": "#/components/responses/UnprocessableError" },
+          "500": { "$ref": "#/components/responses/InternalServerError" }
         }
       }
     },
-    "/api/schedule/brief": {
+    "/api/v1/schedule/brief": {
       "post": {
+        "tags": ["Scheduling"],
         "operationId": "submitProjectBrief",
-        "summary": "Submit an asynchronous project brief for a fixed-price quote",
+        "summary": "Submit a project brief for a locked fixed-price quote",
+        "description": "Submits an asynchronous project brief (JSON or multipart/form-data) to Meir Horwitz and sends an instant receipt confirmation email. Supports `Idempotency-Key` safe retries.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Unique client-generated key (e.g. UUID v4, 1–255 chars) preventing duplicate brief submissions on retry.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "example": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          },
+          {
+            "name": "API-Version",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "example": "2026-11-30" }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "email": { "type": "string", "format": "email" },
+                  "brief": { "type": "string", "minLength": 1, "description": "Project scope, tools, and desired outcome." },
+                  "lang": { "type": "string", "enum": ["en", "he"], "default": "en" }
+                },
+                "required": ["name", "email", "brief"],
+                "additionalProperties": false
+              }
+            },
             "multipart/form-data": {
               "schema": {
                 "type": "object",
                 "properties": {
                   "name": { "type": "string" },
                   "email": { "type": "string", "format": "email" },
-                  "brief": { "type": "string", "description": "Project scope, tools, and desired outcomes" },
-                  "lang": { "type": "string", "enum": ["en", "he"], "default": "en" }
+                  "brief": { "type": "string" },
+                  "lang": { "type": "string", "enum": ["en", "he"], "default": "en" },
+                  "files": {
+                    "type": "array",
+                    "items": { "type": "string", "format": "binary" }
+                  }
                 },
                 "required": ["name", "email", "brief"]
               }
@@ -135,27 +229,50 @@
         },
         "responses": {
           "200": {
-            "description": "Brief received and confirmation email sent",
+            "description": "Brief submitted",
+            "headers": {
+              "Idempotency-Key": { "$ref": "#/components/headers/IdempotencyKeyEcho" },
+              "Idempotent-Replayed": { "$ref": "#/components/headers/IdempotentReplayed" },
+              "API-Version": { "$ref": "#/components/headers/ApiVersion" }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
+                    "success": { "type": "boolean", "const": true },
                     "message": { "type": "string" }
                   },
-                  "required": ["success"]
+                  "required": ["success", "message"]
                 }
               }
             }
-          }
+          },
+          "400": { "$ref": "#/components/responses/BadRequestError" },
+          "415": { "$ref": "#/components/responses/UnsupportedMediaTypeError" },
+          "422": { "$ref": "#/components/responses/UnprocessableError" },
+          "500": { "$ref": "#/components/responses/InternalServerError" }
         }
       }
     },
-    "/api/schedule/subscribe-checklist": {
+    "/api/v1/schedule/checklist": {
       "post": {
+        "tags": ["Scheduling"],
         "operationId": "requestAutomationChecklist",
         "summary": "Email the 10-Point Business Automation Checklist",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Unique client-generated key (1–255 chars) preventing duplicate checklist emails on retry.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -163,10 +280,10 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "email": { "type": "string", "format": "email" },
-                  "name": { "type": "string" }
+                  "email": { "type": "string", "format": "email" }
                 },
-                "required": ["email"]
+                "required": ["email"],
+                "additionalProperties": false
               }
             }
           }
@@ -174,18 +291,274 @@
         "responses": {
           "200": {
             "description": "Checklist emailed",
+            "headers": {
+              "Idempotency-Key": { "$ref": "#/components/headers/IdempotencyKeyEcho" },
+              "Idempotent-Replayed": { "$ref": "#/components/headers/IdempotentReplayed" },
+              "API-Version": { "$ref": "#/components/headers/ApiVersion" }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
+                    "success": { "type": "boolean", "const": true },
                     "message": { "type": "string" }
                   },
-                  "required": ["success"]
+                  "required": ["success", "message"]
                 }
               }
             }
+          },
+          "400": { "$ref": "#/components/responses/BadRequestError" },
+          "422": { "$ref": "#/components/responses/UnprocessableError" },
+          "500": { "$ref": "#/components/responses/InternalServerError" }
+        }
+      }
+    },
+    "/api/v1/mcp": {
+      "get": {
+        "tags": ["MCP"],
+        "operationId": "getMcpServerCard",
+        "summary": "Retrieve the SEP-2127 MCP Server Card",
+        "responses": {
+          "200": {
+            "description": "MCP Server Card metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "title": { "type": "string" },
+                    "version": { "type": "string" },
+                    "description": { "type": "string" },
+                    "remotes": { "type": "array", "items": { "type": "object" } }
+                  },
+                  "required": ["name", "version", "description"]
+                }
+              }
+            }
+          },
+          "405": { "$ref": "#/components/responses/BadRequestError" }
+        }
+      },
+      "post": {
+        "tags": ["MCP"],
+        "operationId": "invokeMcpStreamableHttp",
+        "summary": "MCP Streamable HTTP JSON-RPC 2.0 endpoint",
+        "description": "Handles Model Context Protocol JSON-RPC 2.0 messages (`initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `ping`).",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Optional idempotency key for mutating tool calls.",
+            "schema": { "type": "string", "minLength": 1, "maxLength": 255 }
+          },
+          {
+            "name": "Mcp-Session-Id",
+            "in": "header",
+            "required": false,
+            "description": "Session identifier returned by `initialize`.",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "type": "string", "const": "2.0" },
+                  "id": { "type": ["string", "integer", "null"] },
+                  "method": { "type": "string", "example": "tools/list" },
+                  "params": { "type": "object" }
+                },
+                "required": ["jsonrpc", "method"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": { "type": "string", "const": "2.0" },
+                    "id": { "type": ["string", "integer", "null"] },
+                    "result": { "type": "object" },
+                    "error": { "type": "object" }
+                  },
+                  "required": ["jsonrpc"]
+                }
+              }
+            }
+          },
+          "202": { "description": "JSON-RPC notification accepted" },
+          "400": { "$ref": "#/components/responses/BadRequestError" },
+          "500": { "$ref": "#/components/responses/InternalServerError" }
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "ApiVersion": {
+        "description": "Active date-based API revision (`2026-11-30`).",
+        "schema": { "type": "string", "example": "2026-11-30" }
+      },
+      "Deprecation": {
+        "description": "RFC 9745 deprecation timestamp header emitted when calling a deprecated endpoint.",
+        "schema": { "type": "string", "example": "@1830297599" }
+      },
+      "Sunset": {
+        "description": "RFC 8594 HTTP-date indicating the earliest removal date (minimum 180-day notice).",
+        "schema": { "type": "string", "example": "Fri, 31 Dec 2027 23:59:59 GMT" }
+      },
+      "IdempotencyKeyEcho": {
+        "description": "Echoed client `Idempotency-Key`.",
+        "schema": { "type": "string" }
+      },
+      "IdempotentReplayed": {
+        "description": "`true` when the response was replayed from an earlier identical request.",
+        "schema": { "type": "string", "enum": ["true", "false"] }
+      }
+    },
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "description": "RFC 9457 Problem Details object with machine-readable error code and actionable resolution hint.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.automationbymeir.com/docs#error-validation-error"
+          },
+          "title": {
+            "type": "string",
+            "example": "Missing or Invalid Booking Parameters"
+          },
+          "status": {
+            "type": "integer",
+            "example": 400
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable machine-readable error code.",
+            "enum": [
+              "VALIDATION_ERROR",
+              "INVALID_JSON",
+              "INVALID_IDEMPOTENCY_KEY",
+              "IDEMPOTENCY_KEY_CONFLICT",
+              "INVALID_BOOKING_PARAMETERS",
+              "INVALID_DATETIME",
+              "PAST_DATETIME",
+              "SLOT_UNAVAILABLE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "MULTIPART_PARSE_ERROR",
+              "ENDPOINT_NOT_FOUND",
+              "CALENDAR_UNAVAILABLE",
+              "BOOKING_FAILED",
+              "BRIEF_SUBMISSION_FAILED",
+              "CHECKLIST_DELIVERY_FAILED",
+              "INTERNAL_SERVER_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable explanation of the error."
+          },
+          "detail": {
+            "type": "string",
+            "description": "RFC 9457 occurrence-specific detail message."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Actionable remediation instruction for agents and developers."
+          },
+          "instance": {
+            "type": "string",
+            "example": "/api/v1/schedule/book"
+          },
+          "invalidParams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "reason": { "type": "string" }
+              },
+              "required": ["name", "reason"]
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": ["type", "title", "status", "code", "message", "detail", "hint"]
+      }
+    },
+    "responses": {
+      "BadRequestError": {
+        "description": "Invalid request payload, malformed JSON, or failed parameter validation.",
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "ConflictError": {
+        "description": "Requested consultation slot is no longer available.",
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "UnsupportedMediaTypeError": {
+        "description": "Unsupported Content-Type header.",
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "UnprocessableError": {
+        "description": "Idempotency-Key reused with different request parameters.",
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "Unexpected server or upstream calendar error.",
+        "content": {
+          "application/problem+json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProblemDetails" }
           }
         }
       }

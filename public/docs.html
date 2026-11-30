@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>Automation by Meir API Documentation | ABM Developer Docs</title>
+  <meta name="description"
+    content="Official Automation by Meir (ABM) REST API v1 documentation: authentication, endpoints, Idempotency-Key retries, RFC 9457 typed JSON error responses, versioning & sunset policy, MCP server, and example requests.">
+  <link rel="canonical" href="https://www.automationbymeir.com/docs">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <link rel="service-desc" href="https://www.automationbymeir.com/openapi.json" type="application/openapi+json">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:title" content="Automation by Meir API Documentation | ABM">
+  <meta property="og:description" content="REST API v1, OpenAPI 3.1 schema, Idempotency-Key support, typed JSON errors, and MCP integration for ABM.">
+  <meta property="og:url" content="https://www.automationbymeir.com/docs">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Automation by Meir API Documentation",
+      "description": "Developer reference for the ABM REST API v1, Model Context Protocol (MCP) server, WebMCP tools, SDKs, and CLI usage.",
+      "url": "https://www.automationbymeir.com/docs",
+      "author": {
+        "@type": "Person",
+        "name": "Meir Horwitz"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/",
+        "sameAs": [
+          "https://github.com/automationbymeir",
+          "https://www.linkedin.com/in/meir-horwitz/"
+        ]
+      }
+    }
+  </script>
+  <style>
+    .dev-container { max-width: 1040px; margin: 0 auto; padding: 32px 24px 96px; }
+    .dev-grid { display: grid; gap: 28px; margin-top: 32px; }
+    .dev-card {
+      background: #13151B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 28px 30px;
+    }
+    .dev-card h2 { margin: 0 0 12px; font-size: 1.4rem; font-weight: 500; color: #F3F5F8; }
+    .dev-card h3 { margin: 22px 0 10px; font-size: 1.05rem; font-weight: 600; color: #72FFA3; }
+    .dev-card p, .dev-card li { color: #B4BCCB; line-height: 1.68; font-size: 0.96rem; }
+    .dev-card ul { padding-left: 20px; margin: 10px 0; }
+    .dev-pre {
+      background: #0D0E11;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #E5ECF6;
+      margin: 12px 0 0;
+    }
+    .dev-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-right: 8px;
+      background: rgba(52, 177, 255, 0.14);
+      color: #34B1FF;
+    }
+    .dev-badge.post {
+      background: rgba(114, 255, 163, 0.14);
+      color: #72FFA3;
+    }
+    .dev-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .dev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #191C24;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F3F5F8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .dev-pill:hover { border-color: #34B1FF; color: #34B1FF; }
+    .dev-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+    .dev-table th, .dev-table td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      text-align: left;
+      color: #C7CFDD;
+    }
+    .dev-table th { color: #F3F5F8; font-weight: 600; background: rgba(255, 255, 255, 0.03); }
+    code.inline {
+      font-family: 'IBM Plex Mono', monospace;
+      background: #191C24;
+      color: #72FFA3;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/docs" aria-current="page">API Docs</a>
+      <a href="/mcp">MCP Server</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/he/" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Developer Platform</div>
+              <ul class="drawer-links">
+                <li><a href="/docs" aria-current="page">API Documentation <span>→</span></a></li>
+                <li><a href="/mcp">MCP Server (Streamable HTTP) <span>→</span></a></li>
+                <li><a href="/sdk">SDK &amp; CLI Tools <span>→</span></a></li>
+                <li><a href="/openapi.json">OpenAPI 3.1 Spec <span>→</span></a></li>
+                <li><a href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub Organization <span>↗</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">ABM Studio</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/">Homepage</a></li>
+                <li><a href="/pricing">Plans &amp; Pricing</a></li>
+                <li><a href="/showcases.html">Case Studies</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="page-hero" aria-labelledby="api-docs-heading">
+      <div class="page-hero-inner">
+        <div class="eyebrow">Developer Reference · REST v1 &amp; Agentic Protocols</div>
+        <h1 class="page-hero-title" id="api-docs-heading">Automation by Meir API Documentation</h1>
+        <p class="page-hero-sub">
+          Integrate AI agents, orchestrators, and custom tools directly with ABM. Query real-time consultation availability, book 30-minute Google Meet discovery calls, and submit project briefs over versioned REST (<code class="inline">/api/v1</code>), Model Context Protocol (<code class="inline">/mcp</code>), or in-page WebMCP.
+        </p>
+
+        <div class="dev-links-bar">
+          <a class="dev-pill" href="/openapi.json">OpenAPI 3.1 Spec (JSON)</a>
+          <a class="dev-pill" href="/mcp">ABM MCP Server</a>
+          <a class="dev-pill" href="/sdk">SDK &amp; CLI Guide</a>
+          <a class="dev-pill" href="/.well-known/ard.json">ARD Discovery Catalog</a>
+          <a class="dev-pill" href="/docs.md">Markdown Docs</a>
+          <a class="dev-pill" href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub · automationbymeir ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="dev-container">
+      <div class="dev-grid">
+
+        <section class="dev-card" id="authentication">
+          <h2>1. Base URL &amp; Authentication</h2>
+          <p>All stable REST v1 endpoints are served over HTTPS from <code class="inline">https://www.automationbymeir.com/api/v1</code>.</p>
+          <ul>
+            <li><strong>Public Access:</strong> Consultation availability (<code class="inline">GET /api/v1/schedule/slots</code>), consultation booking (<code class="inline">POST /api/v1/schedule/book</code>), project brief intake (<code class="inline">POST /api/v1/schedule/brief</code>), and the <a href="/mcp" style="color:#72FFA3;">Streamable HTTP MCP server</a> (<code class="inline">POST /api/v1/mcp</code>) are publicly accessible without API keys so autonomous AI agents can act on behalf of users immediately.</li>
+            <li><strong>CORS &amp; Headers:</strong> Cross-origin requests are enabled (<code class="inline">Access-Control-Allow-Origin: *</code>) with exposed <code class="inline">API-Version</code>, <code class="inline">Idempotency-Key</code>, <code class="inline">Idempotent-Replayed</code>, <code class="inline">Deprecation</code>, <code class="inline">Sunset</code>, and <code class="inline">Mcp-Session-Id</code> headers.</li>
+          </ul>
+        </section>
+
+        <section class="dev-card" id="versioning">
+          <h2>2. Versioning &amp; Deprecation Policy</h2>
+          <p>ABM enforces a strict, predictable REST versioning and sunset lifecycle so agent integrations never break unexpectedly:</p>
+          <ul>
+            <li><strong>URI Path + Header Versioning:</strong> Major versions are isolated in the URL path (<code class="inline">/api/v1/*</code>), and every response carries <code class="inline">API-Version: 2026-11-30</code> and <code class="inline">X-API-Version: v1</code>.</li>
+            <li><strong>Non-Breaking Evolution:</strong> Additive optional fields and new endpoints are introduced within <code class="inline">v1</code> without breaking existing schemas.</li>
+            <li><strong>180-Day Sunset Guarantee:</strong> Before any version or endpoint is retired, ABM provides a minimum <strong>180-day deprecation window</strong> signaled via standard HTTP headers: RFC 9745 <code class="inline">Deprecation: @&lt;epoch&gt;</code>, RFC 8594 <code class="inline">Sunset: &lt;HTTP-date&gt;</code>, and <code class="inline">Link: &lt;/api/v1/...&gt;; rel="successor-version"</code>.</li>
+          </ul>
+        </section>
+
+        <section class="dev-card" id="idempotency">
+          <h2>3. Safe Retries with Idempotency-Key</h2>
+          <p>All write endpoints (<code class="inline">POST /api/v1/schedule/book</code>, <code class="inline">POST /api/v1/schedule/brief</code>, <code class="inline">POST /api/v1/schedule/checklist</code>) accept an <code class="inline">Idempotency-Key</code> request header (1–255 characters, UUID v4 recommended):</p>
+          <ul>
+            <li><strong>First Execution:</strong> Executes normally, persists the response for 24 hours, and returns <code class="inline">Idempotent-Replayed: false</code>.</li>
+            <li><strong>Network Retry:</strong> Resending the same <code class="inline">Idempotency-Key</code> and payload replays the stored JSON result with <code class="inline">Idempotent-Replayed: true</code> without creating duplicate calendar invites or sending duplicate emails.</li>
+            <li><strong>Payload Mismatch Protection:</strong> Reusing an existing <code class="inline">Idempotency-Key</code> with a different payload returns <code class="inline">422 Unprocessable Content</code> (<code class="inline">IDEMPOTENCY_KEY_CONFLICT</code>).</li>
+          </ul>
+        </section>
+
+        <section class="dev-card" id="errors">
+          <h2>4. Typed JSON Error Responses (RFC 9457)</h2>
+          <p>The ABM API never returns HTML error pages. Every <code class="inline">4xx</code> and <code class="inline">5xx</code> response returns <code class="inline">Content-Type: application/problem+json; charset=utf-8</code> with a machine-readable <code class="inline">code</code>, human-readable <code class="inline">message</code>/<code class="inline">detail</code>, and actionable <code class="inline">hint</code>:</p>
+          <pre class="dev-pre">{
+  "type": "https://www.automationbymeir.com/docs#error-validation-error",
+  "title": "Missing or Invalid Booking Parameters",
+  "status": 400,
+  "code": "VALIDATION_ERROR",
+  "message": "dateTime: An ISO 8601 dateTime from GET /api/v1/schedule/slots is required.",
+  "detail": "dateTime: An ISO 8601 dateTime from GET /api/v1/schedule/slots is required.",
+  "hint": "Fetch open slots via GET /api/v1/schedule/slots, then POST { name, email, dateTime, details } with an optional Idempotency-Key header.",
+  "instance": "/api/v1/schedule/book",
+  "invalidParams": [
+    { "name": "dateTime", "reason": "An ISO 8601 dateTime from GET /api/v1/schedule/slots is required." }
+  ],
+  "success": false,
+  "error": "dateTime: An ISO 8601 dateTime from GET /api/v1/schedule/slots is required."
+}</pre>
+
+          <table class="dev-table">
+            <thead>
+              <tr>
+                <th>HTTP Status</th>
+                <th>Machine Code</th>
+                <th>When Returned</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>400</td><td><code class="inline">VALIDATION_ERROR</code> / <code class="inline">INVALID_JSON</code></td><td>Missing/invalid fields or malformed JSON syntax</td></tr>
+              <tr><td>404</td><td><code class="inline">ENDPOINT_NOT_FOUND</code></td><td>Unknown API route</td></tr>
+              <tr><td>409</td><td><code class="inline">SLOT_UNAVAILABLE</code></td><td>Selected consultation time slot was just booked</td></tr>
+              <tr><td>415</td><td><code class="inline">UNSUPPORTED_MEDIA_TYPE</code></td><td>Unsupported <code class="inline">Content-Type</code> header</td></tr>
+              <tr><td>422</td><td><code class="inline">IDEMPOTENCY_KEY_CONFLICT</code></td><td>Same <code class="inline">Idempotency-Key</code> sent with different parameters</td></tr>
+              <tr><td>500</td><td><code class="inline">CALENDAR_UNAVAILABLE</code> / <code class="inline">INTERNAL_SERVER_ERROR</code></td><td>Transient upstream failure (safe to retry with <code class="inline">Idempotency-Key</code>)</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="dev-card" id="endpoints">
+          <h2>5. REST v1 Endpoints &amp; Example Requests</h2>
+
+          <h3><span class="dev-badge">GET</span> /api/v1/schedule/slots</h3>
+          <p>Returns real-time open 30-minute consultation slots over the next 7 days (<code class="inline">Asia/Jerusalem</code> offset included).</p>
+          <pre class="dev-pre">curl -sS https://www.automationbymeir.com/api/v1/schedule/slots \
+  -H "Accept: application/json"</pre>
+
+          <h3><span class="dev-badge post">POST</span> /api/v1/schedule/book</h3>
+          <p>Schedules a free 30-minute Google Meet consultation with Meir Horwitz and dispatches calendar invites.</p>
+          <pre class="dev-pre">curl -sS -X POST https://www.automationbymeir.com/api/v1/schedule/book \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000" \
+  -d '{
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "dateTime": "2026-12-02T10:00:00.000+02:00",
+    "details": "ERP invoice sync + Claude validation agent",
+    "lang": "en"
+  }'</pre>
+
+          <h3><span class="dev-badge post">POST</span> /api/v1/schedule/brief</h3>
+          <p>Submits an asynchronous project brief (<code class="inline">application/json</code> or <code class="inline">multipart/form-data</code>) for a fixed-price proposal within 1 business day.</p>
+          <pre class="dev-pre">curl -sS -X POST https://www.automationbymeir.com/api/v1/schedule/brief \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7" \
+  -d '{
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "brief": "Automate Monday.com -> Priority ERP order creation with Slack alerts.",
+    "lang": "en"
+  }'</pre>
+
+          <h3><span class="dev-badge post">POST</span> /api/v1/mcp</h3>
+          <p>Streamable HTTP Model Context Protocol endpoint. See full setup instructions on the dedicated <a href="/mcp" style="color:#72FFA3;">Automation by Meir MCP Server page</a>.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/pricing">Plans &amp; Pricing</a>
+        <a href="/showcases.html">Showcases</a>
+        <a href="/docs" aria-current="page">API Docs</a>
+        <a href="/mcp">MCP Server</a>
+        <a href="/sdk">SDK &amp; CLI</a>
+        <a href="https://github.com/automationbymeir" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. All rights reserved.</span>
+      <div class="arch-footer-legal">
+        <a href="/openapi.json">OpenAPI 3.1</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/abm-redesign.js"></script>
+</body>
+
+</html>

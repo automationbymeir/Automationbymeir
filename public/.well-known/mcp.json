@@ -1,14 +1,30 @@
 {
-  "name": "abm-automation-by-meir",
-  "title": "ABM — Automation by Meir",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.automationbymeir/abm-mcp-server",
+  "title": "Automation by Meir MCP Server",
   "version": "1.0.0",
-  "description": "Agentic capabilities for Automation by Meir (ABM): fixed-price AI & workflow automation packages, case studies, live consultation slot availability, and booking.",
-  "homepage": "https://www.automationbymeir.com",
-  "documentation": "https://www.automationbymeir.com/llms-full.txt",
-  "openapi": "https://www.automationbymeir.com/openapi.json",
-  "ard": "https://www.automationbymeir.com/.well-known/ard.json",
-  "webmcp": {
-    "script": "https://www.automationbymeir.com/webmcp.js",
-    "manifest": "https://www.automationbymeir.com/.well-known/webmcp-manifest.json"
-  }
+  "description": "Official Model Context Protocol (MCP) server for Automation by Meir (ABM). Inspect fixed-price AI & workflow automation packages, search verified ERP/Power Automate case studies, list live 30-minute consultation slots, schedule Google Meet consultations, and submit project briefs.",
+  "websiteUrl": "https://www.automationbymeir.com/mcp",
+  "repository": {
+    "url": "https://github.com/automationbymeir"
+  },
+  "icons": [
+    {
+      "src": "https://www.automationbymeir.com/logos/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": "180x180"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.automationbymeir.com/api/v1/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
 }

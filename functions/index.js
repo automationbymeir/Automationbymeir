@@ -8,13 +8,9 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const busboy = require("busboy");
 const getRawBody = require("raw-body");
-import * as admin from "firebase-admin";
-
-// Import Firebase Admin methods
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 
-// Initialize Firebase Admin
 initializeApp();
 const db = getFirestore();
 
@@ -29,7 +25,14 @@ import {
   createChecklistEmailContent,
   createChecklistNotificationEmailContent,
 } from "./emailTemplates.js";
-import { sendAgentFriendly404 } from "./notFound.js";
+import {
+  sendApiError,
+  apiVersioningMiddleware,
+  createIdempotencyMiddleware,
+  CURRENT_API_VERSION,
+} from "./apiHelpers.js";
+import { createMcpRouter, MCP_SERVER_CARD } from "./mcpServer.js";
+import { MCP_DOCS_HTML, MCP_DOCS_MARKDOWN } from "./mcpPage.js";
 
 const runtimeConfig = functions.config() ?? {};
 const schedulingConfig = runtimeConfig.scheduling ?? {};
@@ -85,7 +88,7 @@ async function getAuthorizedClient() {
     let serviceAccount;
     try {
       serviceAccount = JSON.parse(rawServiceAccount);
-    } catch (error) {
+    } catch {
       throw new Error("GOOGLE_SERVICE_ACCOUNT secret is not valid JSON.");
     }
 
@@ -114,6 +117,20 @@ async function getGmailClient() {
 
 function toDateTime(value) {
   return DateTime.fromISO(value, { zone: TIMEZONE });
+}
+
+function escapeHtml(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function isValidEmail(email) {
+  return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 async function fetchBusyEvents(calendar) {
@@ -146,7 +163,12 @@ function generateAvailableSlots(now, busySlots) {
   const slots = [];
 
   for (let dayOffset = 0; dayOffset < 7; dayOffset += 1) {
-    const day = now.plus({ days: dayOffset }).set({ hour: BUSINESS_START_HOUR, minute: 0, second: 0, millisecond: 0 });
+    const day = now.plus({ days: dayOffset }).set({
+      hour: BUSINESS_START_HOUR,
+      minute: 0,
+      second: 0,
+      millisecond: 0,
+    });
     const endOfDay = day.set({ hour: BUSINESS_END_HOUR, minute: 0, second: 0, millisecond: 0 });
 
     let slotStart = day;
@@ -174,10 +196,9 @@ async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
 
   let messageParts;
 
-  // If no attachments, use simple HTML email
   if (!attachments || attachments.length === 0) {
     messageParts = [
-      "Content-Type: text/html; charset=\"UTF-8\"",
+      'Content-Type: text/html; charset="UTF-8"',
       "MIME-Version: 1.0",
       `From: ABM - Automation by Meir <${NOTIFICATION_EMAIL}>`,
       `To: ${to}`,
@@ -186,28 +207,26 @@ async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
       htmlBody,
     ];
   } else {
-    // Use multipart/mixed for emails with attachments
     const boundary = `----=_Part_${uuidv4().replace(/-/g, "")}`;
     messageParts = [
-      `MIME-Version: 1.0`,
+      "MIME-Version: 1.0",
       `From: ABM - Automation by Meir <${NOTIFICATION_EMAIL}>`,
       `To: ${to}`,
       `Subject: ${encodedSubject}`,
       `Content-Type: multipart/mixed; boundary="${boundary}"`,
       "",
       `--${boundary}`,
-      `Content-Type: text/html; charset="UTF-8"`,
+      'Content-Type: text/html; charset="UTF-8"',
       "",
       htmlBody,
     ];
 
-    // Add attachments
     for (const attachment of attachments) {
       messageParts.push(
         `--${boundary}`,
         `Content-Type: ${attachment.contentType}; name="${attachment.filename}"`,
         `Content-Disposition: attachment; filename="${attachment.filename}"`,
-        `Content-Transfer-Encoding: base64`,
+        "Content-Transfer-Encoding: base64",
         "",
         attachment.content
       );
@@ -228,471 +247,654 @@ async function sendEmail({ to, subject, htmlBody, attachments = [] }) {
   });
 }
 
-const DEFAULT_ALLOWED_ORIGINS = [
-  "https://www.automationbymeir.com",
-  "https://automationbymeir.com",
-  "https://automationbymeir.web.app",
-  "http://localhost:5000",
-  "http://localhost:5173",
-  "http://localhost:5500",
-  "http://127.0.0.1:5500",
-];
+// Shared business actions used by both REST endpoints and the MCP Streamable HTTP server
+async function listSlotsAction() {
+  const calendar = await getCalendarClient();
+  const now = DateTime.now().setZone(TIMEZONE);
+  const busySlots = await fetchBusyEvents(calendar);
+  return generateAvailableSlots(now, busySlots);
+}
 
-const allowedOrigins = schedulingConfig.allowed_origins
-  ? schedulingConfig.allowed_origins.split(",").map((origin) => origin.trim()).filter(Boolean)
-  : DEFAULT_ALLOWED_ORIGINS;
+async function bookSlotAction({ name, email, details = "Automation consultation", dateTime, lang = "en" }) {
+  if (!name || !isValidEmail(email) || !dateTime) {
+    const err = new Error("Valid name, email, and ISO 8601 dateTime are required.");
+    err.code = "INVALID_BOOKING_PARAMETERS";
+    err.status = 400;
+    throw err;
+  }
 
+  const startTime = toDateTime(dateTime);
+  if (!startTime.isValid) {
+    const err = new Error("Invalid ISO 8601 dateTime provided.");
+    err.code = "INVALID_DATETIME";
+    err.status = 400;
+    throw err;
+  }
+
+  const now = DateTime.now().setZone(TIMEZONE);
+  if (startTime <= now) {
+    const err = new Error("Selected dateTime must be in the future.");
+    err.code = "PAST_DATETIME";
+    err.status = 400;
+    throw err;
+  }
+
+  const calendar = await getCalendarClient();
+  const endTime = startTime.plus({ minutes: MEETING_DURATION_MINUTES });
+
+  // Verify slot is still open to prevent double-booking
+  const busySlots = await fetchBusyEvents(calendar);
+  const conflict = busySlots.some((busy) => startTime < busy.end && endTime > busy.start);
+  if (conflict) {
+    const err = new Error("The requested consultation slot is no longer available.");
+    err.code = "SLOT_UNAVAILABLE";
+    err.status = 409;
+    throw err;
+  }
+
+  const cleanDetails = String(details || "Automation consultation").trim();
+  const description = `Project Details:\n\n${cleanDetails}\n\nClient Email: ${email}`;
+  const requestId = uuidv4();
+
+  const eventResponse = await calendar.events.insert({
+    calendarId: CALENDAR_ID,
+    conferenceDataVersion: 1,
+    sendUpdates: "all",
+    requestBody: {
+      summary: `Consultation: ${name}`,
+      description,
+      start: { dateTime: startTime.toISO(), timeZone: TIMEZONE },
+      end: { dateTime: endTime.toISO(), timeZone: TIMEZONE },
+      attendees: [{ email }],
+      conferenceData: {
+        createRequest: {
+          requestId,
+          conferenceSolutionKey: { type: "hangoutsMeet" },
+        },
+      },
+    },
+  });
+
+  const eventData = eventResponse.data;
+  const meetLink = eventData.hangoutLink ?? eventData.conferenceData?.entryPoints?.[0]?.uri ?? "";
+  const emailPayload = { name, email, details: cleanDetails, dateTime: startTime.toISO(), meetLink };
+
+  try {
+    const htmlBody = getEmailTemplate(
+      lang === "he"
+        ? createHebrewEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
+        : createEnglishEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES),
+      { lang: lang === "he" ? "he" : "en" }
+    );
+    await sendEmail({
+      to: email,
+      subject: lang === "he" ? "פגישת הייעוץ שלנו תואמה — ABM" : "Your Consultation is Scheduled — ABM",
+      htmlBody,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send confirmation email", emailError);
+  }
+
+  try {
+    const htmlBody = getEmailTemplate(
+      createNotificationEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
+    );
+    await sendEmail({
+      to: NOTIFICATION_EMAIL,
+      subject: `New Project Inquiry from ${name}`,
+      htmlBody,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send notification email", emailError);
+  }
+
+  return {
+    success: true,
+    message: "Meeting scheduled successfully.",
+    meetLink,
+    scheduledAt: startTime.toISO(),
+    durationMinutes: MEETING_DURATION_MINUTES,
+  };
+}
+
+async function submitBriefAction({ name, email, brief, lang = "en", attachments = [] }) {
+  if (!name || !isValidEmail(email) || !brief) {
+    const err = new Error("Valid name, email, and project brief are required.");
+    err.code = "MISSING_REQUIRED_FIELDS";
+    err.status = 400;
+    throw err;
+  }
+
+  const escapedName = escapeHtml(name);
+  const escapedEmail = escapeHtml(email);
+  const escapedBrief = escapeHtml(brief);
+
+  try {
+    const isHeBrief = lang === "he";
+    const confirmationHtml = getEmailTemplate(
+      isHeBrief
+        ? createHebrewBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief })
+        : createBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief }),
+      { lang: isHeBrief ? "he" : "en" }
+    );
+    await sendEmail({
+      to: email,
+      subject: isHeBrief
+        ? "קיבלתי את פנייתך — ABM | Automation by Meir"
+        : "We've Received Your Project Brief — ABM",
+      htmlBody: confirmationHtml,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send brief confirmation email", { error: emailError.message });
+  }
+
+  try {
+    const notificationHtml = getEmailTemplate(
+      createBriefNotificationEmailContent(
+        { name: escapedName, email: escapedEmail, brief: escapedBrief, attachmentCount: attachments.length },
+        attachments.length > 0
+      )
+    );
+    await sendEmail({
+      to: NOTIFICATION_EMAIL,
+      subject: `New Custom Project Brief from ${escapedName}`,
+      htmlBody: notificationHtml,
+      attachments,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send brief notification email", { error: emailError.message });
+  }
+
+  return {
+    success: true,
+    message: "Brief submitted successfully. You will receive a confirmation email shortly.",
+  };
+}
+
+async function sendChecklistAction({ email, ip = "unknown", userAgent = "unknown" }) {
+  if (!isValidEmail(email)) {
+    const err = new Error("A valid email address is required.");
+    err.code = "INVALID_EMAIL";
+    err.status = 400;
+    throw err;
+  }
+
+  try {
+    await db.collection("checklist_leads").add({
+      email,
+      source: "api_or_popup",
+      createdAt: FieldValue.serverTimestamp(),
+      ip,
+      userAgent,
+    });
+  } catch (dbError) {
+    functions.logger.error("Failed to save checklist lead to Firestore (non-fatal)", dbError);
+  }
+
+  try {
+    const htmlBody = getEmailTemplate(createChecklistEmailContent());
+    await sendEmail({
+      to: email,
+      subject: "Your 10-Point Automation Checklist | Automation by Meir",
+      htmlBody,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send checklist email", emailError);
+  }
+
+  try {
+    const notifyHtml = getEmailTemplate(createChecklistNotificationEmailContent(email));
+    await sendEmail({
+      to: NOTIFICATION_EMAIL,
+      subject: `New Checklist Lead: ${email}`,
+      htmlBody: notifyHtml,
+    });
+  } catch (emailError) {
+    functions.logger.error("Failed to send checklist lead notification", emailError);
+  }
+
+  return { success: true, message: "Checklist sent successfully." };
+}
+
+// Open CORS for public API & MCP interoperability while exposing standard headers
 const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-      return;
-    }
-
-    callback(new Error(`Origin ${origin} is not allowed by CORS policy`));
-  },
-  methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  origin: true,
+  methods: ["GET", "POST", "DELETE", "OPTIONS"],
+  allowedHeaders: [
+    "Content-Type",
+    "Accept",
+    "Authorization",
+    "Idempotency-Key",
+    "API-Version",
+    "Mcp-Session-Id",
+    "MCP-Protocol-Version",
+    "Last-Event-ID",
+  ],
+  exposedHeaders: [
+    "Idempotency-Key",
+    "Idempotent-Replayed",
+    "API-Version",
+    "X-API-Version",
+    "Deprecation",
+    "Sunset",
+    "Mcp-Session-Id",
+    "MCP-Protocol-Version",
+  ],
 };
 
 const app = express();
 app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
+app.use(apiVersioningMiddleware);
 
-// Middleware to handle multipart parsing using busboy directly
-// MUST be defined before express.json() to avoid consuming the stream
-const handleMultipart = async (req, res, next) => {
-  // Log request info
-  functions.logger.info("Brief request received", {
-    method: req.method,
-    contentType: req.headers['content-type'],
-    contentLength: req.headers['content-length']
-  });
+const jsonParser = express.json({ limit: "2mb" });
 
-  const contentType = req.headers['content-type'] || '';
-  if (!contentType.includes('multipart/form-data')) {
-    return res.status(400).json({ success: false, error: "Request must be multipart/form-data" });
+// Supports BOTH multipart/form-data (browser file uploads) AND application/json (REST API agents)
+const handleBriefBody = async (req, res, next) => {
+  const contentType = String(req.headers["content-type"] || "").toLowerCase();
+  if (contentType.includes("application/json")) {
+    return jsonParser(req, res, (err) => {
+      if (err) {
+        return sendApiError(res, req, {
+          status: 400,
+          code: "INVALID_JSON",
+          title: "Malformed JSON Payload",
+          message: "The request body could not be parsed as valid JSON.",
+          hint: "Ensure Content-Type is application/json with valid RFC 8259 JSON syntax, or submit multipart/form-data.",
+        });
+      }
+      req.files = [];
+      return next();
+    });
   }
 
-  // Initialize body and files
+  if (!contentType.includes("multipart/form-data")) {
+    return sendApiError(res, req, {
+      status: 415,
+      code: "UNSUPPORTED_MEDIA_TYPE",
+      title: "Unsupported Media Type",
+      message: "Expected Content-Type: application/json or multipart/form-data.",
+      hint: "Set Content-Type: application/json with { name, email, brief } or use multipart/form-data for file attachments.",
+    });
+  }
+
   req.body = {};
   req.files = [];
 
   try {
-    // Get the raw body as a buffer first (avoids streaming issues with Firebase Functions)
-    let rawBody;
-    if (req.rawBody) {
-      rawBody = req.rawBody;
-    } else {
-      rawBody = await getRawBody(req, {
-        length: req.headers['content-length'],
-        limit: '50mb', // Total request size limit
-        encoding: false // Return as buffer
-      });
-    }
+    const rawBody = req.rawBody
+      ? req.rawBody
+      : await getRawBody(req, {
+          length: req.headers["content-length"],
+          limit: "50mb",
+          encoding: false,
+        });
 
-    return new Promise((resolve, reject) => {
-      const busboyInstance = busboy({ headers: req.headers, limits: { fileSize: 10 * 1024 * 1024 } }); // 10MB limit
+    await new Promise((resolve, reject) => {
+      const busboyInstance = busboy({ headers: req.headers, limits: { fileSize: 10 * 1024 * 1024 } });
       let fileCount = 0;
       const maxFiles = 10;
-      let hasError = false;
 
-      busboyInstance.on('file', (name, file, info) => {
+      busboyInstance.on("file", (name, file, info) => {
         const { filename, encoding, mimeType } = info;
-
         if (fileCount >= maxFiles) {
-          file.resume(); // Drain the file stream
+          file.resume();
           return;
         }
-
         fileCount++;
         const chunks = [];
         let totalSize = 0;
-
-        file.on('data', (chunk) => {
+        file.on("data", (chunk) => {
           totalSize += chunk.length;
           if (totalSize > 10 * 1024 * 1024) {
-            file.resume(); // Drain if too large
+            file.resume();
             return;
           }
           chunks.push(chunk);
         });
-
-        file.on('end', () => {
-          if (totalSize <= 10 * 1024 * 1024) {
+        file.on("end", () => {
+          if (totalSize <= 10 * 1024 * 1024 && filename) {
             req.files.push({
               fieldname: name,
               originalname: filename,
-              encoding: encoding,
+              encoding,
               mimetype: mimeType,
               buffer: Buffer.concat(chunks),
-              size: totalSize
+              size: totalSize,
             });
           }
         });
-
-        file.on('error', (err) => {
-          if (!hasError) {
-            hasError = true;
-            functions.logger.error("File stream error", { error: err.message });
-          }
-        });
       });
 
-      busboyInstance.on('field', (name, value, info) => {
+      busboyInstance.on("field", (name, value) => {
         req.body[name] = value;
       });
 
-      busboyInstance.on('finish', () => {
-        if (!hasError) {
-          functions.logger.info("Multipart parsing finished", {
-            bodyKeys: Object.keys(req.body),
-            filesCount: req.files.length
-          });
-          resolve();
-          next();
-        }
-      });
+      busboyInstance.on("finish", resolve);
+      busboyInstance.on("error", reject);
 
-      busboyInstance.on('error', (err) => {
-        if (!hasError) {
-          hasError = true;
-          functions.logger.error("Busboy error", { error: err.message, stack: err.stack });
-          reject(err);
-          res.status(400).json({ success: false, error: `File upload error: ${err.message}` });
-        }
-      });
-
-      // Create a readable stream from the buffer and pipe to busboy
-      const stream = require('stream');
+      const stream = require("stream");
       const readable = new stream.Readable();
       readable.push(rawBody);
       readable.push(null);
       readable.pipe(busboyInstance);
-    }).catch((err) => {
-      // Error already handled in busboy error handler
     });
+
+    return next();
   } catch (error) {
-    functions.logger.error("Failed to read request body", { error: error.message });
-    return res.status(400).json({ success: false, error: `Failed to read request: ${error.message}` });
-  }
-};
-
-const handleBriefSubmission = async (req, res) => {
-  try {
-    functions.logger.info("Brief submission received", {
-      body: req.body,
-      files: req.files?.length || 0,
-      contentType: req.headers['content-type']
-    });
-
-    const { name, email, brief, lang = "en" } = req.body;
-
-    functions.logger.info("Parsed form data", {
-      name: name ? `${name.substring(0, 20)}...` : 'missing',
-      email: email ? `${email.substring(0, 20)}...` : 'missing',
-      brief: brief ? `${brief.substring(0, 50)}...` : 'missing',
-      bodyKeys: Object.keys(req.body || {}),
-      filesCount: req.files?.length || 0
-    });
-
-    if (!name || !email || !brief) {
-      const missing = [];
-      if (!name) missing.push('name');
-      if (!email) missing.push('email');
-      if (!brief) missing.push('brief');
-      functions.logger.warn("Missing required fields", { missing, bodyKeys: Object.keys(req.body || {}) });
-      res.status(400).json({
-        success: false,
-        error: `Missing required fields: ${missing.join(', ')}. Please make sure all fields are filled out.`
-      });
-      return;
-    }
-
-    // Process attachments
-    const attachments = [];
-    if (req.files && req.files.length > 0) {
-      // Filter to only actual file uploads (fieldname === 'files')
-      const fileUploads = req.files.filter(file => file.fieldname === 'files');
-      for (const file of fileUploads) {
-        attachments.push({
-          filename: file.originalname,
-          contentType: file.mimetype,
-          content: file.buffer.toString("base64"),
-        });
-      }
-    }
-
-    // Escape HTML in brief content for safety, but preserve line breaks
-    const escapeHtml = (text) => {
-      if (!text) return '';
-      return String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    };
-
-    // Escape names and email (simple text)
-    const escapedName = escapeHtml(name);
-    const escapedEmail = escapeHtml(email);
-    // Brief content will be displayed with pre-wrap, so just escape HTML tags
-    const escapedBrief = escapeHtml(brief);
-
-    // Send confirmation email to user
-    try {
-      const isHeBrief = lang === "he";
-      functions.logger.info("Sending confirmation email to user", { email, lang });
-      const confirmationHtml = getEmailTemplate(
-        isHeBrief
-          ? createHebrewBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief })
-          : createBriefConfirmationEmailContent({ name: escapedName, brief: escapedBrief }),
-        { lang: isHeBrief ? "he" : "en" }
-      );
-      await sendEmail({
-        to: email,
-        subject: isHeBrief
-          ? "קיבלתי את פנייתך — ABM | Automation by Meir"
-          : "We've Received Your Project Brief — ABM",
-        htmlBody: confirmationHtml,
-      });
-      functions.logger.info("Confirmation email sent successfully");
-    } catch (emailError) {
-      functions.logger.error("Failed to send confirmation email", { error: emailError.message, stack: emailError.stack });
-      // Don't fail the request if confirmation email fails
-    }
-
-    // Send notification email to me with attachments
-    try {
-      functions.logger.info("Sending notification email", { to: NOTIFICATION_EMAIL, attachments: attachments.length });
-      const notificationHtml = getEmailTemplate(
-        createBriefNotificationEmailContent(
-          { name: escapedName, email: escapedEmail, brief: escapedBrief, attachmentCount: attachments.length },
-          attachments.length > 0
-        )
-      );
-      await sendEmail({
-        to: NOTIFICATION_EMAIL,
-        subject: `New Custom Project Brief from ${escapedName}`,
-        htmlBody: notificationHtml,
-        attachments: attachments,
-      });
-      functions.logger.info("Notification email sent successfully");
-    } catch (emailError) {
-      functions.logger.error("Failed to send notification email", { error: emailError.message, stack: emailError.stack });
-      // Still return success even if notification fails, but log it
-    }
-
-    res.json({
-      success: true,
-      message: "Brief submitted successfully. You will receive a confirmation email shortly.",
-    });
-  } catch (error) {
-    functions.logger.error("Failed to process brief submission", {
-      error: error.message,
-      stack: error.stack,
-      name: error.name
-    });
-    res.status(500).json({
-      success: false,
-      error: error.message || "Failed to submit brief.",
-      details: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    return sendApiError(res, req, {
+      status: 400,
+      code: "MULTIPART_PARSE_ERROR",
+      title: "Invalid Multipart Form Data",
+      message: `Failed to parse multipart form upload: ${error.message}`,
+      hint: "Check multipart boundary headers and ensure individual files do not exceed 10 MB.",
     });
   }
 };
 
-app.use(express.json());
-
-app.get("/", (req, res) => {
-  res.json({ status: "ok" });
+// Parse JSON for all non-multipart routes and catch syntax errors as typed JSON
+app.use((req, res, next) => {
+  const ct = String(req.headers["content-type"] || "").toLowerCase();
+  if (ct.includes("multipart/form-data")) {
+    return next();
+  }
+  return jsonParser(req, res, (err) => {
+    if (err) {
+      return sendApiError(res, req, {
+        status: 400,
+        code: "INVALID_JSON",
+        title: "Malformed JSON Payload",
+        message: "The request body contains invalid JSON syntax.",
+        hint: "Validate your JSON payload before sending, and verify Content-Type: application/json.",
+      });
+    }
+    return next();
+  });
 });
 
+// Mount MCP Streamable HTTP server at /api/v1/mcp, /api/mcp, and POST/DELETE /mcp
+const mcpHandler = createMcpRouter({
+  timezone: TIMEZONE,
+  listSlots: listSlotsAction,
+  bookSlot: bookSlotAction,
+  submitBrief: submitBriefAction,
+  sendChecklist: sendChecklistAction,
+});
+
+app.all("/api/v1/mcp", mcpHandler);
+app.all("/api/mcp", mcpHandler);
+app.get("/mcp", (req, res) => {
+  const accept = String(req.headers.accept || "").toLowerCase();
+  if (
+    req.headers["mcp-session-id"] ||
+    (accept.includes("text/event-stream") && !accept.includes("text/html"))
+  ) {
+    return mcpHandler(req, res);
+  }
+  res.set("Vary", "Accept");
+  if (accept.includes("text/markdown") || accept.includes("text/x-markdown")) {
+    return res
+      .status(200)
+      .set("Content-Type", "text/markdown; charset=utf-8")
+      .send(MCP_DOCS_MARKDOWN);
+  }
+  if (accept.includes("application/json") && !accept.includes("text/html")) {
+    return res.status(200).json(MCP_SERVER_CARD);
+  }
+  return res
+    .status(200)
+    .set("Content-Type", "text/html; charset=utf-8")
+    .send(MCP_DOCS_HTML);
+});
+app.post("/mcp", mcpHandler);
+app.delete("/mcp", mcpHandler);
+app.options("/mcp", mcpHandler);
+
+// Root /api and /api/v1 index discovery endpoint
+const apiIndexPayload = {
+  success: true,
+  service: "ABM — Automation by Meir Public API",
+  version: "v1",
+  apiVersionDate: CURRENT_API_VERSION,
+  documentationUrl: "https://www.automationbymeir.com/docs",
+  openapiUrl: "https://www.automationbymeir.com/openapi.json",
+  mcpServerUrl: "https://www.automationbymeir.com/api/v1/mcp",
+  mcpServerCardUrl: "https://www.automationbymeir.com/.well-known/mcp/server-card.json",
+  deprecationPolicyUrl: "https://www.automationbymeir.com/docs#versioning",
+  endpoints: {
+    listSlots: "GET https://www.automationbymeir.com/api/v1/schedule/slots",
+    bookConsultation: "POST https://www.automationbymeir.com/api/v1/schedule/book",
+    submitBrief: "POST https://www.automationbymeir.com/api/v1/schedule/brief",
+    requestChecklist: "POST https://www.automationbymeir.com/api/v1/schedule/checklist",
+    mcpStreamableHttp: "POST https://www.automationbymeir.com/api/v1/mcp",
+  },
+};
+
+app.get(["/", "/api", "/api/", "/api/v1", "/api/v1/"], (req, res) => {
+  res.json(apiIndexPayload);
+});
+
+const idempotencyMiddleware = createIdempotencyMiddleware(db, functions.logger);
 const scheduleRouter = express.Router();
 
-// Register the brief endpoints on the scheduleRouter instead of root app
-scheduleRouter.options("/brief", cors(corsOptions), (req, res) => {
-  res.sendStatus(200);
+scheduleRouter.get("/", (req, res) => {
+  res.json({
+    success: true,
+    status: "ok",
+    version: "v1",
+    apiVersion: CURRENT_API_VERSION,
+    documentationUrl: "https://www.automationbymeir.com/docs",
+  });
 });
-scheduleRouter.post("/brief", cors(corsOptions), handleMultipart, handleBriefSubmission);
 
-// Cookie Consent Endpoint
-scheduleRouter.post("/cookie-consent", cors(corsOptions), async (req, res) => {
+scheduleRouter.get("/slots", async (req, res) => {
   try {
-    const { userAgent, timestamp, consentType, url } = req.body;
+    const slots = await listSlotsAction();
+    res.json({
+      success: true,
+      timezone: TIMEZONE,
+      durationMinutes: MEETING_DURATION_MINUTES,
+      slots,
+    });
+  } catch (error) {
+    functions.logger.error("Failed to fetch slots", error);
+    sendApiError(res, req, {
+      status: 500,
+      code: "CALENDAR_UNAVAILABLE",
+      title: "Calendar Service Temporarily Unavailable",
+      message: "Could not retrieve open consultation slots at this moment.",
+      hint: "Retry after a few seconds using exponential backoff, or contact service@automationbymeir.com.",
+    });
+  }
+});
 
-    // Store in Firestore
+scheduleRouter.post("/book", idempotencyMiddleware, async (req, res) => {
+  const { name, email, details, dateTime, lang = "en" } = req.body ?? {};
+  const invalidParams = [];
+  if (!name || !String(name).trim()) {
+    invalidParams.push({ name: "name", reason: "Attendee full name is required." });
+  }
+  if (!isValidEmail(email)) {
+    invalidParams.push({ name: "email", reason: "A valid email address is required." });
+  }
+  if (!dateTime || !String(dateTime).trim()) {
+    invalidParams.push({
+      name: "dateTime",
+      reason: "An ISO 8601 dateTime from GET /api/v1/schedule/slots is required.",
+    });
+  }
+
+  if (invalidParams.length > 0) {
+    return sendApiError(res, req, {
+      status: 400,
+      code: "VALIDATION_ERROR",
+      title: "Missing or Invalid Booking Parameters",
+      message: invalidParams.map((p) => `${p.name}: ${p.reason}`).join(" "),
+      hint: "Fetch open slots via GET /api/v1/schedule/slots, then POST { name, email, dateTime, details } with an optional Idempotency-Key header.",
+      invalidParams,
+    });
+  }
+
+  try {
+    const result = await bookSlotAction({ name, email, details, dateTime, lang });
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error.status === 409 || error.code === "SLOT_UNAVAILABLE") {
+      return sendApiError(res, req, {
+        status: 409,
+        code: "SLOT_UNAVAILABLE",
+        title: "Consultation Slot Unavailable",
+        message: error.message,
+        hint: "Call GET /api/v1/schedule/slots to retrieve the latest available time slots and select another slot.",
+      });
+    }
+    if (error.status === 400) {
+      return sendApiError(res, req, {
+        status: 400,
+        code: error.code || "INVALID_BOOKING_PARAMETERS",
+        title: "Invalid Booking Request",
+        message: error.message,
+        hint: "Pass a future ISO 8601 dateTime string returned by GET /api/v1/schedule/slots.",
+      });
+    }
+    functions.logger.error("Failed to schedule meeting", error);
+    return sendApiError(res, req, {
+      status: 500,
+      code: "BOOKING_FAILED",
+      title: "Consultation Booking Failed",
+      message: "An unexpected error occurred while scheduling the consultation.",
+      hint: "Retry with the same Idempotency-Key header, or email service@automationbymeir.com directly.",
+    });
+  }
+});
+
+scheduleRouter.post("/brief", handleBriefBody, idempotencyMiddleware, async (req, res) => {
+  const name = req.body?.name;
+  const email = req.body?.email;
+  const brief = req.body?.brief || req.body?.details;
+  const lang = req.body?.lang || "en";
+
+  const invalidParams = [];
+  if (!name || !String(name).trim()) invalidParams.push({ name: "name", reason: "Name is required." });
+  if (!isValidEmail(email)) invalidParams.push({ name: "email", reason: "A valid email address is required." });
+  if (!brief || !String(brief).trim()) {
+    invalidParams.push({ name: "brief", reason: "Project brief description is required." });
+  }
+
+  if (invalidParams.length > 0) {
+    return sendApiError(res, req, {
+      status: 400,
+      code: "VALIDATION_ERROR",
+      title: "Missing or Invalid Brief Fields",
+      message: invalidParams.map((p) => `${p.name}: ${p.reason}`).join(" "),
+      hint: "Include name, email, and brief in your JSON or multipart/form-data request body.",
+      invalidParams,
+    });
+  }
+
+  const attachments = (req.files || [])
+    .filter((f) => f.fieldname === "files")
+    .map((file) => ({
+      filename: file.originalname,
+      contentType: file.mimetype,
+      content: file.buffer.toString("base64"),
+    }));
+
+  try {
+    const result = await submitBriefAction({ name, email, brief, lang, attachments });
+    return res.status(200).json(result);
+  } catch (error) {
+    functions.logger.error("Failed to process brief submission", error);
+    return sendApiError(res, req, {
+      status: 500,
+      code: "BRIEF_SUBMISSION_FAILED",
+      title: "Brief Submission Failed",
+      message: "Could not submit the project brief at this time.",
+      hint: "Retry with the same Idempotency-Key header or email service@automationbymeir.com.",
+    });
+  }
+});
+
+const checklistHandler = async (req, res) => {
+  const { email } = req.body ?? {};
+  if (!isValidEmail(email)) {
+    return sendApiError(res, req, {
+      status: 400,
+      code: "VALIDATION_ERROR",
+      title: "Invalid Email Address",
+      message: "A valid email field is required in the JSON request body.",
+      hint: "Send POST { \"email\": \"you@company.com\" } with Content-Type: application/json.",
+      invalidParams: [{ name: "email", reason: "Must be a valid email address." }],
+    });
+  }
+
+  try {
+    const result = await sendChecklistAction({
+      email,
+      ip: req.headers["x-forwarded-for"] || req.connection?.remoteAddress || "unknown",
+      userAgent: req.headers["user-agent"] || "unknown",
+    });
+    return res.status(200).json(result);
+  } catch (error) {
+    functions.logger.error("Failed to process checklist request", error);
+    return sendApiError(res, req, {
+      status: 500,
+      code: "CHECKLIST_DELIVERY_FAILED",
+      title: "Checklist Delivery Failed",
+      message: "Failed to dispatch the automation checklist email.",
+      hint: "Retry with the same Idempotency-Key header in a few moments.",
+    });
+  }
+};
+
+scheduleRouter.post("/checklist", idempotencyMiddleware, checklistHandler);
+scheduleRouter.post("/subscribe-checklist", idempotencyMiddleware, checklistHandler);
+
+scheduleRouter.post("/cookie-consent", idempotencyMiddleware, async (req, res) => {
+  try {
+    const { userAgent, timestamp, consentType, url } = req.body ?? {};
     await db.collection("cookie_consents").add({
       userAgent: userAgent || "unknown",
       timestamp: timestamp || new Date().toISOString(),
       consentType: consentType || "all",
       url: url || "",
-      ip: req.headers['x-forwarded-for'] || req.connection.remoteAddress || "unknown",
-      createdAt: FieldValue.serverTimestamp()
+      ip: req.headers["x-forwarded-for"] || req.connection?.remoteAddress || "unknown",
+      createdAt: FieldValue.serverTimestamp(),
     });
-
-    res.json({ success: true });
+    return res.status(200).json({ success: true });
   } catch (error) {
     functions.logger.error("Error recording consent", error);
-    // Don't fail visible to user, just log it
-    res.status(200).json({ success: true, note: "logged_error" });
+    return res.status(200).json({ success: true, note: "logged_error" });
   }
 });
 
-// Checklist download endpoint - sends email + saves lead to Firestore
-scheduleRouter.post("/checklist", cors(corsOptions), async (req, res) => {
-  const { email } = req.body ?? {};
-
-  if (!email) {
-    res.status(400).json({ success: false, error: "Email is required." });
-    return;
-  }
-
-  try {
-    // Save lead to Firestore (non-blocking — don't fail if Firestore is unavailable)
-    try {
-      await db.collection("checklist_leads").add({
-        email,
-        source: "exit_popup",
-        createdAt: FieldValue.serverTimestamp(),
-        ip: req.headers["x-forwarded-for"] || req.connection?.remoteAddress || "unknown",
-        userAgent: req.headers["user-agent"] || "unknown",
-      });
-      functions.logger.info("Checklist lead saved", { email });
-    } catch (dbError) {
-      functions.logger.error("Failed to save checklist lead to Firestore (non-fatal)", dbError);
-    }
-
-    // Send checklist email to the visitor
-    try {
-      const htmlBody = getEmailTemplate(createChecklistEmailContent());
-      await sendEmail({
-        to: email,
-        subject: "Your 10-Point Automation Checklist | Automation by Meir",
-        htmlBody,
-      });
-      functions.logger.info("Checklist email sent", { email });
-    } catch (emailError) {
-      functions.logger.error("Failed to send checklist email", emailError);
-    }
-
-    // Notify Meir about new lead
-    try {
-      const notifyHtml = getEmailTemplate(createChecklistNotificationEmailContent(email));
-      await sendEmail({
-        to: NOTIFICATION_EMAIL,
-        subject: `New Checklist Lead: ${email}`,
-        htmlBody: notifyHtml,
-      });
-    } catch (emailError) {
-      functions.logger.error("Failed to send checklist lead notification", emailError);
-    }
-
-    res.json({ success: true, message: "Checklist sent successfully." });
-  } catch (error) {
-    functions.logger.error("Failed to process checklist request", error);
-    res.status(500).json({ success: false, error: "Failed to send checklist." });
-  }
-});
-
-scheduleRouter.get("/slots", async (req, res) => {
-  try {
-    const calendar = await getCalendarClient();
-    const now = DateTime.now().setZone(TIMEZONE);
-    const busySlots = await fetchBusyEvents(calendar);
-    const available = generateAvailableSlots(now, busySlots);
-    res.json({ success: true, slots: available });
-  } catch (error) {
-    functions.logger.error("Failed to fetch slots", error);
-    res.status(500).json({ success: false, error: "Could not retrieve slots." });
-  }
-});
-
-scheduleRouter.post("/book", async (req, res) => {
-  const { name, email, details, dateTime, lang = "en" } = req.body ?? {};
-
-  if (!name || !email || !details || !dateTime) {
-    res.status(400).json({ success: false, error: "Missing required fields." });
-    return;
-  }
-
-  try {
-    const calendar = await getCalendarClient();
-    const startTime = toDateTime(dateTime);
-
-    if (!startTime.isValid) {
-      res.status(400).json({ success: false, error: "Invalid dateTime provided." });
-      return;
-    }
-
-    const endTime = startTime.plus({ minutes: MEETING_DURATION_MINUTES });
-
-    const description = `Project Details:\n\n${details}\n\nClient Email: ${email}`;
-    const requestId = uuidv4();
-
-    const eventResponse = await calendar.events.insert({
-      calendarId: CALENDAR_ID,
-      conferenceDataVersion: 1,
-      sendUpdates: "all",
-      requestBody: {
-        summary: `Consultation: ${name}`,
-        description,
-        start: { dateTime: startTime.toISO(), timeZone: TIMEZONE },
-        end: { dateTime: endTime.toISO(), timeZone: TIMEZONE },
-        attendees: [{ email }],
-        conferenceData: {
-          createRequest: {
-            requestId,
-            conferenceSolutionKey: { type: "hangoutsMeet" },
-          },
-        },
-      },
-    });
-
-    const eventData = eventResponse.data;
-    const meetLink = eventData.hangoutLink ?? eventData.conferenceData?.entryPoints?.[0]?.uri ?? "";
-
-    const emailPayload = { name, email, details, dateTime: startTime.toISO(), meetLink };
-
-    try {
-      const htmlBody = getEmailTemplate(
-        lang === "he"
-          ? createHebrewEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
-          : createEnglishEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES),
-        { lang: lang === "he" ? "he" : "en" }
-      );
-      await sendEmail({
-        to: email,
-        subject: lang === "he" ? "פגישת הייעוץ שלנו תואמה — ABM" : "Your Consultation is Scheduled — ABM",
-        htmlBody,
-      });
-    } catch (emailError) {
-      functions.logger.error("Failed to send confirmation email", emailError);
-    }
-
-    try {
-      const htmlBody = getEmailTemplate(
-        createNotificationEmailContent(emailPayload, TIMEZONE, MEETING_DURATION_MINUTES)
-      );
-      await sendEmail({
-        to: NOTIFICATION_EMAIL,
-        subject: `New Project Inquiry from ${name}`,
-        htmlBody,
-      });
-    } catch (emailError) {
-      functions.logger.error("Failed to send notification email", emailError);
-    }
-
-    res.json({ success: true, message: "Meeting scheduled successfully.", meetLink });
-  } catch (error) {
-    functions.logger.error("Failed to schedule meeting", error);
-    res.status(500).json({ success: false, error: "Failed to schedule meeting." });
-  }
-});
-
-app.use(scheduleRouter);
+// Mount versioned v1 API (canonical) and legacy unversioned aliases (with Sunset/Deprecation headers)
+app.use("/api/v1/schedule", scheduleRouter);
 app.use("/api/schedule", scheduleRouter);
-app.use((req, res) => sendAgentFriendly404(req, res));
+app.use(scheduleRouter);
+
+// Always return structured JSON 404 for unknown /api/* routes — never HTML
+app.use((req, res) => {
+  sendApiError(res, req, {
+    status: 404,
+    code: "ENDPOINT_NOT_FOUND",
+    title: "API Endpoint Not Found",
+    message: `No API route matches ${req.method} ${req.originalUrl || req.path}.`,
+    hint: "Inspect available v1 endpoints in https://www.automationbymeir.com/openapi.json or read https://www.automationbymeir.com/docs.",
+  });
+});
+
+// Catch-all Express error middleware so unexpected errors never produce HTML
+app.use((err, req, res, _next) => {
+  functions.logger.error("Unhandled API error", err);
+  sendApiError(res, req, {
+    status: err.status || 500,
+    code: err.code || "INTERNAL_SERVER_ERROR",
+    title: "Internal Server Error",
+    message: err.message || "An unexpected server error occurred.",
+    hint: "Retry with exponential backoff and an Idempotency-Key header, or see https://www.automationbymeir.com/docs.",
+  });
+});
 
 export const schedule = functions
   .region("us-central1")
@@ -701,3 +903,4 @@ export const schedule = functions
 
 export { blog } from "./blog.js";
 export { notFound } from "./notFound.js";
+export { MCP_SERVER_CARD };

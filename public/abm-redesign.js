@@ -269,8 +269,8 @@ document.addEventListener('invalid', (e) => {
 // ── 7. Consultation Scheduling & Brief Submission (/api/schedule) ──
 const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname.toLowerCase());
 const SCHEDULE_ENDPOINTS = isLocalhost
-  ? ['/api/schedule', 'https://us-central1-automationbymeir.cloudfunctions.net/schedule']
-  : ['/api/schedule', 'https://us-central1-automationbymeir.cloudfunctions.net/schedule'];
+  ? ['/api/v1/schedule', '/api/schedule', 'https://us-central1-automationbymeir.cloudfunctions.net/schedule/api/v1/schedule']
+  : ['/api/v1/schedule', '/api/schedule', 'https://us-central1-automationbymeir.cloudfunctions.net/schedule/api/v1/schedule'];
 
 async function requestSchedule(path, options = {}) {
   let lastError;
@@ -280,11 +280,11 @@ async function requestSchedule(path, options = {}) {
         ...options,
         headers: { Accept: 'application/json', ...(options.headers ?? {}) },
       });
-      const contentType = response.headers.get('content-type') ?? '';
-      if (!contentType.toLowerCase().includes('application/json')) continue;
+      const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+      if (!contentType.includes('json')) continue;
       const data = await response.json();
       if (!response.ok || !data?.success) {
-        lastError = new Error(data?.error || `HTTP ${response.status}`);
+        lastError = new Error(data?.message || data?.error || `HTTP ${response.status}`);
         continue;
       }
       return data;

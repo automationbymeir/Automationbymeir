@@ -10,8 +10,9 @@
 
   const SITE_URL = 'https://www.automationbymeir.com';
   const SCHEDULE_API_BASES = [
+    '/api/v1/schedule',
     '/api/schedule',
-    'https://us-central1-automationbymeir.cloudfunctions.net/schedule',
+    'https://us-central1-automationbymeir.cloudfunctions.net/schedule/api/v1/schedule',
   ];
 
   async function callScheduleApi(path, options) {
@@ -26,10 +27,10 @@
           },
         });
         const ct = (res.headers.get('content-type') || '').toLowerCase();
-        if (!ct.includes('application/json')) continue;
+        if (!ct.includes('json')) continue;
         const data = await res.json();
         if (!res.ok || !data || !data.success) {
-          lastError = new Error((data && data.error) || 'HTTP ' + res.status);
+          lastError = new Error((data && (data.message || data.error)) || 'HTTP ' + res.status);
           continue;
         }
         return data;
@@ -383,7 +384,7 @@
       },
       annotations: { readOnlyHint: false },
       async execute(args) {
-        const result = await callScheduleApi('/subscribe-checklist', {
+        const result = await callScheduleApi('/checklist', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
