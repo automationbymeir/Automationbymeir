@@ -96,6 +96,14 @@ const PACKAGES = [
 
 const CASE_STUDIES = [
   {
+    slug: "dr-anat-fallon-clinic-platform",
+    title: "Dr. Anat Fallon — Clinical Web & Conversion Platform",
+    category: "Custom Web Platform · Healthcare",
+    summary:
+      "Bespoke RTL luxury medical platform (dranatfallon.com) with an interactive Before/After & anatomical CC dosage viewer, 17-treatment catalog, and instant consultation intake.",
+    url: `${SITE}/showcase-dr-anat-fallon.html`,
+  },
+  {
     slug: "fbs-erp-automation",
     title: "FBS ERP & Operations Automation",
     category: "ERP & Operations",

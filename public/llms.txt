@@ -27,6 +27,7 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 ## Production Case Studies
 
 - [FBS ERP & Operations Automation](https://www.automationbymeir.com/showcase-fbs-erp-automation.html): Multi-department ERP automation eliminating manual order and inventory bottlenecks.
+- [Dr. Anat Fallon Aesthetic Medicine Platform](https://www.automationbymeir.com/showcase-dr-anat-fallon.html): Bespoke RTL clinical web platform (`https://www.dranatfallon.com/`) featuring an interactive 3-angle Before/After & anatomical CC dosage viewer, 17-treatment catalog, and instant consultation routing.
 - [Automated Student Onboarding](https://www.automationbymeir.com/showcase-power-automate.html): Microsoft Power Automate pipeline cutting onboarding administration from hours to minutes.
 - [Retail Data Intelligence Platform](https://www.automationbymeir.com/showcase-retail-data-platform.html): Automated retail data ingestion, normalization, and executive analytics.
 - [Job Post Pro](https://www.automationbymeir.com/showcase-job-post-pro.html): AI-driven recruitment content and multi-channel publishing workflow.
