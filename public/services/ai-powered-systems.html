@@ -1,244 +1,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>Custom AI Agents for Business &amp; LLM Workflow Automation | ABM</title>
+  <meta name="description" content="Production-ready custom AI agents and LLM workflows built with OpenAI, Claude, and Gemini. Automate RFQ triage, PDF extraction, WhatsApp &amp; email ops with full code ownership.">
+  <link rel="canonical" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-    <meta charset="UTF-8">
-<title>AI-Powered Automation Systems | Automation by Meir</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Automation by Meir">
-  <meta property="og:title" content="AI-Powered Automation Systems | Automation by Meir">
-  <meta property="og:description" content="AI agents wired into your documents, tools and rules — drafting, classifying and triggering the next step correctly.">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Custom AI Agents for Business &amp; LLM Workflow Automation | ABM">
+  <meta property="og:description" content="Production-ready custom AI agents and LLM workflows built with OpenAI, Claude, and Gemini. Automate RFQ triage, PDF extraction, WhatsApp &amp; email ops with full code ownership.">
   <meta property="og:url" content="https://www.automationbymeir.com/services/ai-powered-systems.html">
   <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
-  <meta name="description" content="AI agents wired into your documents, tools and rules — drafting, classifying and triggering the next step correctly.">
-  <script src="/analytics.js"></script>
-<style>
-body { font-family: 'IBM Plex Sans', sans-serif; background:#0a0a0a; color:#e0e0e0; padding:2rem; }
- a { color:#00e676; }
- p { margin-bottom:1rem; }
-
-#hero {
-  margin-top: 40px !important; 
-  padding-top: 80px !important; 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/services/ai-powered-systems.html#service",
+      "name": "Custom AI Agents Built Around Your Business Logic",
+      "serviceType": "AI Agents & LLM Systems",
+      "description": "Production-ready custom AI agents and LLM workflows built with OpenAI, Claude, and Gemini. Automate RFQ triage, PDF extraction, WhatsApp & email ops with full code ownership.",
+      "url": "https://www.automationbymeir.com/services/ai-powered-systems.html",
+      "inLanguage": "en-US",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Meir Horwitz",
+          "url": "https://www.automationbymeir.com/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/services/ai-powered-systems.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you prevent an AI agent from hallucinating prices or sending wrong emails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We never rely on raw LLM math or unverified free-text actions. The AI extracts structured parameters against a strict JSON schema, while deterministic code verifies SKUs, calculates pricing and taxes from your actual database, and enforces confidence thresholds. You can also start in Human-in-the-Loop draft mode until your team trusts full autonomy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is our company and customer data used to train public AI models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We connect exclusively through official commercial APIs (OpenAI API, Anthropic API, Google Cloud Vertex/Gemini API) where API payloads are contractually excluded from model training, and all orchestration code runs inside your own Google Cloud, AWS, or Firebase project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the ongoing monthly API costs after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because you own the code and connect your own API keys directly, there is zero SaaS markup. Most SMB and mid-market AI document or inbox pipelines spend between $15 and $90 per month in raw LLM token usage even across thousands of transactions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI handle mixed Hebrew and English documents, emails, and WhatsApp messages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We routinely engineer bilingual pipelines that parse mixed Hebrew/English PDFs, invoices, and WhatsApp threads, normalize RTL/LTR fields cleanly, and respond in natural business Hebrew or English matching the customer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a custom AI agent project cost and how fast is delivery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Focused single-workflow AI automations (QuickWin) start at $300 delivered in 2–4 business days. Multi-step AI + ERP/CRM systems typically range from $900 to $3,500 at a locked fixed price agreed in writing before development begins."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/services/ai-powered-systems.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.automationbymeir.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.automationbymeir.com/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Agents & LLM Systems",
+          "item": "https://www.automationbymeir.com/services/ai-powered-systems.html"
+        }
+      ]
+    }
+  ]
 }
-
-
-#about .horizontal {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-#about .horizontal > div:first-child {
-  flex: 1;
-}
-
-#about .stats {
-  width: auto;
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 8px !important;
-  flex-shrink: 0;
-}
-
-#about .stats div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 20px;
-  background: #333333;
-  border-radius: 8px;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  white-space: nowrap;
-  gap: 8px;
-  flex: 1;
-  min-width: 120px;
-  margin-top: 0;
-  box-sizing: border-box;
-}
-
-#about .stats div p {
-  margin: 0;
-  font-size: clamp(0.875rem, 2vw, 1rem);
-  color: #C4C4C4;
-}
-
-
-.service-card, .project-card, .stat-card, .service-item, .dropped-service {
-  overflow: hidden;
-  word-wrap: break-word;
-  box-sizing: border-box;
-}
-
-.service-card *, .project-card *, .stat-card *, .service-item *, .dropped-service * {
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 21px;
-  cursor: pointer;
-  background: rgba(13, 13, 14, 0.6);
-  backdrop-filter: blur(16px);
-  padding: 12px;
-  border-radius: 8px;
-  gap: 3px;
-  position: fixed;
-  top: 40px;
-  right: 40px;
-  z-index: 101;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
-}
-
-
-@media (max-width: 768px) {
-  #header {
-    padding: 16px !important;
-    background: rgba(30, 30, 33, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  #header img {
-    height: 32px !important;
-    padding: 6px !important;
-  }
-
-  .menu-toggle {
-    display: flex !important;
-    top: 16px;
-    right: 16px;
-  }
-
-  nav {
-    display: none !important;
-    position: fixed !important;
-    top: 70px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
-    max-height: calc(100vh - 100px) !important;
-    background: rgba(13, 13, 14, 0.95) !important;
-    padding: 24px !important;
-    flex-direction: column !important;
-    overflow-y: auto !important;
-    z-index: 99 !important;
-  }
-
-  nav.open {
-    display: flex !important;
-  }
-
-  #hero {
-    min-height: 80vh;
-    padding: 40px 20px 40px;
-    margin-top: 60px !important;
-  }
-
-  #about .horizontal {
-    flex-direction: column !important;
-  }
-
-  #about .stats {
-    width: 100% !important;
-    max-width: none !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-    margin-top: 24px !important;
-  }
-
-  #about .stats div {
-    width: 100% !important;
-    min-width: auto !important;
-    padding: 10px 16px !important;
-  }
-
-  #profile_image {
-    width: 100% !important;
-    max-width: none !important;
-  }
-}
-
-
-#header {
-  z-index: 100;
-}
-
-nav {
-  z-index: 100;
-}
-
-.menu-toggle {
-  z-index: 101;
-}
-</style>
-
-
+  </script>
+  <style>
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/#services" aria-current="page">Services</a>
+      <a href="/about-me.html">About</a>
+      <a href="/blog">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/he/services/ai-powered-systems.html" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
 
-  <div id="header">
-    <a href="/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-
-    <nav>
-        <ul>
-          <li><a href="/index.html#services">Services</a></li>
-          <li><a href="/index.html#projects">Projects</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true">Showcases</a>
-            <ul class="dropdown-menu">
-              <li><a href="/showcase2.html">Business Analytics System</a></li>
-              <li><a href="/showcase-job-post-pro.html">Job Post Pro</a></li>
-              <li><a href="/showcase-power-automate.html">Automated Student Onboarding</a></li>
-              <li><a href="/showcase-retail-data-platform.html">Retail Data Intelligence</a></li>
-            </ul>
-          </li>
-          <li><a href="/why-automation.html">Why Automate</a></li>
-          <li><a href="/index.html#contact">Contact</a></li>
-        </ul>
-        <ul>
-          <li><a href="/automation-playground.html">Try the Playground</a></li>
-          <li><a href="/payment.html">Packages</a></li>
-          <li><a href="/he/">עב</a></li>
-        </ul>
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Core Services</div>
+              <ul class="drawer-links">
+                <li><a href="/services/ai-powered-systems.html" aria-current="page">AI Agents &amp; LLM Systems <span>→</span></a></li>
+                <li><a href="/services/api-integration.html">ERP, CRM &amp; API Integration <span>→</span></a></li>
+                <li><a href="/services/process-automation.html">Process &amp; Workflow Automation <span>→</span></a></li>
+                <li><a href="/services/document-generation.html">Automated Document Pipelines <span>→</span></a></li>
+                <li><a href="/services/data-dashboards.html">Executive BI &amp; Data Dashboards <span>→</span></a></li>
+                <li><a href="/services/web-development.html">Custom Web Apps &amp; Brand Sites <span>→</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">Explore ABM</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/showcases.html">Showcases &amp; Case Studies</a></li>
+                <li><a href="/plans.html">Plans &amp; Fixed Pricing</a></li>
+                <li><a href="/about-me.html">About Meir Horwitz</a></li>
+                <li><a href="/why-automation.html">Why Automate (ROI)</a></li>
+                <li><a href="/blog">Insights &amp; Blog</a></li>
+                <li><a href="/#contact">Book a Free Consultation</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;">WhatsApp: +972-54-463-9636 ↗</a>
+          <span>Direct senior execution · Fixed-price proposals</span>
+        </div>
       </nav>
-  </div>
+    </div>
+  </dialog>
 
-<h1>AI-Powered Systems</h1>
-<p>Most "AI chatbots" fail because they don't know your business. I build AI agents wired into your actual documents, tools, and rules — so they draft the email, fill the report, and trigger the next step correctly instead of guessing.</p>
-<p>Under the hood, I connect the Claude, GPT, or Gemini APIs to the systems you already run: Google Workspace, Slack, Monday.com, Firebase, Power Automate. The model gets retrieval access to your real documents and data, so answers come from your price list and your policies — not from the open internet.</p>
-<p>Typical builds: an inbox agent that classifies incoming requests and drafts replies for your approval, a quoting assistant that pulls line items from Sheets and produces a ready-to-send PDF, or a support triage bot that answers from your docs and hands off to a human when it isn't sure.</p>
-<p>I'm deliberate about what the AI should not do. Anything irreversible — sending, paying, deleting — goes through a human approval step, and every model call is logged so you can see exactly what the agent did and why. I won't promise self-improving models or fine-tuned magic; I promise a system you can inspect and trust.</p>
-<p>You get a fixed-price proposal before work starts, Loom and WhatsApp progress updates while I build, full ownership of the source code at handover, and a 14-day fix guarantee after delivery.</p>
-<p>If a repetitive, judgment-light task is eating your week, <a href="/index.html#contact">book a free 30-minute consultation</a> or email me at <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a> — I'll tell you honestly whether AI is the right tool for it.</p>
-<script src="../nav.js" defer></script>
-<script src="/footer-consent.js?v=3"></script>
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#services">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">AI Agents &amp; LLM Systems</span>
+      </nav>
+      <span class="sc-badge">Service 01 · Custom AI Agents &amp; LLM Architecture</span>
+      <h1>Custom AI Agents Built Around Your Business Logic</h1>
+      <p class="sc-subtitle">Move past generic chatbots. We engineer deterministic, production-grade AI agents using OpenAI, Anthropic Claude, and Google Gemini that read incoming emails and PDFs, query your live databases, enforce strict validation rules, and execute real work across your ERP and CRM.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">OpenAI · Claude · Gemini</span>
+        <span class="sc-pill">Structured JSON &amp; Tool Calling</span>
+        <span class="sc-pill">PDF &amp; Email Triage Agents</span>
+        <span class="sc-pill">WhatsApp Business AI</span>
+        <span class="sc-pill">Human-in-the-Loop Guardrails</span>
+        <span class="sc-pill">100% Code Ownership</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/#contact" class="sc-btn">Book Free 30-Minute Call →</a>
+        <a href="/plans.html" class="sc-btn sc-btn-ghost">Explore Fixed-Price Plans</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">&lt; 30s</div>
+          <div class="sc-stat-label">Average RFQ-to-Quote Turnaround</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">99.4%</div>
+          <div class="sc-stat-label">Schema Validation Accuracy</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0</div>
+          <div class="sc-stat-label">Per-Seat SaaS Markup</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">7–14d</div>
+          <div class="sc-stat-label">Typical Production Delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Where Teams Lose Hours</p>
+      <h2>Why off-the-shelf AI tools stall inside real operations</h2>
+      <p class="sc-intro">Most teams experiment with ChatGPT in a browser tab, yet their operations staff still spends 15–30 hours every week manually copying data between emails, PDFs, spreadsheets, and internal systems. Standard chat interfaces fail in production because they lack live context, deterministic guardrails, and direct write access to your business software.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>Unstructured Inboxes &amp; Attachments</h3>
+          <p>Customer RFQs, supplier invoices, and intake forms arrive in unpredictable formats, multiple languages, and scanned PDFs — forcing senior staff to read and re-key every line item manually.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>Hallucinations Without Hard Business Rules</h3>
+          <p>Raw LLM prompts guess pricing or SKU codes unless paired with strict schema validation, live product-catalog lookups, deterministic math, and confidence thresholds.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>Fragile No-Code Prompt Chains</h3>
+          <p>Multi-step Zapier prompt chains break silently on large attachments, rate limits, or edge cases, while charging escalating per-task fees as volume grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">What We Engineer</p>
+      <h2>Production AI systems tailored to your operational bottlenecks</h2>
+      <p class="sc-intro">Every AI system is designed directly by Meir Horwitz as modular cloud code running in your own environment, combining frontier LLM reasoning with deterministic software engineering.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Autonomous Inbox &amp; RFQ Triage Agents</h3>
+          <p>Classify incoming sales inquiries, extract SKUs, quantities, delivery addresses, and deadlines, compute tiered pricing and shipping rules, and draft ready-to-send quotes inside your ERP or CRM.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Intelligent Document &amp; PDF Extraction (IDP)</h3>
+          <p>Parse complex purchase orders, contracts, shipping manifests, and clinical or financial records into validated database rows — handling tables, multi-page layouts, and bilingual Hebrew/English text.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>WhatsApp &amp; Omni-Channel Operations Agents</h3>
+          <p>Connect official WhatsApp Business API, Gmail, and web intake forms to context-aware agents that qualify leads, answer technical questions from your verified knowledge base, and book calendar slots.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>RAG &amp; Internal Knowledge Copilots</h3>
+          <p>Give sales, support, and operations teams instant, cited answers across SOPs, past proposals, SharePoint folders, Google Drive, and historical tickets without leaking proprietary data.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Multi-Agent Research &amp; Content Pipelines</h3>
+          <p>Transform raw call transcripts or 10-line intake notes into 150-field campaign briefs, technical specifications, job descriptions, or executive summaries in under 60 seconds.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Human-in-the-Loop Approval Consoles</h3>
+          <p>Route low-confidence edge cases or high-value quotes to Slack, Microsoft Teams, or a lightweight approval screen where one click approves, edits, and dispatches the action.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Architecture &amp; Reliability</p>
+      <h2>How we make AI agents dependable in production</h2>
+      <p class="sc-intro">We never let an LLM execute financial or customer-facing actions unchecked. Every ABM agent architecture separates reasoning from deterministic execution:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>Event Ingestion &amp; Context Hydration</h3>
+            <p>Webhooks capture emails, WhatsApp messages, CRM stage changes, or uploaded files and enrich the payload with customer history, catalog SKUs, and pricing tables from your database.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>Structured Output &amp; Tool-Calling Layer</h3>
+            <p>Claude, Gemini, or OpenAI models run against strict JSON Schema definitions and version-controlled system prompts — returning typed fields and confidence scores rather than free-form prose.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>Deterministic Validation &amp; Math Engine</h3>
+            <p>Pure TypeScript/Python business logic verifies every SKU, tax rule, margin floor, and totals calculation. Anything outside policy triggers an automatic exception flag instead of guessing.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>Execution, Audit Logging &amp; Observability</h3>
+            <p>Approved payloads write idempotently to your ERP/CRM, dispatch emails or PDFs, and record full trace logs (inputs, model version, latency, token cost, and outcome) for complete auditability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Models &amp; Ecosystem</p>
+      <h2>Built on the right model for accuracy, latency, and token cost</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>Anthropic Claude</strong>
+            <span>Complex reasoning, long-context PDFs &amp; structured drafting</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>OpenAI GPT &amp; Responses API</strong>
+            <span>Strict JSON schemas, function calling &amp; classification</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Google Gemini Flash &amp; Pro</strong>
+            <span>Multimodal OCR, audio/video transcription &amp; fast triage</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>MCP &amp; WebMCP Servers</strong>
+            <span>Standardized agent tool interfaces over your internal APIs</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Node.js · Python · Cloud Run</strong>
+            <span>Zero-markup serverless hosting inside your cloud account</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>ERP, CRM &amp; Workspace Hooks</strong>
+            <span>Monday.com, Priority, HubSpot, Easybill, M365 &amp; Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Verified Production Proof</p>
+      <h2>See our AI architectures running in live businesses</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/showcase-fbs-erp-automation.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">&lt; 30s Quote-to-ERP</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>FBS Fahnen Autonomous AI &amp; ERP Suite</h3>
+          <p>3-engine AI system parsing German RFQs and PDF purchase orders into validated Easybill quotes, order confirmations, and automated follow-ups.</p>
+        </a>
+        <a href="/showcase-job-post-pro.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">&lt; 60s · 169 Fields</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>AI Brief &amp; Recruitment Content Engine</h3>
+          <p>End-to-end LLM pipeline turning raw client intake notes into structured, brand-aligned briefs and multi-channel assets in under a minute.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/showcases.html" class="text-link">Browse All Production Case Studies →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">FAQ</p>
+          <h2>Frequently asked questions about custom AI agents</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>How do you prevent an AI agent from hallucinating prices or sending wrong emails?</summary>
+            <p class="faq-answer">We never rely on raw LLM math or unverified free-text actions. The AI extracts structured parameters against a strict JSON schema, while deterministic code verifies SKUs, calculates pricing and taxes from your actual database, and enforces confidence thresholds. You can also start in Human-in-the-Loop draft mode until your team trusts full autonomy.</p>
+          </details>
+          <details>
+            <summary>Is our company and customer data used to train public AI models?</summary>
+            <p class="faq-answer">No. We connect exclusively through official commercial APIs (OpenAI API, Anthropic API, Google Cloud Vertex/Gemini API) where API payloads are contractually excluded from model training, and all orchestration code runs inside your own Google Cloud, AWS, or Firebase project.</p>
+          </details>
+          <details>
+            <summary>What are the ongoing monthly API costs after launch?</summary>
+            <p class="faq-answer">Because you own the code and connect your own API keys directly, there is zero SaaS markup. Most SMB and mid-market AI document or inbox pipelines spend between $15 and $90 per month in raw LLM token usage even across thousands of transactions.</p>
+          </details>
+          <details>
+            <summary>Can the AI handle mixed Hebrew and English documents, emails, and WhatsApp messages?</summary>
+            <p class="faq-answer">Yes. We routinely engineer bilingual pipelines that parse mixed Hebrew/English PDFs, invoices, and WhatsApp threads, normalize RTL/LTR fields cleanly, and respond in natural business Hebrew or English matching the customer.</p>
+          </details>
+          <details>
+            <summary>How much does a custom AI agent project cost and how fast is delivery?</summary>
+            <p class="faq-answer">Focused single-workflow AI automations (QuickWin) start at $300 delivered in 2–4 business days. Multi-step AI + ERP/CRM systems typically range from $900 to $3,500 at a locked fixed price agreed in writing before development begins.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Related Capabilities</p>
+      <h2>Explore other ABM automation & engineering services</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/services/api-integration.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>ERP, CRM &amp; API Integration</h3>
+          <p>Custom REST, GraphQL &amp; webhook API integrations connecting your ERP, CRM, billing, e-commerce, and databases into one reliable real-time architecture.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Process &amp; Workflow Automation</h3>
+          <p>End-to-end business process automation across Microsoft Power Automate, Google Apps Script, n8n, Make, and Python. Cut manual admin hours by up to 80%.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/document-generation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Automated Document Pipelines</h3>
+          <p>Generate pixel-perfect PDF proposals, contracts, quotes, invoices, and compliance reports automatically from your CRM, ERP, or intake forms.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/data-dashboards.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Executive BI &amp; Data Dashboards</h3>
+          <p>Replace manual spreadsheet reporting with live executive BI dashboards. Automated ETL pipelines uniting CRM, ERP, finance, and ad spend into BigQuery, Looker Studio &amp; custom web hubs.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Custom Web Apps &amp; Brand Sites</h3>
+          <p>Senior full-stack web engineering: custom client portals, internal operations apps, and luxury high-converting brand websites with built-in SEO, GEO &amp; CRM automation.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>Ready to turn repetitive cognitive work into an autonomous pipeline?</h2>
+      <p>Book a free 30-minute architecture call directly with Meir Horwitz. We will map your workflow, test feasibility, and send a fixed-price blueprint.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/#contact" class="sc-btn">Schedule Free Architecture Call →</a>
+      <a href="https://wa.me/972544639636?text=Hi%20Meir%2C%20I%27d%20like%20to%20discuss%20an%20automation%20project" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">Message on WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/showcases.html">Showcases</a>
+        <a href="/plans.html">Plans &amp; Pricing</a>
+        <a href="/about-me.html">About Meir</a>
+        <a href="/blog">Blog</a>
+        <a href="/docs">API Docs</a>
+        <a href="/he/services/ai-powered-systems.html" lang="he">עברית</a>
+      </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. All rights reserved.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>Analytics cookies help improve this site and only run if you accept. <a href="/privacy-policy.html" style="color:var(--brand-mint);">Privacy Policy</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">Decline</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">Accept</button>
+    </div>
+  </div>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

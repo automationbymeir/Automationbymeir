@@ -543,12 +543,16 @@ if (!document.querySelector('.abm-whatsapp-fab')) {
   document.body.appendChild(fab);
 }
 
-// ── 9. Subtle Signature Three.js Isometric Grid in Hero ──
+// ── 9. Subtle Signature Three.js Isometric Grid in Hero (Deferred past LCP for Core Web Vitals) ──
 const heroCanvasContainer = document.getElementById('hero-canvas-container');
 const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const scheduleIdle = window.requestIdleCallback
+  ? (cb) => window.requestIdleCallback(cb, { timeout: 1400 })
+  : (cb) => setTimeout(cb, 260);
 
 if (heroCanvasContainer && !prefersReducedMotion) {
-  import('three').then(async (THREE) => {
+  scheduleIdle(() => {
+    import('three').then(async (THREE) => {
     const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
     const w = heroCanvasContainer.clientWidth || window.innerWidth;
     const h = heroCanvasContainer.clientHeight || 560;
@@ -645,7 +649,8 @@ if (heroCanvasContainer && !prefersReducedMotion) {
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh, false);
     }).observe(heroCanvasContainer);
-  }).catch(() => {});
+    }).catch(() => {});
+  });
 }
 
 

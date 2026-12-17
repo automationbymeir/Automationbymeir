@@ -1,108 +1,718 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>יצירת מסמכים אוטומטית | Automation by Meir</title>
   <script src="/analytics.js"></script>
+  <title>אוטומציית מסמכים, הפקת הצעות מחיר, חוזים וחשבוניות אוטומטית | ABM</title>
+  <meta name="description" content="הפקת הצעות מחיר אוטומטית, חוזים לחתימה דיגיטלית, חשבוניות מס ודוחות PDF מעוצבים בעברית ובאנגלית — ישירות מתוך ה-CRM, ה-ERP או טופס אפיון במחיר פיקס.">
+  <link rel="canonical" href="https://www.automationbymeir.com/he/services/document-generation.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/document-generation.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/document-generation.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/document-generation.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="אוטומציית מסמכים, הפקת הצעות מחיר, חוזים וחשבוניות אוטומטית | ABM">
+  <meta property="og:description" content="הפקת הצעות מחיר אוטומטית, חוזים לחתימה דיגיטלית, חשבוניות מס ודוחות PDF מעוצבים בעברית ובאנגלית — ישירות מתוך ה-CRM, ה-ERP או טופס אפיון במחיר פיקס.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/services/document-generation.html">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/he/services/document-generation.html#service",
+      "name": "הפקת הצעות מחיר, חוזים ומסמכי PDF מעוצבים באופן אוטומטי",
+      "serviceType": "אוטומציית מסמכים והצעות מחיר",
+      "description": "הפקת הצעות מחיר אוטומטית, חוזים לחתימה דיגיטלית, חשבוניות מס ודוחות PDF מעוצבים בעברית ובאנגלית — ישירות מתוך ה-CRM, ה-ERP או טופס אפיון במחיר פיקס.",
+      "url": "https://www.automationbymeir.com/he/services/document-generation.html",
+      "inLanguage": "he-IL",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/he/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "מאיר הורביץ",
+          "url": "https://www.automationbymeir.com/he/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/he/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/he/services/document-generation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "האם נוכל לשנות בעצמנו ניסוחים או סעיפים בתבנית בלי לפנות למפתח?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. אנחנו בונים את התבניות כך שטקסטים, סעיפים משפטיים ומחירונים נשמרים בקובץ Google Docs / Word או בטבלת ניהול נוחה שאתם יכולים לערוך בכל רגע, בעוד שהעיצוב והחישובים נשמרים תקינים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר לעבור על הצעת המחיר ולאשר אותה לפני שהיא נשלחת ללקוח?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "בוודאי. ניתן להגדיר שהמערכת תייצר את ההצעה המלאה תוך שניות ותציג לכם תצוגה מקדימה וכפתור 'אישור ושליחה', כך שאתם נהנים גם ממהירות שיא וגם משליטה מלאה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "איך המערכת מתמודדת עם עברית (RTL) משולבת עם מק״טים, מחירים ומונחים באנגלית?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כל תבנית נבנית מראש עם תמיכת RTL מלאה ובידוד כיווניות תקני, כך שטבלאות, מספרי טלפון, מטבעות ומונחים באנגלית מיושרים באופן מושלם ללא היפוך ספרות או סימני פיסוק."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר לחבר את חתימת ההסכם ישירות לדרישת תשלום או סליקה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. מיד כשהלקוח חותם דיגיטלית על ההצעה או החוזה, המערכת יכולה להפיק דרישת תשלום / לינק סליקה, לשלוח חשבונית מס/קבלה לאחר התשלום ולפתוח את הפרויקט לביצוע."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה העלות של מערכת אוטומטית להפקת הצעות מחיר או מסמכים?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "מחולל ממוקד לתבנית הצעת מחיר או חוזה מתחיל ב־300$–600$, ומערכות מלאות הכוללות חיבור CRM/ERP, חתימה דיגיטלית וסליקה נעות לרוב בין 900$ ל־2,400$ במחיר פיקס."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/he/services/document-generation.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "דף הבית",
+          "item": "https://www.automationbymeir.com/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "שירותים",
+          "item": "https://www.automationbymeir.com/he/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "אוטומציית מסמכים והצעות מחיר",
+          "item": "https://www.automationbymeir.com/he/services/document-generation.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap');
-    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif; background: #1E1E21; color: #fff; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    h1 { font-weight: 300; font-size: clamp(3rem, 5vw, 4rem); margin-top: 120px; margin-bottom: 40px; color: #fff; }
-    h2 { font-weight: 300; font-size: 32px; color: #fff; margin-bottom: 20px; }
-    p { font-weight: 300; font-size: 18px; line-height: 1.6; color: #C4C4C4; margin-bottom: 1.5rem; }
-    a { color: #00e676; text-decoration: none; }
-    #header { position: fixed; width: 100%; z-index: 100; padding: 40px; top: 0; left: 0; display: flex; justify-content: space-between; box-sizing: border-box; align-items: flex-start; transition: padding 0.3s ease; pointer-events: none; }
-    #header > * { pointer-events: auto; }
-    #header img { backdrop-filter: blur(20px); padding: 8px; border-radius: 8px; }
-    nav { display: flex; padding: 24px; gap: 40px; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); border-radius: 8px; z-index: 100; min-width: min-content; }
-    nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    nav a { color: white; font-size: 20px; font-weight: 300; white-space: nowrap; position: relative; text-decoration: none; }
-    nav a:after { content: ''; display: block; width: 100%; height: 1px; background: #fff; transform: scaleX(0); transition: transform 0.2s ease-in-out; transform-origin: 0% 0; }
-    nav a:hover:after { transform: scaleX(1); transform-origin: 100% 0; }
-    .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; cursor: pointer; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); padding: 12px; border-radius: 8px; position: fixed; top: 40px; left: 40px; right: auto; z-index: 101; pointer-events: auto; }
-    .menu-toggle span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s ease; }
-    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .menu-toggle.active span:nth-child(2) { opacity: 0; }
-    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-    .content-container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-    .section-block { margin: 60px 0; }
-    .highlight-box { background: rgba(0, 230, 118, 0.06); border-right: 4px solid #00e676; border-left: none; padding: 24px 28px; border-radius: 0 8px 8px 0; margin: 40px 0; }
-    .highlight-box p { color: #e0e0e0; margin: 0; font-size: 17px; }
-    #start_promo { background: #333333; border-radius: 8px; padding: 80px 24px; margin-top: 80px; margin-bottom: 40px; }
-    #start_promo .horizontal { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; gap: 40px; flex-wrap: wrap; }
-    #start_promo p { width: 50%; margin: 0; min-width: 300px; color: #fff; font-size: 24px; }
-    .button { display: flex; align-items: center; padding: 12px 27px; gap: 8px; color: #fff; border: 1px solid #FFFFFF; border-radius: 12px; font-size: 20px; font-weight: 300; background: transparent; transition: background 0.2s; white-space: nowrap; text-decoration: none; }
-    .button:hover { background: rgba(255,255,255,0.1); }
-    @media (max-width: 1000px) {
-      #header { padding: 16px; background: rgba(30,30,33,0.95); backdrop-filter: blur(10px); }
-      .menu-toggle { display: flex; top: 16px; left: 16px; right: auto; }
-      nav { display: none; position: fixed; top: 70px; right: 16px; left: 16px; width: auto; background: rgba(13,13,14,0.95); flex-direction: column; padding: 24px; }
-      nav.open { display: flex; }
-      h1 { margin-top: 100px; font-size: 2.5rem; }
-      #start_promo .horizontal { flex-direction: column; align-items: flex-start; }
-      #start_promo p { width: 100%; margin-bottom: 24px; }
+    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif !important; direction: rtl; }
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
     }
   </style>
 </head>
-<body>
-  <div id="header">
-    <a href="/he/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-    <nav>
-      <ul>
-        <li><a href="/he/index.html#services">שירותים</a></li>
-        <li><a href="/he/index.html#projects">פרויקטים</a></li>
-        <li><a href="/he/why-automation.html">למה אוטומציה</a></li>
-        <li><a href="/he/index.html#contact">צרו קשר</a></li>
-      </ul>
-      <ul>
-        <li><a href="/automation-playground.html">נסו בלייב</a></li>
-        <li><a href="/he/payment.html">חבילות</a></li>
-        <li><a href="/">EN</a></li>
-      </ul>
+<body id="top">
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="/he/#services" aria-current="page">שירותים</a>
+      <a href="/he/about-me.html">אודות</a>
+      <a href="/he/blog">בלוג</a>
+      <a href="/he/#contact">יצירת קשר</a>
     </nav>
+    <div class="header-actions">
+      <a href="/services/document-generation.html" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="/he/#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">שירותי ליבה</div>
+              <ul class="drawer-links">
+                <li><a href="/he/services/ai-powered-systems.html">פיתוח סוכני AI ומערכות LLM <span>←</span></a></li>
+                <li><a href="/he/services/api-integration.html">אינטגרציות API, ERP ו־CRM <span>←</span></a></li>
+                <li><a href="/he/services/process-automation.html">אוטומציה של תהליכים עסקיים <span>←</span></a></li>
+                <li><a href="/he/services/document-generation.html" aria-current="page">אוטומציית מסמכים והצעות מחיר <span>←</span></a></li>
+                <li><a href="/he/services/data-dashboards.html">בניית דשבורדים ו־BI ניהולי <span>←</span></a></li>
+                <li><a href="/he/services/web-development.html">פיתוח פורטלים ואתרי תדמית <span>←</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">ניווט באתר</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/he/">דף הבית</a></li>
+                <li><a href="/he/showcases.html">תיקי עבודות (Showcases)</a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים</a></li>
+                <li><a href="/he/about-me.html">אודות מאיר הורביץ</a></li>
+                <li><a href="/he/why-automation.html">למה אוטומציה (ROI)</a></li>
+                <li><a href="/he/blog">בלוג ומאמרים</a></li>
+                <li><a href="/he/#contact">תיאום שיחת ייעוץ חינם</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;" dir="ltr">WhatsApp · +972-54-463-9636 ↗</a>
+          <span>ליווי ופיתוח ישיר · הצעת מחיר קבועה מראש</span>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="פירורי לחם">
+        <a href="/he/">דף הבית</a>
+        <span aria-hidden="true">/</span>
+        <a href="/he/#services">שירותים</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">אוטומציית מסמכים והצעות מחיר</span>
+      </nav>
+      <span class="sc-badge">שירות 04 · אוטומציית מסמכים, הצעות מחיר וחשבוניות</span>
+      <h1>הפקת הצעות מחיר, חוזים ומסמכי PDF מעוצבים באופן אוטומטי</h1>
+      <p class="sc-subtitle">תפסיקו לשכפל קובצי וורד ישנים, לתקן טבלאות שהתפרקו ולחשב מע״מ והנחות ידנית. אנחנו בונים מנועי הפקת מסמכים שמושכים נתונים חיים מה־CRM, מה־ERP או מטופס הזמנה — ומייצרים הצעות מחיר יוקרתיות, הסכמים לחתימה דיגיטלית וחשבוניות מס בתוך שניות.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">הצעות מחיר מעוצבות ב־PDF</span>
+        <span class="sc-pill">חוזים וחתימה דיגיטלית</span>
+        <span class="sc-pill">חשבוניות מס וקבלות אוטומטיות</span>
+        <span class="sc-pill">טיפוגרפיית עברית RTL מושלמת</span>
+        <span class="sc-pill">שמירה אוטומטית בתיקיית לקוח</span>
+        <span class="sc-pill">אפס טעויות העתק־הדבק</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/he/#contact" class="sc-btn">תיאום שיחת ייעוץ חינם (30 דק׳) ←</a>
+        <a href="/he/plans.html" class="sc-btn sc-btn-ghost">לצפייה בתוכניות ומחירים</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">95%</div>
+          <div class="sc-stat-label">קיצור בזמן הפקת הצעת מחיר</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0</div>
+          <div class="sc-stat-label">טעויות תמחור או שם לקוח שגוי</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">בלחיצה</div>
+          <div class="sc-stat-label">מכרטיס ה־CRM למסמך חתום</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">100%</div>
+          <div class="sc-stat-label">דיוק מיתוגי ועיצובי</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">למה מסמכים ידניים עולים ביוקר</p>
+      <h2>כל שעה שמתבזבזת על עיצוב מסמך מקררת את העסקה</h2>
+      <p class="sc-intro">כשלקוח מבקש הצעת מחיר או הסכם התקשרות, המהירות והנראות קובעות מי יסגור את העסקה. כשנציג מכירות או מנהל צריך להעתיק ידנית שורות מוצרים, לעדכן סעיפים משפטיים ולייצא PDF — נוצרים עיכובים וטעויות מביכות בדיוק ברגע הקריטי.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>המתנה ארוכה להצעות מחיר מורכבות</h3>
+          <p>בניית הצעה מרובת סעיפים, חבילות או מק״טים לוקחת 30–60 דקות של עבודה ידנית במקום לצאת ללקוח בתוך דקה מתום השיחה.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>שגיאות העתקה ועיצוב עברי שמתפרק</h3>
+          <p>שם של לקוח קודם שנשכח בפסקה שלישית, טבלה שגולשת לעמוד הבא, סימני פיסוק הפוכים בעברית־אנגלית או טעות בחישוב הנחה ומע״מ פוגעים באמון וברווח.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>מסמכים חתומים שהולכים לאיבוד במייל</h3>
+          <p>הסכמים וחשבוניות נשארים מפוזרים בתיבות מייל אישיות במקום להישמר אוטומטית בתיקיית הלקוח ב־Drive / SharePoint ולעדכן את הסטטוס ב־CRM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">מערכות מסמכים שאנחנו בונים</p>
+      <h2>מחזור חיי מסמך אוטומטי מלא — מהקליק הראשון ועד הארכיון החתום</h2>
+      <p class="sc-intro">אנחנו מתכננים מערכות שמייצרות מסמכים ברמת עיצוב של סטודיו, עם לוגיקה עסקית חכמה וגמישות מלאה לעדכון תכנים על ידי הצוות שלכם.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>מחוללי הצעות מחיר מודולריות וממותגות</h3>
+          <p>הרכבה אוטומטית של סעיפי תכולה, טבלאות מוצרים, מדרגות הנחה, תנאי תשלום ומע״מ מתוך Monday.com,‏ HubSpot, מחשבון תמחור או טופס פנימי — בעיצוב חד ומדויק.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>חוזים דינמיים ותהליכי חתימה דיגיטלית</h3>
+          <p>יצירת הסכמי התקשרות, NDA וטופסי הצטרפות עם סעיפים מותנים לפי סוג השירות, שליחה לחתימה דיגיטלית במובייל והפעלת אוטומציית קליטת לקוח מיד עם החתימה.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>אוטומציה לחשבוניות מס, קבלות והזמנות רכש</h3>
+          <p>הפקה אוטומטית של חשבוניות עסקה, חשבוניות מס/קבלה, תעודות משלוח והזמנות ספק דרך Morning (חשבונית ירוקה), SUMIT,‏ iCount,‏ פריוריטי, חשבשבת או Easybill.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>רינדור HTML-to-PDF מתקדם בעברית (RTL) ובאנגלית</h3>
+          <p>מסמכי PDF ברמת דפוס הכוללים לוגו, טבלאות דינמיות, גרפים, קישורים לחיצים וטיפוגרפיה עברית־אנגלית נקייה ללא מגבלות המיזוג של וורד.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>דוחות תקופתיים ללקוחות, תעודות ותיקי ציות</h3>
+          <p>הפקה אוטומטית מתוזמנת של עשרות או מאות דוחות ביצועים חודשיים מותאמים אישית, תעודות סיום קורס או סיכומי תיק ללקוחות בלחיצה אחת.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>תיוק חכם בענן ומעקב פתיחה וחתימה</h3>
+          <p>שמירה אוטומטית בשם תקני בתיקיית הלקוח ב־Google Drive או ב־SharePoint, הצמדת הקובץ לכרטיס ה־CRM ותזכורת אוטומטית אם המסמך טרם נחתם.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">איך זה עובד</p>
+      <h2>מ־45 דקות של עריכה ידנית ל־5 שניות של דיוק מושלם</h2>
+      <p class="sc-intro">המערכת נבנית כך שהחישובים והמבנה נעולים מפני טעויות, בעוד שלצוות יש שליטה מלאה כשנדרשת עריכה אישית:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>שליפת נתונים חיה בלחיצה או בטריגר אוטומטי</h3>
+            <p>שינוי סטטוס ב־CRM, שליחת טופס או לחצן ייעודי מושכים את פרטי הלקוח, הפריטים, המחירון ותנאי העסקה.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>מנוע סעיפים מותנים וחישוב כספי מדויק</h3>
+            <p>הקוד בוחר אוטומטית את השפה (עברית/אנגלית), הסעיפים הרלוונטיים, המטבע, ההנחות והמע״מ ללא חישוב ידני.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>יצירת טיוטה לעריכה או PDF נעול ומוכן לשליחה</h3>
+            <p>תומך גם בהפקה מיידית של PDF מעוצב וגם במצב דו־שלבי שבו נוצרת קודם טיוטה לאישור מהיר של איש המכירות לפני השליחה.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>הפצה בוואטסאפ/מייל, חתימה דיגיטלית וארכוב</h3>
+            <p>המסמך נשלח ללקוח בערוץ המועדף, עובר חתימה דיגיטלית ומתויק אוטומטית עם עדכון מיידי לצוות.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">טכנולוגיות מסמכים</p>
+      <h2>כלים ומערכות שאנחנו משלבים בהפקת מסמכים</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>מנועי HTML/CSS ל־PDF</strong>
+            <span>מסמכי תדמית והצעות מחיר בעיצוב יוקרתי ומותאם מובייל/הדפסה</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Google Docs &amp; Drive API</strong>
+            <span>תבניות קלות לעריכה בצוות עם המרה אוטומטית ל־PDF</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Microsoft Word &amp; SharePoint</strong>
+            <span>הפקת קובצי DOCX ו־PDF בסביבת Microsoft 365</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>חתימה דיגיטלית</strong>
+            <span>Morning,‏ SUMIT,‏ SignNow,‏ DocuSign,‏ PandaDoc ופתרונות מקומיים</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>חשבוניות ו־ERP</strong>
+            <span>חשבונית ירוקה, iCount,‏ SUMIT, פריוריטי, חשבשבת ו־Easybill</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>שילוב פסקאות AI מבוקרות</strong>
+            <span>ניסוח אוטומטי של תקציר מנהלים מותאם ללקוח בתוך תבנית קבועה</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">דוגמאות חיות</p>
+      <h2>מערכות הפקת מסמכים שבנינו ופועלות בייצור</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/he/showcase-fbs-erp-automation.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">פחות מ־30 שנ׳ למסמך</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>FBS Fahnen — הפקה אוטומטית של הצעות מחיר ואישורי הזמנה</h3>
+          <p>יצירה אוטומטית של הצעות מחיר מרובות פריטים ואישורי הזמנה ב־ERP כולל חישוב משלוח ואימות מפרטים.</p>
+        </a>
+        <a href="/he/showcase-job-post-pro.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">פלט מובנה ומעוצב</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>הפקת מסמכי בריף בני 169 שדות תוך שניות</h3>
+          <p>המרה אוטומטית של נתוני שיחת אפיון למסמך מקצועי מובנה שמוכן לשיתוף מיידי עם הלקוח והצוות.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/he/showcases.html" class="text-link">לצפייה בכל תיקי העבודות וחקרי המקרה ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">שאלות נפוצות</p>
+          <h2>שאלות נפוצות על אוטומציית מסמכים והצעות מחיר</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>האם נוכל לשנות בעצמנו ניסוחים או סעיפים בתבנית בלי לפנות למפתח?</summary>
+            <p class="faq-answer">כן. אנחנו בונים את התבניות כך שטקסטים, סעיפים משפטיים ומחירונים נשמרים בקובץ Google Docs / Word או בטבלת ניהול נוחה שאתם יכולים לערוך בכל רגע, בעוד שהעיצוב והחישובים נשמרים תקינים.</p>
+          </details>
+          <details>
+            <summary>אפשר לעבור על הצעת המחיר ולאשר אותה לפני שהיא נשלחת ללקוח?</summary>
+            <p class="faq-answer">בוודאי. ניתן להגדיר שהמערכת תייצר את ההצעה המלאה תוך שניות ותציג לכם תצוגה מקדימה וכפתור &#x27;אישור ושליחה&#x27;, כך שאתם נהנים גם ממהירות שיא וגם משליטה מלאה.</p>
+          </details>
+          <details>
+            <summary>איך המערכת מתמודדת עם עברית (RTL) משולבת עם מק״טים, מחירים ומונחים באנגלית?</summary>
+            <p class="faq-answer">כל תבנית נבנית מראש עם תמיכת RTL מלאה ובידוד כיווניות תקני, כך שטבלאות, מספרי טלפון, מטבעות ומונחים באנגלית מיושרים באופן מושלם ללא היפוך ספרות או סימני פיסוק.</p>
+          </details>
+          <details>
+            <summary>אפשר לחבר את חתימת ההסכם ישירות לדרישת תשלום או סליקה?</summary>
+            <p class="faq-answer">כן. מיד כשהלקוח חותם דיגיטלית על ההצעה או החוזה, המערכת יכולה להפיק דרישת תשלום / לינק סליקה, לשלוח חשבונית מס/קבלה לאחר התשלום ולפתוח את הפרויקט לביצוע.</p>
+          </details>
+          <details>
+            <summary>מה העלות של מערכת אוטומטית להפקת הצעות מחיר או מסמכים?</summary>
+            <p class="faq-answer">מחולל ממוקד לתבנית הצעת מחיר או חוזה מתחיל ב־300$–600$, ומערכות מלאות הכוללות חיבור CRM/ERP, חתימה דיגיטלית וסליקה נעות לרוב בין 900$ ל־2,400$ במחיר פיקס.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">שירותים משלימים</p>
+      <h2>פתרונות אוטומציה ו־AI נוספים מבית ABM</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/he/services/ai-powered-systems.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>פיתוח סוכני AI ומערכות LLM</h3>
+          <p>פיתוח סוכני AI לעסקים ומערכות LLM בהתאמה אישית (OpenAI, Claude, Gemini): פענוח הצעות מחיר ו-PDF, סוכן AI לוואטסאפ ולמייל ואינטגרציה ל-ERP ול-CRM במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/api-integration.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אינטגרציות API, ERP ו־CRM</h3>
+          <p>שירותי אינטגרציית API לעסקים: חיבור דו-כיווני אמין בין פריוריטי (Priority), חשבשבת, Monday.com, HubSpot, וואטסאפ, חנויות אונליין ומערכות סליקה וחשבוניות במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אוטומציה של תהליכים עסקיים</h3>
+          <p>אוטומציה לעסקים שמחזירה לצוות 15–30 שעות בשבוע: מומחה Microsoft Power Automate,‏ Google Apps Script,‏ Make,‏ n8n ופיתוח ענן בהתאמה אישית במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/data-dashboards.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>בניית דשבורדים ו־BI ניהולי</h3>
+          <p>בניית דשבורדים ניהוליים ואוטומציית דוחות BI לעסקים: איחוד נתוני CRM,‏ ERP, הנהלת חשבונות וקמפיינים (Google/Meta) למסך הנהלה חי ב-BigQuery,‏ Looker Studio או פורטל מותאם.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>פיתוח פורטלים ואתרי תדמית</h3>
+          <p>פיתוח מערכות ווב, פורטל לקוחות בהתאמה אישית ובניית אתרי תדמית יוקרתיים לעסקים ולמרפאות — עם מהירות שיא, SEO טכני ו-GEO מובנה וחיבור אוטומטי ל-CRM ולוואטסאפ.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>רוצים שהצעות המחיר, החוזים והחשבוניות יופקו בעצמם בתוך שניות?</h2>
+      <p>שלחו לנו דוגמה למסמך הקיים או תאמו שיחת 30 דקות בחינם — ונבנה עבורכם תהליך מדויק ומהיר במחיר קבוע מראש.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/he/#contact" class="sc-btn">תיאום שיחת אפיון חינם ←</a>
+      <a href="https://wa.me/972544639636?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">שיחה ישירה בוואטסאפ ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/he/" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="/he/about-me.html">אודות מאיר הורביץ</a>
+        <a href="/he/blog">בלוג</a>
+        <a href="/docs" dir="ltr">API Docs</a>
+        <a href="/services/document-generation.html" lang="en">English</a>
+      </nav>
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir · מאיר הורביץ. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנחנו משתמשים בעוגיות אנליטיקה לשיפור חוויית הגלישה רק באישורך. <a href="/privacy-policy.html" style="color:var(--brand-mint);">מדיניות פרטיות</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">דחייה</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
   </div>
-
-  <div class="content-container">
-    <h1>יצירת מסמכים אוטומטית</h1>
-
-    <p>מחשבוניות וחוזים ועד תעודות ודוחות מותאמים אישית — עסקים מייצרים כמות מדהימה של מסמכים. אוטומציה של תהליך היצירה חוסכת זמן ומבטלת אי-עקביות הנובעות מעריכה ידנית. שירות יצירת המסמכים שלנו בונה תבניות שממזגות נתונים מהמערכות שלכם עם פריסות מלוטשות, ומפיקות קבצים מקצועיים מוכנים לשיתוף ברגע שנוצרים.</p>
-
-    <div class="section-block">
-      <h2>ניתוח ובניית תבניות</h2>
-      <p>אנחנו מתחילים בניתוח המסמכים שמייצרים הכי הרבה — כולל סקירת הנחיות מיתוג, שדות נדרשים וכל נוסח רגולטורי. בשימוש בכלים כמו Google Docs, ספריות PDF וממירי HTML-ל-PDF, אנחנו יוצרים תבניות שמפרידות בין עיצוב לנתונים. עדכונים לניסוח או עיצוב נעשים מרכזית — כל מסמך עתידי ישקף את השינוי אוטומטית.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>זרימת נתונים ולוגיקה</h2>
-      <p>נתונים יכולים לזרום לתבניות מגיליונות אלקטרוניים, מסדי נתונים או טפסי רשת. סקריפטים מאמתים קלטים, מיישמים לוגיקה תנאית ומוסיפים תמונות או חתימות היכן שנדרש. לדוגמה, חשבונית תשלוף אוטומטית פריטים מגיליון מכירות, תחשב מסים ותכלול הערה אישית ללקוח — תוך שניות. פורמטי פלט נעים בין PDF ו-DOCX ועד תצוגות HTML דינמיות.</p>
-    </div>
-
-    <div class="highlight-box">
-      <p>אבטחה ותאימות מטופלות בקפידה: מידע רגיש ניתן להסרה או הצפנה, גישה לתבניות מוגבלת לפי תפקידים, ונהלי שמירת נתונים מובנים בכל מערכת.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>הפצה אוטומטית</h2>
-      <p>אפשרויות ההפצה גמישות לחלוטין. מסמכים שנוצרו יכולים להישלח לנמענים במייל, לאחסון בדרייב ענן או לשליחה למדפסות ללא מעורבות אנושית. תכונות גרסאות וארכיון מקלות על אחזור רשומות עבר לביקורות. כשמסמך דורש אישור, הזרימה מנתבת אותו למפקח המתאים ועוקבת אחר ההחלטה — יוצרת שביל ביקורת ברור.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>יתרון מיידי ויתרון לאורך זמן</h2>
-      <p>רווחי היעילות מיידיים: הצוות לא מבזבז עוד שעות על העתקת נתונים למעבדי תמלילים. עקביות זו משפרת את תדמית המותג ומפחיתה סיכון לשגיאות שעלולות לעכב תשלומים. ולטווח הארוך — מערכת גמישה שמסתגלת ככל שקטלוג המסמכים שלכם גדל, תבניות חדשות ניתן להוסיף במינימום מאמץ.</p>
-    </div>
-
-    <p>על ידי שיתוף פעולה עם Automation by Meir ליצירת מסמכים, אתם מקבלים יותר מתבניות — אתם מקבלים מערכת גמישה שמסתגלת ומתפתחת. ואינטגרציה עם אוטומציות אחרות אומרת שמסמכים יכולים להפעיל פעולות downstream כמו חיוב, התראות או עדכוני רשומות.</p>
-  </div>
-
-  <div id="start_promo">
-    <div class="horizontal">
-      <p>עייפים מהפקת מסמכים ידנית? נבנה לכם מערכת שעושה את זה אוטומטית</p>
-      <a href="/he/index.html#contact" class="button">התחילו פרויקט <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1667 17.5L18.6667 14M18.6667 14L15.1667 10.5M18.6667 14H9.33333M24.5 14C24.5 19.799 19.799 24.5 14 24.5C8.20101 24.5 3.5 19.799 3.5 14C3.5 8.20101 8.20101 3.5 14 3.5C19.799 3.5 24.5 8.20101 24.5 14Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </div>
-
-  <script src="/nav.js" defer></script>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

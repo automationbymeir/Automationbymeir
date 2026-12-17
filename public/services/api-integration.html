@@ -1,244 +1,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>ERP, CRM &amp; Custom API Integration Services | ABM — Automation by Meir</title>
+  <meta name="description" content="Custom REST, GraphQL &amp; webhook API integrations connecting your ERP, CRM, billing, e-commerce, and databases into one reliable real-time architecture.">
+  <link rel="canonical" href="https://www.automationbymeir.com/services/api-integration.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/api-integration.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/api-integration.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/api-integration.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-    <meta charset="UTF-8">
-<title>API Integration Services | Automation by Meir</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Automation by Meir">
-  <meta property="og:title" content="API Integration Services | Automation by Meir">
-  <meta property="og:description" content="Connect the tools you already use — custom API integrations across Google Workspace, Microsoft 365, CRMs and databases.">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="ERP, CRM &amp; Custom API Integration Services | ABM — Automation by Meir">
+  <meta property="og:description" content="Custom REST, GraphQL &amp; webhook API integrations connecting your ERP, CRM, billing, e-commerce, and databases into one reliable real-time architecture.">
   <meta property="og:url" content="https://www.automationbymeir.com/services/api-integration.html">
   <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://www.automationbymeir.com/services/api-integration.html">
-  <meta name="description" content="Connect the tools you already use — custom API integrations across Google Workspace, Microsoft 365, CRMs and databases.">
-  <script src="/analytics.js"></script>
-<style>
-body { font-family: 'IBM Plex Sans', sans-serif; background:#0a0a0a; color:#e0e0e0; padding:2rem; }
- a { color:#00e676; }
- p { margin-bottom:1rem; }
-
-#hero {
-  margin-top: 40px !important; 
-  padding-top: 80px !important; 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/services/api-integration.html#service",
+      "name": "Custom ERP, CRM & API Integrations That Never Drop Data",
+      "serviceType": "ERP, CRM & API Integration",
+      "description": "Custom REST, GraphQL & webhook API integrations connecting your ERP, CRM, billing, e-commerce, and databases into one reliable real-time architecture.",
+      "url": "https://www.automationbymeir.com/services/api-integration.html",
+      "inLanguage": "en-US",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Meir Horwitz",
+          "url": "https://www.automationbymeir.com/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/services/api-integration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if one of our systems doesn't have an official Zapier or Make app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As long as a system exposes a REST, GraphQL, SOAP/XML API, webhook, database connection, or scheduled SFTP/email export, we can integrate it directly in custom Node.js or Python code without waiting on third-party plugin vendors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you prevent duplicate invoices or duplicate CRM contacts if an API retries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every write operation is engineered with idempotency keys and upsert lookup logic (matching external order IDs, tax IDs, or normalized email/phone hashes) so network retries never create duplicate records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the custom integration middleware run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically on serverless cloud infrastructure (Google Cloud Functions / Cloud Run, Firebase, or AWS Lambda) inside your own cloud account — costing pennies per month with automatic scaling and zero server maintenance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you repair or replace an existing Make / Zapier integration that keeps breaking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Auditing and migrating brittle, expensive no-code scenarios into clean, monitored code (or hybridizing Make/n8n with custom microservice endpoints) is one of our most common engagements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is an API integration scoped and priced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After a free 30-minute discovery call and quick API doc check, you receive a fixed-price proposal with exact endpoints, data-flow diagram, and delivery timeline — typically $500 to $3,000 depending on the number of systems and sync rules."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/services/api-integration.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.automationbymeir.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.automationbymeir.com/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ERP, CRM & API Integration",
+          "item": "https://www.automationbymeir.com/services/api-integration.html"
+        }
+      ]
+    }
+  ]
 }
-
-
-#about .horizontal {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-#about .horizontal > div:first-child {
-  flex: 1;
-}
-
-#about .stats {
-  width: auto;
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 8px !important;
-  flex-shrink: 0;
-}
-
-#about .stats div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 20px;
-  background: #333333;
-  border-radius: 8px;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  white-space: nowrap;
-  gap: 8px;
-  flex: 1;
-  min-width: 120px;
-  margin-top: 0;
-  box-sizing: border-box;
-}
-
-#about .stats div p {
-  margin: 0;
-  font-size: clamp(0.875rem, 2vw, 1rem);
-  color: #C4C4C4;
-}
-
-
-.service-card, .project-card, .stat-card, .service-item, .dropped-service {
-  overflow: hidden;
-  word-wrap: break-word;
-  box-sizing: border-box;
-}
-
-.service-card *, .project-card *, .stat-card *, .service-item *, .dropped-service * {
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 21px;
-  cursor: pointer;
-  background: rgba(13, 13, 14, 0.6);
-  backdrop-filter: blur(16px);
-  padding: 12px;
-  border-radius: 8px;
-  gap: 3px;
-  position: fixed;
-  top: 40px;
-  right: 40px;
-  z-index: 101;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
-}
-
-
-@media (max-width: 768px) {
-  #header {
-    padding: 16px !important;
-    background: rgba(30, 30, 33, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  #header img {
-    height: 32px !important;
-    padding: 6px !important;
-  }
-
-  .menu-toggle {
-    display: flex !important;
-    top: 16px;
-    right: 16px;
-  }
-
-  nav {
-    display: none !important;
-    position: fixed !important;
-    top: 70px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
-    max-height: calc(100vh - 100px) !important;
-    background: rgba(13, 13, 14, 0.95) !important;
-    padding: 24px !important;
-    flex-direction: column !important;
-    overflow-y: auto !important;
-    z-index: 99 !important;
-  }
-
-  nav.open {
-    display: flex !important;
-  }
-
-  #hero {
-    min-height: 80vh;
-    padding: 40px 20px 40px;
-    margin-top: 60px !important;
-  }
-
-  #about .horizontal {
-    flex-direction: column !important;
-  }
-
-  #about .stats {
-    width: 100% !important;
-    max-width: none !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-    margin-top: 24px !important;
-  }
-
-  #about .stats div {
-    width: 100% !important;
-    min-width: auto !important;
-    padding: 10px 16px !important;
-  }
-
-  #profile_image {
-    width: 100% !important;
-    max-width: none !important;
-  }
-}
-
-
-#header {
-  z-index: 100;
-}
-
-nav {
-  z-index: 100;
-}
-
-.menu-toggle {
-  z-index: 101;
-}
-</style>
-
-
+  </script>
+  <style>
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/#services" aria-current="page">Services</a>
+      <a href="/about-me.html">About</a>
+      <a href="/blog">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/he/services/api-integration.html" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
 
-  <div id="header">
-    <a href="/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-
-    <nav>
-        <ul>
-          <li><a href="/index.html#services">Services</a></li>
-          <li><a href="/index.html#projects">Projects</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true">Showcases</a>
-            <ul class="dropdown-menu">
-              <li><a href="/showcase2.html">Business Analytics System</a></li>
-              <li><a href="/showcase-job-post-pro.html">Job Post Pro</a></li>
-              <li><a href="/showcase-power-automate.html">Automated Student Onboarding</a></li>
-              <li><a href="/showcase-retail-data-platform.html">Retail Data Intelligence</a></li>
-            </ul>
-          </li>
-          <li><a href="/why-automation.html">Why Automate</a></li>
-          <li><a href="/index.html#contact">Contact</a></li>
-        </ul>
-        <ul>
-          <li><a href="/automation-playground.html">Try the Playground</a></li>
-          <li><a href="/payment.html">Packages</a></li>
-          <li><a href="/he/">עב</a></li>
-        </ul>
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Core Services</div>
+              <ul class="drawer-links">
+                <li><a href="/services/ai-powered-systems.html">AI Agents &amp; LLM Systems <span>→</span></a></li>
+                <li><a href="/services/api-integration.html" aria-current="page">ERP, CRM &amp; API Integration <span>→</span></a></li>
+                <li><a href="/services/process-automation.html">Process &amp; Workflow Automation <span>→</span></a></li>
+                <li><a href="/services/document-generation.html">Automated Document Pipelines <span>→</span></a></li>
+                <li><a href="/services/data-dashboards.html">Executive BI &amp; Data Dashboards <span>→</span></a></li>
+                <li><a href="/services/web-development.html">Custom Web Apps &amp; Brand Sites <span>→</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">Explore ABM</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/showcases.html">Showcases &amp; Case Studies</a></li>
+                <li><a href="/plans.html">Plans &amp; Fixed Pricing</a></li>
+                <li><a href="/about-me.html">About Meir Horwitz</a></li>
+                <li><a href="/why-automation.html">Why Automate (ROI)</a></li>
+                <li><a href="/blog">Insights &amp; Blog</a></li>
+                <li><a href="/#contact">Book a Free Consultation</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;">WhatsApp: +972-54-463-9636 ↗</a>
+          <span>Direct senior execution · Fixed-price proposals</span>
+        </div>
       </nav>
-  </div>
+    </div>
+  </dialog>
 
-<h1>API Integration</h1>
-<p>Your CRM doesn't talk to your invoicing tool, your website leads land in an inbox, and someone on your team re-types the same data three times a day. I build the API integrations that make those systems talk — so a record entered once shows up everywhere it needs to.</p>
-<p>I work directly with the APIs of the tools you already use: Google Workspace, Monday.com, Slack, Firebase, payment processors, and whatever CRM you run. Depending on scale and budget, the connector lives in Google Apps Script, a small Node.js service, or a Power Automate flow — I pick the cheapest option that does the job reliably.</p>
-<p>A typical build: a new lead on your website creates a Monday.com item, sends a personalized email, posts to a Slack channel, and logs the event for reporting — all within seconds, with no one touching a spreadsheet.</p>
-<p>Integrations fail quietly when nobody plans for failure, so I build in retries, error logging, and alerts that tell you when a vendor API misbehaves. Credentials are stored properly — OAuth flows, encrypted secrets — and each connector gets only the permissions it actually needs.</p>
-<p>You get a fixed-price proposal up front, Loom and WhatsApp progress updates during the build, the full source code at handover, and a 14-day fix guarantee — if something breaks in the first two weeks, I fix it free.</p>
-<p>Tell me which two systems annoy you most: <a href="/index.html#contact">book a free 30-minute consultation</a> or email <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a>.</p>
-<script src="../nav.js" defer></script>
-<script src="/footer-consent.js?v=3"></script>
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#services">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">ERP, CRM &amp; API Integration</span>
+      </nav>
+      <span class="sc-badge">Service 02 · ERP, CRM &amp; Custom API Engineering</span>
+      <h1>Custom ERP, CRM &amp; API Integrations That Never Drop Data</h1>
+      <p class="sc-subtitle">Eliminate manual CSV exports and double data entry across disconnected software. We engineer resilient two-way integrations, webhook bridges, and custom middleware connecting ERPs, CRMs, accounting suites, WhatsApp, and cloud databases in real time.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">REST · GraphQL · Webhooks</span>
+        <span class="sc-pill">Priority · Easybill · NetSuite</span>
+        <span class="sc-pill">Monday.com · HubSpot · Salesforce</span>
+        <span class="sc-pill">Idempotent Retry Queues</span>
+        <span class="sc-pill">OAuth2 &amp; HMAC Security</span>
+        <span class="sc-pill">Zero Per-Task Fees</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/#contact" class="sc-btn">Book Free 30-Minute Call →</a>
+        <a href="/plans.html" class="sc-btn sc-btn-ghost">Explore Fixed-Price Plans</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">100%</div>
+          <div class="sc-stat-label">Idempotent Delivery Guarantees</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0</div>
+          <div class="sc-stat-label">Manual CSV Imports / Exports</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">24/7</div>
+          <div class="sc-stat-label">Automated Failure Alerting</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">Fixed</div>
+          <div class="sc-stat-label">Upfront Architecture Pricing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Integration Bottlenecks</p>
+      <h2>Why disconnected business software quietly drains margin</h2>
+      <p class="sc-intro">As companies grow, sales works in a CRM, operations tracks projects in Monday.com or SharePoint, warehouse and billing run inside an ERP, and customer conversations happen on WhatsApp and email. When those systems cannot talk reliably, your team becomes the human middleware.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>Missing Native Connectors for Core Systems</h3>
+          <p>Regional ERPs, legacy industry platforms, and custom portals rarely have clean plug-and-play connectors — or their native integrations sync only three basic fields.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>Silent Sync Failures &amp; Duplicate Records</h3>
+          <p>Naive webhook scripts create duplicate customers or lose orders whenever a downstream API hits a rate limit, token expiration, or brief network timeout.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>Runaway Middleware Subscription Tiers</h3>
+          <p>High-volume inventory, order, or telemetry syncs quickly hit $400–$1,500/month on iPaaS platforms that bill per single field update.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Integration Capabilities</p>
+      <h2>End-to-end API bridges engineered for mission-critical data</h2>
+      <p class="sc-intro">We build clean, well-documented integration microservices that speak your systems&#x27; exact schemas, handle edge cases gracefully, and stay completely under your ownership.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>CRM-to-ERP Quote, Order &amp; Invoice Sync</h3>
+          <p>Automatically convert closed-won deals in HubSpot, Salesforce, Pipedrive, or Monday.com into validated ERP customer records, sales orders, and tax invoices.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>E-Commerce, Inventory &amp; Supplier Feed Bridges</h3>
+          <p>Synchronize SKUs, stock levels, pricing tiers, and fulfillment tracking across Shopify, WooCommerce, supplier FTP/API feeds, and warehouse ERPs in real time.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Payment Gateway, Billing &amp; Accounting Reconciliation</h3>
+          <p>Connect Stripe, PayPal, local clearing gateways, Easybill, QuickBooks, Xero, or Israeli invoicing providers so receipts, refunds, and ledger entries reconcile automatically.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>WhatsApp Business, Telephony &amp; Calendar Routing</h3>
+          <p>Log inbound WhatsApp messages and call summaries directly onto CRM timelines, trigger automated follow-ups, and synchronize Google Calendar / Microsoft 365 bookings.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Legacy System Wrappers &amp; Webhook Gateways</h3>
+          <p>Wrap older SOAP/XML, SQL, SFTP, or rate-limited APIs in modern, authenticated REST endpoints with queueing, caching, and clean OpenAPI documentation.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Dead-Letter Queues &amp; Proactive Ops Monitoring</h3>
+          <p>Every integration includes exponential backoff retries, idempotency keys, payload logging, and instant Slack/email alerts if an external vendor API changes or goes offline.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Engineering Standards</p>
+      <h2>Built like banking infrastructure, priced for lean teams</h2>
+      <p class="sc-intro">Reliable integrations are 20% happy-path API calls and 80% defensive engineering around authentication, rate limits, and partial failures:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>Schema Mapping &amp; Contract Discovery</h3>
+            <p>We audit every source and destination endpoint, field type, currency/tax rule, and unique identifier to produce a deterministic mapping specification before coding.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>Secure Auth &amp; Secret Management</h3>
+            <p>OAuth 2.0 token refresh loops, service-account JWT delegation, webhook HMAC signature verification, and encrypted cloud secret storage.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>Idempotent Queue &amp; Transformation Layer</h3>
+            <p>Incoming events are deduplicated via cryptographic idempotency keys, transformed cleanly, and throttled to respect downstream API rate limits.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>End-to-End Sandbox Testing &amp; Live Cutover</h3>
+            <p>We verify edge cases against staging records, deliver OpenAPI/architecture docs and a Loom walkthrough, and monitor the live cutover with a 14-day warranty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Connected Platforms</p>
+      <h2>Systems and protocols we integrate every week</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>ERPs &amp; Invoicing</strong>
+            <span>Priority, Easybill, NetSuite, SAP B1, Hashavshevet, Morning/Green Invoice</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>CRMs &amp; Work OS</strong>
+            <span>Monday.com, HubSpot, Salesforce, Pipedrive, Zoho, Airtable</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Cloud &amp; Productivity</strong>
+            <span>Google Workspace, Microsoft 365, SharePoint, Slack, Teams</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Commerce &amp; Payments</strong>
+            <span>Shopify, WooCommerce, Stripe, PayPal, Sumit, iCount, Cardcom</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Protocols &amp; Specs</strong>
+            <span>REST, GraphQL, SOAP/XML, Webhooks, OAuth2, OpenAPI 3.1, MCP</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Data &amp; Cloud Runtime</strong>
+            <span>Firebase, Google Cloud, AWS Lambda, PostgreSQL, BigQuery, Firestore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Live Integration Case Studies</p>
+      <h2>Real multi-system integrations running in production</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/showcase-fbs-erp-automation.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">3 Connected Engines</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>FBS Fahnen — Easybill ERP, SharePoint &amp; Outlook Integration</h3>
+          <p>Bi-directional integration uniting Microsoft Graph/Outlook, SharePoint Excel catalogs, AI parsing, and Easybill ERP document generation.</p>
+        </a>
+        <a href="/showcase-retail-data-platform.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">100% Automated ETL</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>Multi-Vendor Retail Catalog &amp; Inventory Sync</h3>
+          <p>Continuous cloud ingestion standardizing heterogeneous supplier feeds into a single real-time retail data backbone.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/showcases.html" class="text-link">Browse All Production Case Studies →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">FAQ</p>
+          <h2>Frequently asked questions about API &amp; ERP integrations</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>What if one of our systems doesn&#x27;t have an official Zapier or Make app?</summary>
+            <p class="faq-answer">As long as a system exposes a REST, GraphQL, SOAP/XML API, webhook, database connection, or scheduled SFTP/email export, we can integrate it directly in custom Node.js or Python code without waiting on third-party plugin vendors.</p>
+          </details>
+          <details>
+            <summary>How do you prevent duplicate invoices or duplicate CRM contacts if an API retries?</summary>
+            <p class="faq-answer">Every write operation is engineered with idempotency keys and upsert lookup logic (matching external order IDs, tax IDs, or normalized email/phone hashes) so network retries never create duplicate records.</p>
+          </details>
+          <details>
+            <summary>Where does the custom integration middleware run?</summary>
+            <p class="faq-answer">Typically on serverless cloud infrastructure (Google Cloud Functions / Cloud Run, Firebase, or AWS Lambda) inside your own cloud account — costing pennies per month with automatic scaling and zero server maintenance.</p>
+          </details>
+          <details>
+            <summary>Can you repair or replace an existing Make / Zapier integration that keeps breaking?</summary>
+            <p class="faq-answer">Yes. Auditing and migrating brittle, expensive no-code scenarios into clean, monitored code (or hybridizing Make/n8n with custom microservice endpoints) is one of our most common engagements.</p>
+          </details>
+          <details>
+            <summary>How is an API integration scoped and priced?</summary>
+            <p class="faq-answer">After a free 30-minute discovery call and quick API doc check, you receive a fixed-price proposal with exact endpoints, data-flow diagram, and delivery timeline — typically $500 to $3,000 depending on the number of systems and sync rules.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Related Capabilities</p>
+      <h2>Explore other ABM automation & engineering services</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/services/ai-powered-systems.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>AI Agents &amp; LLM Systems</h3>
+          <p>Production-ready custom AI agents and LLM workflows built with OpenAI, Claude, and Gemini. Automate RFQ triage, PDF extraction, WhatsApp &amp; email ops with full code ownership.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Process &amp; Workflow Automation</h3>
+          <p>End-to-end business process automation across Microsoft Power Automate, Google Apps Script, n8n, Make, and Python. Cut manual admin hours by up to 80%.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/document-generation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Automated Document Pipelines</h3>
+          <p>Generate pixel-perfect PDF proposals, contracts, quotes, invoices, and compliance reports automatically from your CRM, ERP, or intake forms.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/data-dashboards.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Executive BI &amp; Data Dashboards</h3>
+          <p>Replace manual spreadsheet reporting with live executive BI dashboards. Automated ETL pipelines uniting CRM, ERP, finance, and ad spend into BigQuery, Looker Studio &amp; custom web hubs.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Custom Web Apps &amp; Brand Sites</h3>
+          <p>Senior full-stack web engineering: custom client portals, internal operations apps, and luxury high-converting brand websites with built-in SEO, GEO &amp; CRM automation.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>Need two or more business systems talking reliably in real time?</h2>
+      <p>Share the platforms you want connected on a free 30-minute call — get a clear integration architecture and locked fixed price.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/#contact" class="sc-btn">Schedule Free Architecture Call →</a>
+      <a href="https://wa.me/972544639636?text=Hi%20Meir%2C%20I%27d%20like%20to%20discuss%20an%20automation%20project" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">Message on WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/showcases.html">Showcases</a>
+        <a href="/plans.html">Plans &amp; Pricing</a>
+        <a href="/about-me.html">About Meir</a>
+        <a href="/blog">Blog</a>
+        <a href="/docs">API Docs</a>
+        <a href="/he/services/api-integration.html" lang="he">עברית</a>
+      </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. All rights reserved.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>Analytics cookies help improve this site and only run if you accept. <a href="/privacy-policy.html" style="color:var(--brand-mint);">Privacy Policy</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">Decline</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">Accept</button>
+    </div>
+  </div>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

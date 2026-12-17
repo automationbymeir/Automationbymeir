@@ -24,6 +24,16 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 - [Custom Web Applications & Portals](https://www.automationbymeir.com/services/web-development.html): Internal operations portals, client dashboards, and serverless cloud backends (Firebase, GCP, AWS, Cloudflare).
 - [Data Pipelines & Executive Dashboards](https://www.automationbymeir.com/services/data-dashboards.html): Automated ETL, multi-source reconciliation, and real-time KPI dashboards.
 
+## שירותי אוטומציה ו-AI לעסקים בישראל (Hebrew Services)
+
+- [פיתוח סוכני AI לעסקים](https://www.automationbymeir.com/he/services/ai-powered-systems.html): פיתוח סוכני AI (OpenAI, Claude, Gemini), פענוח PDF והצעות מחיר, וסוכן AI לוואטסאפ עסקי.
+- [אינטגרציית API וחיבור מערכות ERP ו-CRM](https://www.automationbymeir.com/he/services/api-integration.html): חיבור דו-כיווני לפריוריטי (Priority), חשבשבת, Monday.com, HubSpot, חשבונית ירוקה, SUMIT ומסופי סליקה.
+- [אוטומציה לעסקים ואוטומציית תהליכים](https://www.automationbymeir.com/he/services/process-automation.html): מומחה Microsoft Power Automate, Google Apps Script, Make ו-n8n לייעול תפעול וקליטת לקוחות.
+- [אוטומציית מסמכים, הצעות מחיר וחשבוניות](https://www.automationbymeir.com/he/services/document-generation.html): הפקה אוטומטית של הצעות מחיר מעוצבות ב-PDF, חוזים לחתימה דיגיטלית וחשבוניות.
+- [בניית דשבורדים ניהוליים ו-BI](https://www.automationbymeir.com/he/services/data-dashboards.html): צינורות נתונים ב-BigQuery, דשבורדים ב-Looker Studio / Power BI ופורטלי הנהלה בזמן אמת.
+- [בניית אתרי תדמית פרימיום ופורטל לקוחות](https://www.automationbymeir.com/he/services/web-development.html): פיתוח מערכות ווב ואפליקציות עסקיות ואתרי תדמית מהירים עם SEO ו-GEO מובנה.
+- [אודות מאיר הורביץ](https://www.automationbymeir.com/he/about-me.html): רקע, עקרונות הנדסיים וליווי ישיר במחיר פיקס.
+
 ## Production Case Studies
 
 - [FBS ERP & Operations Automation](https://www.automationbymeir.com/showcase-fbs-erp-automation.html): Multi-department ERP automation eliminating manual order and inventory bottlenecks.
@@ -48,7 +58,8 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 
 ## Optional
 
-- [ABM Insights & Blog](https://www.automationbymeir.com/blog): Practical engineering guides on AI agents, workflow automation, and business ROI.
+- [ABM Insights & Blog (English)](https://www.automationbymeir.com/blog): Practical engineering guides on AI agents, workflow automation, and business ROI.
+- [בלוג אוטומציה ו-AI לעסקים (Hebrew)](https://www.automationbymeir.com/he/blog): מדריכים מעשיים בעברית על אוטומציה עסקית, סוכני AI, אינטגרציות ERP והחזר השקעה.
 - [Homepage Summary (Markdown)](https://www.automationbymeir.com/index.md): Plain Markdown edition of the ABM homepage.
 - [Privacy Policy](https://www.automationbymeir.com/privacy-policy.html): Data handling and privacy commitments.
 - [Terms of Service](https://www.automationbymeir.com/terms.html): Standard engagement and website terms.

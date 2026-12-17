@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
     // The desktop playground is drag/mouse-only; touch devices get the touch build.
@@ -11,6 +10,12 @@
     }
   </script>
   <title>Automation Playground — Build Your Workflow Live | Automation by Meir</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Automation by Meir">
   <meta property="og:title" content="Automation Playground — Build Your Workflow Live | Automation by Meir">
@@ -731,7 +736,6 @@
   padding-top: 80px !important; 
 }
 
-
 #about .horizontal {
   display: flex;
   gap: 40px;
@@ -774,7 +778,6 @@
   color: #C4C4C4;
 }
 
-
 .service-card, .project-card, .stat-card, .service-item, .dropped-service {
   overflow: hidden;
   word-wrap: break-word;
@@ -785,7 +788,6 @@
   max-width: 100%;
   overflow-wrap: break-word;
 }
-
 
 .menu-toggle {
   display: none;
@@ -824,7 +826,6 @@
 .menu-toggle.active span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
 }
-
 
 @media (max-width: 768px) {
   #header {
@@ -894,7 +895,6 @@
   }
 }
 
-
 #header {
   z-index: 100;
 }
@@ -908,7 +908,6 @@ nav {
 }
 </style>
 
-
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -916,25 +915,18 @@ nav {
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="header">
-      <a href="index.html"><img src="ma_logo.svg" alt="Automation by Meir" width="196" height="64" /></a>
+      <a href="/"><img src="/abm_logo.svg" alt="ABM — Automation by Meir" width="116" height="48" /></a>
       <nav>
         <ul>
-          <li><a href="/index.html#services">Services</a></li>
-          <li><a href="/index.html#projects">Projects</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true">Showcases</a>
-            <ul class="dropdown-menu">
-              <li><a href="/showcase2.html">Business Analytics System</a></li>
-              <li><a href="/showcase-job-post-pro.html">Job Post Pro</a></li>
-              <li><a href="/showcase-power-automate.html">Automated Student Onboarding</a></li>
-              <li><a href="/showcase-retail-data-platform.html">Retail Data Intelligence</a></li>
-            </ul>
-          </li>
-          <li><a href="/why-automation.html">Why Automate</a></li>
-          <li><a href="/index.html#contact">Contact</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/showcases.html">Showcases</a></li>
+          <li><a href="/plans.html">Plans</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/#contact">Contact</a></li>
         </ul>
         <ul>
-          <li><a href="/automation-playground.html">Try the Playground</a></li>
-          <li><a href="/payment.html">Packages</a></li>
+          <li><a href="/automation-playground.html">Playground</a></li>
+          <li><a href="/why-automation.html">Why Automate</a></li>
           <li><a href="/he/">עב</a></li>
         </ul>
       </nav>
@@ -947,6 +939,7 @@ nav {
     <div class="container">
         <!-- Service Panel -->
         <div class="service-panel">
+            <h1 style="font-size:1.05rem;font-weight:600;color:#F3F5F8;margin:0 0 0.75rem;text-align:center;letter-spacing:-0.01em;">Workflow Automation Playground</h1>
             <div class="panel-header">
                 <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 48H8C5.79086 48 4 46.2091 4 44V4C4 1.79086 5.79086 0 8 0H30L44 14V44C44 46.2091 42.2091 48 40 48Z" fill="#2D2D30"/><path d="M30 0L44 14H34C31.7909 14 30 12.2091 30 10V0Z" fill="#424242"/><path d="M22 26L18 30L22 34" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 26L34 30L30 34" stroke="#34A853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 40L24 36L28 40" stroke="#FBBC04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <h2>Service Blocks</h2>
@@ -1136,7 +1129,6 @@ nav {
         const canvas = document.getElementById('canvas');
         canvas.addEventListener('dragover', handleDragOver);
         canvas.addEventListener('drop', handleDrop);
-
 
         function handleDragStart(e) {
             e.target.classList.add('dragging');

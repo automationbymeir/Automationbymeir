@@ -1,6 +1,19 @@
 // Consent-gated analytics loader (GA4 + Microsoft Clarity).
 // Nothing loads until the visitor accepts cookies (abm_cookie_consent === 'true').
 (function () {
+  try {
+    var host = window.location && window.location.hostname;
+    if (host === 'automationbymeir.web.app' || host === 'automationbymeir.firebaseapp.com') {
+      window.location.replace(
+        'https://www.automationbymeir.com' +
+          window.location.pathname +
+          window.location.search +
+          window.location.hash
+      );
+      return;
+    }
+  } catch (e) {}
+
   var CONSENT_KEY = 'abm_cookie_consent';
   var loaded = false;
 

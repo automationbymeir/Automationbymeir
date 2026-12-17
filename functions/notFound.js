@@ -47,7 +47,10 @@ export function renderHtml404(reqPath) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Page Not Found | ABM — Automation by Meir</title>
   <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="ard" href="${SITE}/.well-known/ard.json" type="application/json">
   <link rel="describedby" href="${SITE}/llms.txt" type="text/plain">
   <script src="/webmcp.js" defer></script>
@@ -172,6 +175,15 @@ export function renderHtml404(reqPath) {
 }
 
 export function sendAgentFriendly404(req, res) {
+  const xfHost = String(req.headers?.["x-forwarded-host"] || req.hostname || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  if (xfHost === "automationbymeir.web.app" || xfHost === "automationbymeir.firebaseapp.com") {
+    res.redirect(301, `${SITE}${sanitizePath(req.originalUrl || req.url || "/")}`);
+    return;
+  }
+
   const reqPath = req.originalUrl || req.url || req.path || "/";
   const accept = String(req.headers?.accept || "").toLowerCase();
 

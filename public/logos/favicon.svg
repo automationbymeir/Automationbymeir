@@ -1,20 +1,7 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Left bracket -->
-  <path d="M14 24L22 19V17L14 12V10L24 16V18L14 24V24Z" fill="#34B1FF"/>
-  
-  <!-- Right bracket -->
-  <path d="M50 24V24L40 18V16L50 10V12L42 17V19L50 24Z" fill="#34B1FF"/>
-  
-  <!-- Center dash -->
-  <path d="M22 40H42V42H22V40Z" fill="#72FFA3"/>
-  
-  <!-- Background circle (optional - remove if you want transparent) -->
-  <circle cx="32" cy="32" r="30" fill="#1a1a1a" opacity="0.95" stroke="#ffffff" stroke-width="2"/>
-  
-  <!-- Brackets on top of background -->
-  <path d="M20 26L28 21V20L20 15V13L30 19V21L20 27V26Z" fill="#34B1FF"/>
-  <path d="M44 26V27L34 21V19L44 13V15L36 20V21L44 26Z" fill="#34B1FF"/>
-  
-  <!-- Center dash on top -->
-  <path d="M26 43H38V45H26V43Z" fill="#72FFA3"/>
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="96" height="96" rx="22" fill="#0D0E11"/>
+  <circle cx="48" cy="48" r="42.5" fill="#13161E" stroke="#34B1FF" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M52.23 52.69L68.47 43.23V42.85L52.23 33.39V29.44L72.00 41.16V44.92L52.23 56.65V52.69Z" fill="#34B1FF"/>
+  <path d="M24.00 44.92V41.16L43.77 29.44V33.39L27.53 42.85V43.23L43.77 52.69V56.65L24.00 44.92Z" fill="#34B1FF"/>
+  <path d="M49.92 68.49V63.59H71.99V68.49H49.92Z" fill="#72FFA3"/>
 </svg>

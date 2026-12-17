@@ -1,108 +1,718 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>דשבורדי נתונים | Automation by Meir</title>
   <script src="/analytics.js"></script>
+  <title>בניית דשבורד ניהולי, אוטומציית דוחות BI,‏ BigQuery ו־Looker Studio | ABM</title>
+  <meta name="description" content="בניית דשבורדים ניהוליים ואוטומציית דוחות BI לעסקים: איחוד נתוני CRM,‏ ERP, הנהלת חשבונות וקמפיינים (Google/Meta) למסך הנהלה חי ב-BigQuery,‏ Looker Studio או פורטל מותאם.">
+  <link rel="canonical" href="https://www.automationbymeir.com/he/services/data-dashboards.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/data-dashboards.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/data-dashboards.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/data-dashboards.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="בניית דשבורד ניהולי, אוטומציית דוחות BI,‏ BigQuery ו־Looker Studio | ABM">
+  <meta property="og:description" content="בניית דשבורדים ניהוליים ואוטומציית דוחות BI לעסקים: איחוד נתוני CRM,‏ ERP, הנהלת חשבונות וקמפיינים (Google/Meta) למסך הנהלה חי ב-BigQuery,‏ Looker Studio או פורטל מותאם.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/services/data-dashboards.html">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/he/services/data-dashboards.html#service",
+      "name": "בניית דשבורד ניהולי ואוטומציית דוחות BI בזמן אמת",
+      "serviceType": "בניית דשבורדים ו־BI ניהולי",
+      "description": "בניית דשבורדים ניהוליים ואוטומציית דוחות BI לעסקים: איחוד נתוני CRM,‏ ERP, הנהלת חשבונות וקמפיינים (Google/Meta) למסך הנהלה חי ב-BigQuery,‏ Looker Studio או פורטל מותאם.",
+      "url": "https://www.automationbymeir.com/he/services/data-dashboards.html",
+      "inLanguage": "he-IL",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/he/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "מאיר הורביץ",
+          "url": "https://www.automationbymeir.com/he/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/he/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/he/services/data-dashboards.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "מה עדיף לנו — דשבורד ב־Looker Studio / Power BI או דשבורד ווב מותאם אישית?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "אם הצוות הפנימי שלכם כבר עובד עם Power BI או רוצה לגרור גרפים חדשים לבד — בניית שכבת BigQuery נקייה שמזינה את Looker Studio או Power BI היא פתרון מהיר ומשתלם מאוד. אם חשוב לכם מיתוג יוקרתי, פשטות מקסימלית במובייל, פורטל ללקוחות חיצוניים או אפס עלות רישוי לכל משתמש — דשבורד ווב מותאם הוא הבחירה המנצחת."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "באיזו תדירות הנתונים בדשבורד מתעדכנים?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "אירועים תפעוליים ומכירות שמגיעים ב־Webhooks מתעדכנים בזמן אמת (תוך שניות), ונתוני קמפיינים והנהלת חשבונות מסתנכרנים אוטומטית כל 15–60 דקות או בריצה לילית מסודרת — בהתאם לצורך העסקי."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר להגדיר שכל מנהל סניף או לקוח יראה רק את הנתונים שלו?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. אנחנו מטמיעים הזדהות מאובטחת והרשאות ברמת השורה (Row-Level Security) כך שכל משתמש רואה אך ורק את המחלקה, הסניף או תיק הלקוח שמורשים לו."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "עדיין אפשר לייצא טבלאות לאקסל או לקבל סיכום שבועי אוטומטי לוואטסאפ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "בוודאי. כל דשבורד יכול לכלול כפתור ייצוא מהיר ל־CSV/Excel לצד דוח מנהלים אוטומטי שנשלח בכל בוקר או תחילת שבוע למייל ולוואטסאפ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה סדר הגודל של העלות וזמן הפיתוח לדשבורד ניהולי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "דשבורד אוטומטי המחבר 2–3 מקורות מידע מתחיל סביב 600$–1,200$ ונמסר תוך 5–7 ימי עסקים. מערכות BI מלאות הכוללות מחסן נתונים ב־BigQuery ופורטל מותאם נעות לרוב בין 1,500$ ל־4,000$ במחיר פיקס ידוע מראש."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/he/services/data-dashboards.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "דף הבית",
+          "item": "https://www.automationbymeir.com/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "שירותים",
+          "item": "https://www.automationbymeir.com/he/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "בניית דשבורדים ו־BI ניהולי",
+          "item": "https://www.automationbymeir.com/he/services/data-dashboards.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap');
-    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif; background: #1E1E21; color: #fff; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    h1 { font-weight: 300; font-size: clamp(3rem, 5vw, 4rem); margin-top: 120px; margin-bottom: 40px; color: #fff; }
-    h2 { font-weight: 300; font-size: 32px; color: #fff; margin-bottom: 20px; }
-    p { font-weight: 300; font-size: 18px; line-height: 1.6; color: #C4C4C4; margin-bottom: 1.5rem; }
-    a { color: #00e676; text-decoration: none; }
-    #header { position: fixed; width: 100%; z-index: 100; padding: 40px; top: 0; left: 0; display: flex; justify-content: space-between; box-sizing: border-box; align-items: flex-start; transition: padding 0.3s ease; pointer-events: none; }
-    #header > * { pointer-events: auto; }
-    #header img { backdrop-filter: blur(20px); padding: 8px; border-radius: 8px; }
-    nav { display: flex; padding: 24px; gap: 40px; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); border-radius: 8px; z-index: 100; min-width: min-content; }
-    nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    nav a { color: white; font-size: 20px; font-weight: 300; white-space: nowrap; position: relative; text-decoration: none; }
-    nav a:after { content: ''; display: block; width: 100%; height: 1px; background: #fff; transform: scaleX(0); transition: transform 0.2s ease-in-out; transform-origin: 0% 0; }
-    nav a:hover:after { transform: scaleX(1); transform-origin: 100% 0; }
-    .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; cursor: pointer; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); padding: 12px; border-radius: 8px; position: fixed; top: 40px; left: 40px; right: auto; z-index: 101; pointer-events: auto; }
-    .menu-toggle span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s ease; }
-    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .menu-toggle.active span:nth-child(2) { opacity: 0; }
-    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-    .content-container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-    .section-block { margin: 60px 0; }
-    .highlight-box { background: rgba(251, 188, 4, 0.06); border-right: 4px solid #fbbc04; border-left: none; padding: 24px 28px; border-radius: 0 8px 8px 0; margin: 40px 0; }
-    .highlight-box p { color: #e0e0e0; margin: 0; font-size: 17px; }
-    #start_promo { background: #333333; border-radius: 8px; padding: 80px 24px; margin-top: 80px; margin-bottom: 40px; }
-    #start_promo .horizontal { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; gap: 40px; flex-wrap: wrap; }
-    #start_promo p { width: 50%; margin: 0; min-width: 300px; color: #fff; font-size: 24px; }
-    .button { display: flex; align-items: center; padding: 12px 27px; gap: 8px; color: #fff; border: 1px solid #FFFFFF; border-radius: 12px; font-size: 20px; font-weight: 300; background: transparent; transition: background 0.2s; white-space: nowrap; text-decoration: none; }
-    .button:hover { background: rgba(255,255,255,0.1); }
-    @media (max-width: 1000px) {
-      #header { padding: 16px; background: rgba(30,30,33,0.95); backdrop-filter: blur(10px); }
-      .menu-toggle { display: flex; top: 16px; left: 16px; right: auto; }
-      nav { display: none; position: fixed; top: 70px; right: 16px; left: 16px; width: auto; background: rgba(13,13,14,0.95); flex-direction: column; padding: 24px; }
-      nav.open { display: flex; }
-      h1 { margin-top: 100px; font-size: 2.5rem; }
-      #start_promo .horizontal { flex-direction: column; align-items: flex-start; }
-      #start_promo p { width: 100%; margin-bottom: 24px; }
+    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif !important; direction: rtl; }
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
     }
   </style>
 </head>
-<body>
-  <div id="header">
-    <a href="/he/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-    <nav>
-      <ul>
-        <li><a href="/he/index.html#services">שירותים</a></li>
-        <li><a href="/he/index.html#projects">פרויקטים</a></li>
-        <li><a href="/he/why-automation.html">למה אוטומציה</a></li>
-        <li><a href="/he/index.html#contact">צרו קשר</a></li>
-      </ul>
-      <ul>
-        <li><a href="/automation-playground.html">נסו בלייב</a></li>
-        <li><a href="/he/payment.html">חבילות</a></li>
-        <li><a href="/">EN</a></li>
-      </ul>
+<body id="top">
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="/he/#services" aria-current="page">שירותים</a>
+      <a href="/he/about-me.html">אודות</a>
+      <a href="/he/blog">בלוג</a>
+      <a href="/he/#contact">יצירת קשר</a>
     </nav>
+    <div class="header-actions">
+      <a href="/services/data-dashboards.html" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="/he/#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">שירותי ליבה</div>
+              <ul class="drawer-links">
+                <li><a href="/he/services/ai-powered-systems.html">פיתוח סוכני AI ומערכות LLM <span>←</span></a></li>
+                <li><a href="/he/services/api-integration.html">אינטגרציות API, ERP ו־CRM <span>←</span></a></li>
+                <li><a href="/he/services/process-automation.html">אוטומציה של תהליכים עסקיים <span>←</span></a></li>
+                <li><a href="/he/services/document-generation.html">אוטומציית מסמכים והצעות מחיר <span>←</span></a></li>
+                <li><a href="/he/services/data-dashboards.html" aria-current="page">בניית דשבורדים ו־BI ניהולי <span>←</span></a></li>
+                <li><a href="/he/services/web-development.html">פיתוח פורטלים ואתרי תדמית <span>←</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">ניווט באתר</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/he/">דף הבית</a></li>
+                <li><a href="/he/showcases.html">תיקי עבודות (Showcases)</a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים</a></li>
+                <li><a href="/he/about-me.html">אודות מאיר הורביץ</a></li>
+                <li><a href="/he/why-automation.html">למה אוטומציה (ROI)</a></li>
+                <li><a href="/he/blog">בלוג ומאמרים</a></li>
+                <li><a href="/he/#contact">תיאום שיחת ייעוץ חינם</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;" dir="ltr">WhatsApp · +972-54-463-9636 ↗</a>
+          <span>ליווי ופיתוח ישיר · הצעת מחיר קבועה מראש</span>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="פירורי לחם">
+        <a href="/he/">דף הבית</a>
+        <span aria-hidden="true">/</span>
+        <a href="/he/#services">שירותים</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">בניית דשבורדים ו־BI ניהולי</span>
+      </nav>
+      <span class="sc-badge">שירות 05 · בניית דשבורדים ניהוליים ואוטומציית BI</span>
+      <h1>בניית דשבורד ניהולי ואוטומציית דוחות BI בזמן אמת</h1>
+      <p class="sc-subtitle">תפסיקו לבזבז את ימי ראשון על איחוד אקסלים מחמש מערכות שונות. אנחנו בונים צינורות נתונים אוטומטיים (ETL), מחסני נתונים ב־BigQuery ודשבורדים ניהוליים מהירים שמאחדים מכירות, גבייה, רווחיות וקמפיינים למסך החלטות אחד שמתעדכן מעצמו.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">BigQuery &amp; Data Pipelines</span>
+        <span class="sc-pill">דשבורד ווב מותאם · Looker Studio · Power BI</span>
+        <span class="sc-pill">איחוד CRM + ERP + קמפיינים</span>
+        <span class="sc-pill">תקציר בוקר אוטומטי להנהלה</span>
+        <span class="sc-pill">בקרת הרשאות לפי תפקיד</span>
+        <span class="sc-pill">ללא עלות רישיון לכל צופה</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/he/#contact" class="sc-btn">תיאום שיחת ייעוץ חינם (30 דק׳) ←</a>
+        <a href="/he/plans.html" class="sc-btn sc-btn-ghost">לצפייה בתוכניות ומחירים</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">50+</div>
+          <div class="sc-stat-label">דוחות ומסכי הנהלה חיים</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">100%</div>
+          <div class="sc-stat-label">רענון נתונים אוטומטי מלא</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0 ש׳</div>
+          <div class="sc-stat-label">הכנת דוחות אקסל ידנית בשבוע</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">מקור 1</div>
+          <div class="sc-stat-label">אמת ארגונית אחידה ומאומתת</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">ניהול בעיניים עצומות</p>
+      <h2>למה דוחות אקסל ידניים מעכבים החלטות ומסתירים שחיקת רווחיות</h2>
+      <p class="sc-intro">בהרבה עסקים המנכ״ל וסמנכ״ל הכספים לא רואים תמונת רווחיות אמיתית בזמן אמת: תקציבי הפרסום נמצאים ב־Meta וב־Google Ads, הלידים והעסקאות ב־Monday או ב־HubSpot, שעות העבודה במערכת התפעול והכסף שנגבה בפועל יושב בפריוריטי, בחשבשבת או בחשבונית ירוקה.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>שעות שנשרפות כל שבוע על גזירה והדבקה לאקסל</h3>
+          <p>מנהלים ואנליסטים מייצאים קובצי CSV, מתקנים תאריכים ומטבעות ונלחמים בנוסחאות VLOOKUP — ועד שהדוח מוכן הנתונים כבר לא עדכניים.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>מספרים סותרים בין שיווק, מכירות וכספים</h3>
+          <p>כל מחלקה מציגה מספר אחר בישיבת ההנהלה כי אין שכבת נתונים אחת שמגדירה בצורה עקבית ליד איכותי, הכנסה מוכרת ורווח גולמי.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>רישיונות BI יקרים לכל משתמש בארגון</h3>
+          <p>כלי BI כבדים גובים תשלום חודשי גבוה על כל מנהל צוות או לקוח שצריך רק לצפות בחמישה מדדים מרכזיים מהנייד.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">פתרונות BI ודאטה</p>
+      <h2>מנתונים מפוזרים למרכז שליטה ניהולי חד וברור בדסקטופ ובמובייל</h2>
+      <p class="sc-intro">אנחנו בונים גם את תשתית איסוף וניקוי הנתונים מאחורי הקלעים וגם את הממשק הוויזואלי הנקי שמאפשר להנהלה לזהות מגמות בשנייה.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>דשבורד מנכ״ל והנהלה (Executive Command Center)</h3>
+          <p>ריכוז הכנסות, גבייה בפועל, תזרים, רווחיות לפי לקוח/מוצר, עלות רכישת לקוח (CAC/ROAS) ועמידה ביעדי צוות במסך אחד מהיר וברור.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>צינורות נתונים אוטומטיים (ETL) ל־BigQuery ול־SQL</h3>
+          <p>שאיבה אוטומטית ונקייה מכפילויות מתוך Monday.com,‏ HubSpot, פריוריטי, חשבשבת, Morning,‏ Shopify,‏ Stripe,‏ Google Ads ו־Meta Ads.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>דשבורדים ופורטלי BI מותאמים בווב (ללא עלות לפי משתמש)</h3>
+          <p>פיתוח ממשק דשבורד יוקרתי ומהיר בעיצוב המותג שלכם עם כניסה מאובטחת — ניתן לחבר עשרות מנהלים או לקוחות קצה באפס עלות רישוי חודשית למשתמש.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>בניית מודלים מהירים ב־Looker Studio,‏ Power BI ו־Sheets</h3>
+          <p>מעדיפים לעבוד ב־Looker Studio או ב־Power BI? אנחנו בונים מתחתם שכבת BigQuery מהירה שמונעת קריסות ואיטיות גם במאות אלפי שורות.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>מודיעין קטלוגים, מחירוני ספקים ובקרת מלאי</h3>
+          <p>קליטה והשוואה אוטומטית של מחירוני ספקים, זמינות מלאי ושחיקת מרווחים בזמן אמת לעסקי מסחר, קמעונאות וייבוא.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>תקציר בוקר אוטומטי והתראות חריגה בוואטסאפ ובמייל</h3>
+          <p>קבלת סיכום ביצועים יומי או שבועי אוטומטי והתראה מיידית כשעלות לליד קופצת, רווחיות יורדת או יעד מכירות מתעכב.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">ארכיטקטורת נתונים</p>
+      <h2>קודם כל נתונים מדויקים — כדי שתוכלו לסמוך על כל מספר במסך</h2>
+      <p class="sc-intro">גרף יפה שיושב על אקסל מבולגן רק מציג טעויות בצורה משכנעת יותר. לכן כל פרויקט BI אצלנו נבנה בארבע שכבות מסודרות:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>הגדרת מדדי ליבה (KPIs) אחידים עם ההנהלה</h3>
+            <p>מגדירים יחד נוסחה עסקית חד־משמעית לכל מדד — מכירה, גבייה, רווח נקי, ייחוס קמפיין ותפוקת צוות.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>שאיבה אוטומטית ונרמול נתונים</h3>
+            <p>שירותי ענן מושכים נתונים דרך API, מאחדים מטבעות (₪ / $ / €), אזורי זמן ומזהי לקוחות ובודקים שלמות נתונים.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>מידול במחסן נתונים מהיר (BigQuery / PostgreSQL)</h3>
+            <p>בניית טבלאות מסוכמות ואינדקסים שמאפשרים סינון של שנים אחורה ופירוט לרמת עסקה בשבריר שנייה ובעלות ענן זניחה.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>ממשק אינטראקטיבי, הרשאות ומסירה מלאה</h3>
+            <p>סינונים נוחים לפי תאריך/עובד/סניף, ייצוא בלחיצה לאקסל/PDF, הרשאות צפייה לפי תפקיד ותיעוד מלא של כל השאילתות.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">כלי BI ודאטה</p>
+      <h2>הטכנולוגיות ומקורות המידע שאנחנו מאחדים</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>Google BigQuery &amp; SQL</strong>
+            <span>מחסן נתונים אנליטי מהיר בענן בעלות של שקלים בודדים בחודש</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>דשבורד ווב מותאם (Firebase / React)</strong>
+            <span>מסכי הנהלה ולקוחות ללא דמי רישוי לכל צופה</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Looker Studio &amp; Power BI</strong>
+            <span>דשבורדים ויזואליים מהירים מעל שכבת נתונים מאומתת</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>שיווק ומסחר</strong>
+            <span>Google Ads, Meta Ads, GA4, Shopify, WooCommerce, Stripe</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>מערכות ליבה בעסק</strong>
+            <span>Monday.com, HubSpot, Priority, חשבשבת, Morning, SUMIT, Sheets</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>התראות ודיווחים</strong>
+            <span>תקצירי מנהלים אוטומטיים ב־WhatsApp,‏ Slack ובמייל מעוצב</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">מערכות BI מהשטח</p>
+      <h2>דשבורדים ופלטפורמות נתונים שבנינו להנהלות</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/he/showcase2.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">50+ דוחות בזמן אמת</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>מרכז שליטה ואנליטיקס ארגוני (50+ דוחות חיים)</h3>
+          <p>איחוד נתוני CRM, גבייה וקמפיינים למערכת BI ניהולית אחת שהחליפה עשרות גיליונות אקסל ידניים.</p>
+        </a>
+        <a href="/he/showcase-retail-data-platform.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">ETL אוטומטי בענן</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>פלטפורמת מודיעין נתוני ספקים וקמעונאות</h3>
+          <p>קליטה ונרמול רציף של הזנות ספקים ומלאי לתמונת תמחור וזמינות אחידה בזמן אמת.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/he/showcases.html" class="text-link">לצפייה בכל תיקי העבודות וחקרי המקרה ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">שאלות נפוצות</p>
+          <h2>שאלות נפוצות על בניית דשבורד ניהולי ואוטומציית דוחות</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>מה עדיף לנו — דשבורד ב־Looker Studio / Power BI או דשבורד ווב מותאם אישית?</summary>
+            <p class="faq-answer">אם הצוות הפנימי שלכם כבר עובד עם Power BI או רוצה לגרור גרפים חדשים לבד — בניית שכבת BigQuery נקייה שמזינה את Looker Studio או Power BI היא פתרון מהיר ומשתלם מאוד. אם חשוב לכם מיתוג יוקרתי, פשטות מקסימלית במובייל, פורטל ללקוחות חיצוניים או אפס עלות רישוי לכל משתמש — דשבורד ווב מותאם הוא הבחירה המנצחת.</p>
+          </details>
+          <details>
+            <summary>באיזו תדירות הנתונים בדשבורד מתעדכנים?</summary>
+            <p class="faq-answer">אירועים תפעוליים ומכירות שמגיעים ב־Webhooks מתעדכנים בזמן אמת (תוך שניות), ונתוני קמפיינים והנהלת חשבונות מסתנכרנים אוטומטית כל 15–60 דקות או בריצה לילית מסודרת — בהתאם לצורך העסקי.</p>
+          </details>
+          <details>
+            <summary>אפשר להגדיר שכל מנהל סניף או לקוח יראה רק את הנתונים שלו?</summary>
+            <p class="faq-answer">כן. אנחנו מטמיעים הזדהות מאובטחת והרשאות ברמת השורה (Row-Level Security) כך שכל משתמש רואה אך ורק את המחלקה, הסניף או תיק הלקוח שמורשים לו.</p>
+          </details>
+          <details>
+            <summary>עדיין אפשר לייצא טבלאות לאקסל או לקבל סיכום שבועי אוטומטי לוואטסאפ?</summary>
+            <p class="faq-answer">בוודאי. כל דשבורד יכול לכלול כפתור ייצוא מהיר ל־CSV/Excel לצד דוח מנהלים אוטומטי שנשלח בכל בוקר או תחילת שבוע למייל ולוואטסאפ.</p>
+          </details>
+          <details>
+            <summary>מה סדר הגודל של העלות וזמן הפיתוח לדשבורד ניהולי?</summary>
+            <p class="faq-answer">דשבורד אוטומטי המחבר 2–3 מקורות מידע מתחיל סביב 600$–1,200$ ונמסר תוך 5–7 ימי עסקים. מערכות BI מלאות הכוללות מחסן נתונים ב־BigQuery ופורטל מותאם נעות לרוב בין 1,500$ ל־4,000$ במחיר פיקס ידוע מראש.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">שירותים משלימים</p>
+      <h2>פתרונות אוטומציה ו־AI נוספים מבית ABM</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/he/services/ai-powered-systems.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>פיתוח סוכני AI ומערכות LLM</h3>
+          <p>פיתוח סוכני AI לעסקים ומערכות LLM בהתאמה אישית (OpenAI, Claude, Gemini): פענוח הצעות מחיר ו-PDF, סוכן AI לוואטסאפ ולמייל ואינטגרציה ל-ERP ול-CRM במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/api-integration.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אינטגרציות API, ERP ו־CRM</h3>
+          <p>שירותי אינטגרציית API לעסקים: חיבור דו-כיווני אמין בין פריוריטי (Priority), חשבשבת, Monday.com, HubSpot, וואטסאפ, חנויות אונליין ומערכות סליקה וחשבוניות במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אוטומציה של תהליכים עסקיים</h3>
+          <p>אוטומציה לעסקים שמחזירה לצוות 15–30 שעות בשבוע: מומחה Microsoft Power Automate,‏ Google Apps Script,‏ Make,‏ n8n ופיתוח ענן בהתאמה אישית במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/document-generation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אוטומציית מסמכים והצעות מחיר</h3>
+          <p>הפקת הצעות מחיר אוטומטית, חוזים לחתימה דיגיטלית, חשבוניות מס ודוחות PDF מעוצבים בעברית ובאנגלית — ישירות מתוך ה-CRM, ה-ERP או טופס אפיון במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>פיתוח פורטלים ואתרי תדמית</h3>
+          <p>פיתוח מערכות ווב, פורטל לקוחות בהתאמה אישית ובניית אתרי תדמית יוקרתיים לעסקים ולמרפאות — עם מהירות שיא, SEO טכני ו-GEO מובנה וחיבור אוטומטי ל-CRM ולוואטסאפ.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>רוצים לראות את כל המספרים של העסק במסך אחד חי ואמין?</h2>
+      <p>תאמו שיחת היכרות חינם של 30 דקות עם מאיר הורביץ — נמפה את מקורות המידע שלכם ונבנה הצעת מחיר סגורה לדשבורד המדויק עבורכם.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/he/#contact" class="sc-btn">תיאום שיחת אפיון חינם ←</a>
+      <a href="https://wa.me/972544639636?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">שיחה ישירה בוואטסאפ ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/he/" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="/he/about-me.html">אודות מאיר הורביץ</a>
+        <a href="/he/blog">בלוג</a>
+        <a href="/docs" dir="ltr">API Docs</a>
+        <a href="/services/data-dashboards.html" lang="en">English</a>
+      </nav>
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir · מאיר הורביץ. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנחנו משתמשים בעוגיות אנליטיקה לשיפור חוויית הגלישה רק באישורך. <a href="/privacy-policy.html" style="color:var(--brand-mint);">מדיניות פרטיות</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">דחייה</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
   </div>
-
-  <div class="content-container">
-    <h1>דשבורדי נתונים</h1>
-
-    <p>מידע שימושי רק כשהוא ברור, נגיש ועדכני. דשבורדי הנתונים שלנו הופכים מספרים גולמיים לנרטיבים ויזואליים שמנחים מקבלי החלטות בכל רמה בארגון. במקום לגלול בגיליונות אלקטרוניים אינסופיים, פותחים דף אחד שמדגיש מגמות, חריגות והזדמנויות בזמן אמת — בנוי במיוחד למטרות הייחודיות שלכם.</p>
-
-    <div class="section-block">
-      <h2>מקורות נתונים ורענון אוטומטי</h2>
-      <p>אנחנו מתחילים כל פרויקט במיפוי מקורות הנתונים שחשובים ביותר. Google Sheets, מסדי נתונים SQL, מערכות CRM ואפילו APIs מותאמים אישית יכולים כולם להזין מודל מאוחד. באמצעות מחזורי רענון אוטומטיים ו-webhooks, הדשבורד נשאר מסונכרן עם המידע העדכני ביותר — לעולם לא תתהו אם אתם מסתכלים על מספרים של אתמול.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>עיצוב ויזואלי ממוקד</h2>
-      <p>עיצוב ויזואלי ממלא תפקיד קריטי בהבנה — לכן אנחנו מקדישים תשומת לב לאסתטיקה לא פחות מהדיוק. תרשימים מעוצבים להתאים למותג שלכם ולהדגיש את הסיפור מאחורי הנתונים. מפות חום, טבלאות דינמיות וויזואליזציות גיאו-מרחביות מחיות קשרים מורכבים, בעוד שפריסות responsive מבטיחות חוויה מעולה בכל מכשיר.</p>
-    </div>
-
-    <div class="highlight-box">
-      <p>בקרות גישה ניתנות לקישור לתפקידי משתמש בודדים — נתונים רגישים נשארים פרטיים. דשבורדים ניתנים להטמעה בפורטלים פנימיים או שיתוף באמצעות קישורים מאובטחים, וכל שאילתה ממוטבת למינימום זמני טעינה.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>התראות ואוטומציה</h2>
-      <p>אוטומציה מוסיפה שכבת ערך נוספת. התראות מבוססות-סף יכולות להודיע למנהלים כשמדדים מרכזיים חוצים גבול מוגדר מראש — מה שמאפשר פעולה לפני שבעיה קטנה הופכת לגדולה. דוחות אימייל מתוזמנים מסכמים מגמות עדכניות לבעלי עניין המעדיפים תמונת מצב בתיבת הדואר שלהם.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>מוצר חי שמתפתח</h2>
-      <p>דשבורד אינו תוצר חד-פעמי אלא מוצר חי. ככל שהעסק שלכם מתפתח, מדדים חדשים הופכים רלוונטיים וישנים מדעיכים. תוכניות התחזוקה שלנו כוללות שיפורים איטרטיביים, הדרכות משתמשים וביקורות תקופתיות של איכות נתונים — כדי שהדשבורד ימשיך לשרת מוצר מרכזי בפעילות שלכם.</p>
-    </div>
-
-    <p>המטרה הסופית היא לאפשר קבלת החלטות בטוחה ומבוססת-נתונים. כשההנהלה יכולה לראות תמונה הוליסטית של הכנסות, פעולות והתנהגות לקוחות, היא יכולה לשנות אסטרטגיות מהר ובאמון. תנו לנו לבנות את הדשבורד שיהיה פעימות הלב של הארגון שלכם.</p>
-  </div>
-
-  <div id="start_promo">
-    <div class="horizontal">
-      <p>רוצים לראות את הנתונים שלכם בצורה ברורה ועדכנית? נבנה לכם דשבורד מותאם</p>
-      <a href="/he/index.html#contact" class="button">התחילו פרויקט <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1667 17.5L18.6667 14M18.6667 14L15.1667 10.5M18.6667 14H9.33333M24.5 14C24.5 19.799 19.799 24.5 14 24.5C8.20101 24.5 3.5 19.799 3.5 14C3.5 8.20101 8.20101 3.5 14 3.5C19.799 3.5 24.5 8.20101 24.5 14Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </div>
-
-  <script src="/nav.js" defer></script>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

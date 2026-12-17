@@ -1,108 +1,718 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מערכות מבוססות AI | Automation by Meir</title>
   <script src="/analytics.js"></script>
+  <title>פיתוח סוכני AI לעסקים והטמעת מערכות AI אוטונומיות | ABM — מאיר הורביץ</title>
+  <meta name="description" content="פיתוח סוכני AI לעסקים ומערכות LLM בהתאמה אישית (OpenAI, Claude, Gemini): פענוח הצעות מחיר ו-PDF, סוכן AI לוואטסאפ ולמייל ואינטגרציה ל-ERP ול-CRM במחיר פיקס.">
+  <link rel="canonical" href="https://www.automationbymeir.com/he/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/ai-powered-systems.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/ai-powered-systems.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="פיתוח סוכני AI לעסקים והטמעת מערכות AI אוטונומיות | ABM — מאיר הורביץ">
+  <meta property="og:description" content="פיתוח סוכני AI לעסקים ומערכות LLM בהתאמה אישית (OpenAI, Claude, Gemini): פענוח הצעות מחיר ו-PDF, סוכן AI לוואטסאפ ולמייל ואינטגרציה ל-ERP ול-CRM במחיר פיקס.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/services/ai-powered-systems.html">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/he/services/ai-powered-systems.html#service",
+      "name": "פיתוח סוכני AI לעסקים שעובדים בתוך המערכות שלכם",
+      "serviceType": "פיתוח סוכני AI ומערכות LLM",
+      "description": "פיתוח סוכני AI לעסקים ומערכות LLM בהתאמה אישית (OpenAI, Claude, Gemini): פענוח הצעות מחיר ו-PDF, סוכן AI לוואטסאפ ולמייל ואינטגרציה ל-ERP ול-CRM במחיר פיקס.",
+      "url": "https://www.automationbymeir.com/he/services/ai-powered-systems.html",
+      "inLanguage": "he-IL",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/he/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "מאיר הורביץ",
+          "url": "https://www.automationbymeir.com/he/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/he/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/he/services/ai-powered-systems.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "איך מונעים מסוכן ה־AI לטעות במחירים או לשלוח מידע שגוי ללקוח?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "המודל לא מבצע חישובים כספיים בעצמו ולא שולח מידע לא מאומת. ה־AI מחלץ את השדות לתוך מבנה JSON קשיח, וקוד דטרמיניסטי בודק כל מק״ט ומחיר מול מסד הנתונים שלכם. בנוסף, ניתן להתחיל במצב טיוטה לאישור אנושי בלחיצה עד שתרגישו ביטחון מלא לעבור לאוטומציה מלאה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם המידע העסקי ומסמכי הלקוחות שלנו משמשים לאימון מודלים ציבוריים?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ממש לא. אנחנו מתחברים אך ורק דרך ממשקי ה־API העסקיים הרשמיים של OpenAI,‏ Anthropic ו־Google Cloud, שבהם המידע מוחרג חוזית מאימון מודלים, וכל קוד המערכת רץ בחשבון הענן שבבעלותכם."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "כמה עולה התחזוקה השוטפת והשימוש ב־API של מודלי ה־AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "מכיוון שהקוד שייך לכם ב־100% והמפתחות מחוברים ישירות לחשבונכם ללא דמי תיווך, עלות צריכת הטוקנים ברוב העסקים הקטנים והבינוניים עומדת על כ־15$ עד 90$ בחודש בלבד גם באלפי מסמכים ופניות."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם המערכת יודעת להתמודד היטב עם עברית, מסמכים סרוקים וטקסט מעורב באנגלית?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. אנחנו מתמחים במערכות דו־לשוניות לשוק הישראלי שמפענחות מיילים, הודעות וואטסאפ, תעודות משלוח וחשבוניות בעברית משולבת עם מק״טים ומונחים באנגלית, כולל טיפול תקין בכיווניות RTL/LTR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה העלות ולוח הזמנים לפיתוח סוכן AI לעסק?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "סוכן ממוקד לתהליך בודד (QuickWin) מתחיל ב־300$ ונמסר תוך 2–4 ימי עסקים. מערכות AI רב־שלביות המשלבות ERP/CRM נעות לרוב בין 900$ ל־3,500$ בהצעת מחיר קבועה וסגורה מראש לפני תחילת הפיתוח."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/he/services/ai-powered-systems.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "דף הבית",
+          "item": "https://www.automationbymeir.com/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "שירותים",
+          "item": "https://www.automationbymeir.com/he/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "פיתוח סוכני AI ומערכות LLM",
+          "item": "https://www.automationbymeir.com/he/services/ai-powered-systems.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap');
-    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif; background: #1E1E21; color: #fff; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    h1 { font-weight: 300; font-size: clamp(3rem, 5vw, 4rem); margin-top: 120px; margin-bottom: 40px; color: #fff; }
-    h2 { font-weight: 300; font-size: 32px; color: #fff; margin-bottom: 20px; }
-    p { font-weight: 300; font-size: 18px; line-height: 1.6; color: #C4C4C4; margin-bottom: 1.5rem; }
-    a { color: #00e676; text-decoration: none; }
-    #header { position: fixed; width: 100%; z-index: 100; padding: 40px; top: 0; left: 0; display: flex; justify-content: space-between; box-sizing: border-box; align-items: flex-start; transition: padding 0.3s ease; pointer-events: none; }
-    #header > * { pointer-events: auto; }
-    #header img { backdrop-filter: blur(20px); padding: 8px; border-radius: 8px; }
-    nav { display: flex; padding: 24px; gap: 40px; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); border-radius: 8px; z-index: 100; min-width: min-content; }
-    nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    nav a { color: white; font-size: 20px; font-weight: 300; white-space: nowrap; position: relative; text-decoration: none; }
-    nav a:after { content: ''; display: block; width: 100%; height: 1px; background: #fff; transform: scaleX(0); transition: transform 0.2s ease-in-out; transform-origin: 0% 0; }
-    nav a:hover:after { transform: scaleX(1); transform-origin: 100% 0; }
-    .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; cursor: pointer; background: rgba(13,13,14,0.6); backdrop-filter: blur(16px); padding: 12px; border-radius: 8px; position: fixed; top: 40px; left: 40px; right: auto; z-index: 101; pointer-events: auto; }
-    .menu-toggle span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s ease; }
-    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .menu-toggle.active span:nth-child(2) { opacity: 0; }
-    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-    .content-container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-    .section-block { margin: 60px 0; }
-    .highlight-box { background: rgba(0, 230, 118, 0.06); border-right: 4px solid #00e676; border-left: none; padding: 24px 28px; border-radius: 0 8px 8px 0; margin: 40px 0; }
-    .highlight-box p { color: #e0e0e0; margin: 0; font-size: 17px; }
-    #start_promo { background: #333333; border-radius: 8px; padding: 80px 24px; margin-top: 80px; margin-bottom: 40px; }
-    #start_promo .horizontal { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; gap: 40px; flex-wrap: wrap; }
-    #start_promo p { width: 50%; margin: 0; min-width: 300px; color: #fff; font-size: 24px; }
-    .button { display: flex; align-items: center; padding: 12px 27px; gap: 8px; color: #fff; border: 1px solid #FFFFFF; border-radius: 12px; font-size: 20px; font-weight: 300; background: transparent; transition: background 0.2s; white-space: nowrap; text-decoration: none; }
-    .button:hover { background: rgba(255,255,255,0.1); }
-    @media (max-width: 1000px) {
-      #header { padding: 16px; background: rgba(30,30,33,0.95); backdrop-filter: blur(10px); }
-      .menu-toggle { display: flex; top: 16px; left: 16px; right: auto; }
-      nav { display: none; position: fixed; top: 70px; right: 16px; left: 16px; width: auto; background: rgba(13,13,14,0.95); flex-direction: column; padding: 24px; }
-      nav.open { display: flex; }
-      h1 { margin-top: 100px; font-size: 2.5rem; }
-      #start_promo .horizontal { flex-direction: column; align-items: flex-start; }
-      #start_promo p { width: 100%; margin-bottom: 24px; }
+    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif !important; direction: rtl; }
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
     }
   </style>
 </head>
-<body>
-  <div id="header">
-    <a href="/he/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-    <nav>
-      <ul>
-        <li><a href="/he/index.html#services">שירותים</a></li>
-        <li><a href="/he/index.html#projects">פרויקטים</a></li>
-        <li><a href="/he/why-automation.html">למה אוטומציה</a></li>
-        <li><a href="/he/index.html#contact">צרו קשר</a></li>
-      </ul>
-      <ul>
-        <li><a href="/automation-playground.html">נסו בלייב</a></li>
-        <li><a href="/he/payment.html">חבילות</a></li>
-        <li><a href="/">EN</a></li>
-      </ul>
+<body id="top">
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="/he/#services" aria-current="page">שירותים</a>
+      <a href="/he/about-me.html">אודות</a>
+      <a href="/he/blog">בלוג</a>
+      <a href="/he/#contact">יצירת קשר</a>
     </nav>
+    <div class="header-actions">
+      <a href="/services/ai-powered-systems.html" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="/he/#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">שירותי ליבה</div>
+              <ul class="drawer-links">
+                <li><a href="/he/services/ai-powered-systems.html" aria-current="page">פיתוח סוכני AI ומערכות LLM <span>←</span></a></li>
+                <li><a href="/he/services/api-integration.html">אינטגרציות API, ERP ו־CRM <span>←</span></a></li>
+                <li><a href="/he/services/process-automation.html">אוטומציה של תהליכים עסקיים <span>←</span></a></li>
+                <li><a href="/he/services/document-generation.html">אוטומציית מסמכים והצעות מחיר <span>←</span></a></li>
+                <li><a href="/he/services/data-dashboards.html">בניית דשבורדים ו־BI ניהולי <span>←</span></a></li>
+                <li><a href="/he/services/web-development.html">פיתוח פורטלים ואתרי תדמית <span>←</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">ניווט באתר</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/he/">דף הבית</a></li>
+                <li><a href="/he/showcases.html">תיקי עבודות (Showcases)</a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים</a></li>
+                <li><a href="/he/about-me.html">אודות מאיר הורביץ</a></li>
+                <li><a href="/he/why-automation.html">למה אוטומציה (ROI)</a></li>
+                <li><a href="/he/blog">בלוג ומאמרים</a></li>
+                <li><a href="/he/#contact">תיאום שיחת ייעוץ חינם</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;" dir="ltr">WhatsApp · +972-54-463-9636 ↗</a>
+          <span>ליווי ופיתוח ישיר · הצעת מחיר קבועה מראש</span>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="פירורי לחם">
+        <a href="/he/">דף הבית</a>
+        <span aria-hidden="true">/</span>
+        <a href="/he/#services">שירותים</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">פיתוח סוכני AI ומערכות LLM</span>
+      </nav>
+      <span class="sc-badge">שירות 01 · פיתוח סוכני AI וארכיטקטורת LLM</span>
+      <h1>פיתוח סוכני AI לעסקים שעובדים בתוך המערכות שלכם</h1>
+      <p class="sc-subtitle">מעבר לצ׳אטבוטים גנריים: אנחנו מתכננים ומפתחים סוכני AI הנדסיים (OpenAI, Claude ו־Gemini) שקוראים מיילים ומסמכי PDF בעברית ובאנגלית, שולפים נתונים חיים מה־CRM וה־ERP, אוכפים חוקים עסקיים מדויקים ומבצעים עבודה אמיתית מקצה לקצה.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">OpenAI · Claude · Gemini</span>
+        <span class="sc-pill">פענוח PDF והזמנות רכש</span>
+        <span class="sc-pill">סוכן AI לוואטסאפ עסקי ולמייל</span>
+        <span class="sc-pill">אימות נתונים וחוקים עסקיים</span>
+        <span class="sc-pill">בעלות מלאה על קוד המקור</span>
+        <span class="sc-pill">תמחור פיקס מראש</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/he/#contact" class="sc-btn">תיאום שיחת ייעוץ חינם (30 דק׳) ←</a>
+        <a href="/he/plans.html" class="sc-btn sc-btn-ghost">לצפייה בתוכניות ומחירים</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">פחות מ־30 שנ׳</div>
+          <div class="sc-stat-label">זמן ממוצע מפנייה להצעת מחיר</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">99.4%</div>
+          <div class="sc-stat-label">דיוק באימות וחילוץ שדות</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0 ₪</div>
+          <div class="sc-stat-label">עמלת תיווך חודשית על רישיונות</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">7–14 יום</div>
+          <div class="sc-stat-label">זמן אספקה ממוצע לפרודקשן</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">איפה העסק מאבד שעות</p>
+      <h2>למה כלי AI גנריים לא פותרים את צווארי הבקבוק בתפעול</h2>
+      <p class="sc-intro">כמעט כל צוות היום נעזר ב־ChatGPT בדפדפן, אבל בפועל אנשי המכירות, הכספים והתפעול עדיין שורפים 15–30 שעות בשבוע על קריאת מיילים, פתיחת קובצי PDF, העתקת שורות למערכת ה־ERP ומענה חוזר בוואטסאפ. צ׳אט רגיל נכשל בייצור כי אין לו גישה חיה לנתוני העסק ואין לו שכבת בקרה שמונעת טעויות.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>מיילים, הודעות וואטסאפ ומסמכי PDF לא אחידים</h3>
+          <p>בקשות להצעת מחיר, הזמנות רכש מספקים וטופסי לקוחות מגיעים בעשרות פורמטים, בסריקות ובשילוב עברית־אנגלית — ומחייבים עובד מיומן לפענח ולהקליד כל שורה ידנית.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>חשש מהמצאת נתונים (Hallucinations) בתמחור ובמלאי</h3>
+          <p>מודל שפה ללא שכבת קוד דטרמיניסטית עלול לנחש מק״טים או מחירים. מערכת תפעולית חייבת לשלב שליפה חיה מקטלוג המוצרים וחישוב מתמטי קשיח בקוד.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>אוטומציות No-Code שנשברות בעומס ומתייקרות</h3>
+          <p>שרשראות פרומפטים ב־Zapier קורסות בקבצים מרובי עמודים או במקרי קצה, ומנפחות את החשבונית החודשית עם כל אלף פעולות נוספות.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">מה אנחנו בונים בפועל</p>
+      <h2>מערכות וסוכני AI שנבנים סביב התהליך העסקי המדויק שלכם</h2>
+      <p class="sc-intro">כל מערכת מתוכננת ונבנית ישירות על ידי מאיר הורביץ כקוד ענן מודולרי בסביבה שלכם — שילוב של הבנת שפה מתקדמת עם הנדסת תוכנה יציבה ובטוחה.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>סוכני AI לטיפול בפניות והפקת הצעות מחיר</h3>
+          <p>קריאה אוטומטית של פניות נכנסות במייל או באתר, זיהוי מוצרים וכמויות, בדיקת זמינות ומחירון, חישוב הנחות והובלה והכנת הצעת מחיר מוכנה לשליחה מתוך ה־ERP או ה־CRM.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>חילוץ חכם של הזמנות רכש, חשבוניות ומסמכי PDF</h3>
+          <p>פענוח מסמכים מורכבים בעברית ובאנגלית — כולל טבלאות מרובות עמודים, מק״טים, מספרי ח.פ. וסכומי מע״מ — והזרקתם כשורות מאומתות ישירות לפריוריטי, חשבשבת, Monday או מסד הנתונים.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>סוכני AI לוואטסאפ עסקי (WhatsApp Business API)</h3>
+          <p>חיבור רשמי לוואטסאפ של העסק לסינון וטיוב לידים 24/7, מענה מקצועי מבוסס מאגר הידע האמיתי של החברה, איסוף מסמכים מלקוחות ותיאום פגישות ישירות ביומן.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>מערכות RAG ועוזרי ידע פנימיים לצוות</h3>
+          <p>חיפוש ותשובות מיידיות עם ציטוט מקור מדויק מתוך נהלי עבודה, הצעות עבר, תיקיות Google Drive ו־SharePoint — בלי שהמידע העסקי ידלוף החוצה.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>קווי ייצור אוטומטיים לבריפים, דוחות ומפרטים</h3>
+          <p>הפיכת סיכום שיחה גולמי או שאלון קצר למסמך אפיון מלא, בריף שיווקי מפורט, תיאור משרה או סיכום מנהלים מובנה בתוך פחות מדקה.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>מנגנון בקרה ואישור אנושי בלחיצה (Human-in-the-Loop)</h3>
+          <p>במקרי קצה או בעסקאות מעל סכום שהגדרתם, הסוכן שולח התראה מסודרת לוואטסאפ, ל־Slack או ל־Teams עם כפתור אישור/עריכה לפני ביצוע הפעולה מול הלקוח.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">ארכיטקטורה ואמינות</p>
+      <h2>איך מבטיחים שסוכן ה־AI יעבוד באפס הפתעות בפרודקשן</h2>
+      <p class="sc-intro">אנחנו לעולם לא נותנים למודל שפה לבצע פעולה כספית או לשלוח מסמך ללקוח ללא שכבת אימות קשיחה. הארכיטקטורה שלנו מפרידה בין הבנת השפה לבין הביצוע:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>קליטת האירוע והעשרת הקשר עסקי</h3>
+            <p>המערכת קולטת בזמן אמת מייל, קובץ PDF, הודעת וואטסאפ או שינוי סטטוס ב־CRM, ושולפת אוטומטית את כרטיס הלקוח, המחירון והיסטוריית ההזמנות.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>פלט מובנה קשיח (Structured JSON &amp; Tool Calling)</h3>
+            <p>מודלי Claude,‏ Gemini או OpenAI פועלים מול סכמת נתונים מוגדרת מראש ומחזירים שדות מדויקים וציון ודאות — ולא טקסט חופשי בלתי צפוי.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>מנוע חוקים וחישובים דטרמיניסטי בקוד</h3>
+            <p>קוד TypeScript/Python טהור מאמת כל מק״ט, מחיר, אחוז הנחה ומע״מ. אם שדה חסר או חורג מהמדיניות העסקית, הפריט מועבר לבדיקה אנושית במקום לנחש.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>ביצוע, תיעוד מלא (Audit Log) וניטור שוטף</h3>
+            <p>הנתונים המאומתים נכתבים למערכת ה־ERP/CRM ללא כפילויות (Idempotency), עם תיעוד מלא של כל ריצה, זמני תגובה ועלות טוקנים לשקיפות מלאה.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">מודלים וטכנולוגיות</p>
+      <h2>בחירת המודל המדויק לכל משימה — דיוק, מהירות ועלות</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>Anthropic Claude</strong>
+            <span>הסקה מורכבת, ניתוח מסמכים ארוכים וניסוח מדויק בעברית ובאנגלית</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>OpenAI GPT &amp; Responses API</strong>
+            <span>סכמות JSON קשיחות, הפעלת כלים (Function Calling) וסיווג</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Google Gemini Flash &amp; Pro</strong>
+            <span>קריאת מסמכים סרוקים (OCR), תמלול אודיו/וידאו ומיון מהיר</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>שרתי MCP ו־WebMCP</strong>
+            <span>חיבור מאובטח ותקני של סוכני AI ל־API ולמאגרי המידע של הארגון</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Cloud Functions · Cloud Run</strong>
+            <span>ריצה בענן הפרטי שלכם ללא עמלות תיווך חודשיות</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>חיבור למערכות בישראל ובעולם</strong>
+            <span>Priority, Monday.com, HubSpot, Easybill, M365 ו־Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">תוצאות מוכחות מהשטח</p>
+      <h2>מערכות AI שבנינו ופועלות כיום בפרודקשן</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/he/showcase-fbs-erp-automation.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">פחות מ־30 שנ׳ להצעה</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>FBS Fahnen — מערך AI אוטונומי להצעות מחיר ו־ERP</h3>
+          <p>3 מנועי AI שמפענחים בקשות הצעת מחיר והזמנות PDF, מחשבים תמחור ושילוח ומפיקים מסמכי ERP ופולואפ אוטומטי.</p>
+        </a>
+        <a href="/he/showcase-job-post-pro.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">פחות מ־60 שנ׳ · 169 שדות</span>
+            <span class="svc-case-cta">לחקר המקרה ←</span>
+          </div>
+          <h3>Job Post Pro — מחולל בריפים ותוכן גיוס ב־AI</h3>
+          <p>מערכת LLM שהופכת הערות גולמיות משיחת לקוח למסמך בריף מקצועי בן 169 שדות מובנים בתוך פחות מדקה.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/he/showcases.html" class="text-link">לצפייה בכל תיקי העבודות וחקרי המקרה ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">שאלות נפוצות</p>
+          <h2>שאלות נפוצות על פיתוח סוכני AI לעסקים</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>איך מונעים מסוכן ה־AI לטעות במחירים או לשלוח מידע שגוי ללקוח?</summary>
+            <p class="faq-answer">המודל לא מבצע חישובים כספיים בעצמו ולא שולח מידע לא מאומת. ה־AI מחלץ את השדות לתוך מבנה JSON קשיח, וקוד דטרמיניסטי בודק כל מק״ט ומחיר מול מסד הנתונים שלכם. בנוסף, ניתן להתחיל במצב טיוטה לאישור אנושי בלחיצה עד שתרגישו ביטחון מלא לעבור לאוטומציה מלאה.</p>
+          </details>
+          <details>
+            <summary>האם המידע העסקי ומסמכי הלקוחות שלנו משמשים לאימון מודלים ציבוריים?</summary>
+            <p class="faq-answer">ממש לא. אנחנו מתחברים אך ורק דרך ממשקי ה־API העסקיים הרשמיים של OpenAI,‏ Anthropic ו־Google Cloud, שבהם המידע מוחרג חוזית מאימון מודלים, וכל קוד המערכת רץ בחשבון הענן שבבעלותכם.</p>
+          </details>
+          <details>
+            <summary>כמה עולה התחזוקה השוטפת והשימוש ב־API של מודלי ה־AI?</summary>
+            <p class="faq-answer">מכיוון שהקוד שייך לכם ב־100% והמפתחות מחוברים ישירות לחשבונכם ללא דמי תיווך, עלות צריכת הטוקנים ברוב העסקים הקטנים והבינוניים עומדת על כ־15$ עד 90$ בחודש בלבד גם באלפי מסמכים ופניות.</p>
+          </details>
+          <details>
+            <summary>האם המערכת יודעת להתמודד היטב עם עברית, מסמכים סרוקים וטקסט מעורב באנגלית?</summary>
+            <p class="faq-answer">כן. אנחנו מתמחים במערכות דו־לשוניות לשוק הישראלי שמפענחות מיילים, הודעות וואטסאפ, תעודות משלוח וחשבוניות בעברית משולבת עם מק״טים ומונחים באנגלית, כולל טיפול תקין בכיווניות RTL/LTR.</p>
+          </details>
+          <details>
+            <summary>מה העלות ולוח הזמנים לפיתוח סוכן AI לעסק?</summary>
+            <p class="faq-answer">סוכן ממוקד לתהליך בודד (QuickWin) מתחיל ב־300$ ונמסר תוך 2–4 ימי עסקים. מערכות AI רב־שלביות המשלבות ERP/CRM נעות לרוב בין 900$ ל־3,500$ בהצעת מחיר קבועה וסגורה מראש לפני תחילת הפיתוח.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">שירותים משלימים</p>
+      <h2>פתרונות אוטומציה ו־AI נוספים מבית ABM</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/he/services/api-integration.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אינטגרציות API, ERP ו־CRM</h3>
+          <p>שירותי אינטגרציית API לעסקים: חיבור דו-כיווני אמין בין פריוריטי (Priority), חשבשבת, Monday.com, HubSpot, וואטסאפ, חנויות אונליין ומערכות סליקה וחשבוניות במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אוטומציה של תהליכים עסקיים</h3>
+          <p>אוטומציה לעסקים שמחזירה לצוות 15–30 שעות בשבוע: מומחה Microsoft Power Automate,‏ Google Apps Script,‏ Make,‏ n8n ופיתוח ענן בהתאמה אישית במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/document-generation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>אוטומציית מסמכים והצעות מחיר</h3>
+          <p>הפקת הצעות מחיר אוטומטית, חוזים לחתימה דיגיטלית, חשבוניות מס ודוחות PDF מעוצבים בעברית ובאנגלית — ישירות מתוך ה-CRM, ה-ERP או טופס אפיון במחיר פיקס.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/data-dashboards.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>בניית דשבורדים ו־BI ניהולי</h3>
+          <p>בניית דשבורדים ניהוליים ואוטומציית דוחות BI לעסקים: איחוד נתוני CRM,‏ ERP, הנהלת חשבונות וקמפיינים (Google/Meta) למסך הנהלה חי ב-BigQuery,‏ Looker Studio או פורטל מותאם.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+        <a href="/he/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">שירות ABM</span>
+          <h3>פיתוח פורטלים ואתרי תדמית</h3>
+          <p>פיתוח מערכות ווב, פורטל לקוחות בהתאמה אישית ובניית אתרי תדמית יוקרתיים לעסקים ולמרפאות — עם מהירות שיא, SEO טכני ו-GEO מובנה וחיבור אוטומטי ל-CRM ולוואטסאפ.</p>
+          <span class="svc-sibling-more">לפירוט השירות ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>רוצים לבדוק איזה תהליך בעסק שלכם סוכן AI יכול לקחת על עצמו?</h2>
+      <p>תאמו שיחת אפיון קצרה של 30 דקות בחינם ישירות עם מאיר הורביץ — נמפה את התהליך, נבדוק היתכנות ונגיש הצעת מחיר קבועה וברורה.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/he/#contact" class="sc-btn">תיאום שיחת אפיון חינם ←</a>
+      <a href="https://wa.me/972544639636?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">שיחה ישירה בוואטסאפ ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/he/" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="/he/about-me.html">אודות מאיר הורביץ</a>
+        <a href="/he/blog">בלוג</a>
+        <a href="/docs" dir="ltr">API Docs</a>
+        <a href="/services/ai-powered-systems.html" lang="en">English</a>
+      </nav>
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir · מאיר הורביץ. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנחנו משתמשים בעוגיות אנליטיקה לשיפור חוויית הגלישה רק באישורך. <a href="/privacy-policy.html" style="color:var(--brand-mint);">מדיניות פרטיות</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">דחייה</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
   </div>
-
-  <div class="content-container">
-    <h1>מערכות מבוססות AI</h1>
-
-    <p>בינה מלאכותית משנה את האופן שבו ארגונים מודרניים פועלים. המערכות שאנחנו בונים מביאות את השינוי הזה ישירות לתוך תהליכי העבודה היומיומיים שלכם — בין אם זה עוזר וירטואלי שמבין הקשר, אוטומציה שמנתחת נתונים מורכבים, או מודלי למידת מכונה שמשתפרים עם הזמן.</p>
-
-    <div class="section-block">
-      <h2>ארכיטקטורה היברידית</h2>
-      <p>הגישה שלנו משלבת מודלי שפה גדולים עם לוגיקה עסקית ממוקדת-תחום כדי ליצור סוכני AI שיכולים לתכנן, לשוחח ולבצע משימות בשמכם. על ידי תיאום מודלים כמו GPT, Claude ו-Gemini יחד עם APIs ומסדי נתונים מסורתיים, אנחנו מייצרים מערכות היברידיות שמבינות שפה טבעית ובו-זמנית נשענות על נתונים אמינים. כך הסוכן יכול לנסח מיילים, לסכם דוחות, ולהפעיל פעולות downstream — תוך עמידה בכללי העסק שלכם.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>התאמה אישית מלאה</h2>
-      <p>גורם מבדל מרכזי בעבודה שלנו הוא הדגש על התאמה אישית. צ'אטבוטים מוכנים מהמדף נאבקים בסביבות אמיתיות כי הם לא מאומנים על אוצר המילים ועל הכללים הספציפיים של החברה שלכם. אנחנו מעשירים מודלים עם מנגנוני אחזור, embeddings ו-fine-tuning קל משקל כדי שיוכלו להתייחס למסמכים, לשיחות עבר ולקטלוגי מוצרים שלכם — ולמסור בדיוק את המידע הנכון בזמן הנכון.</p>
-    </div>
-
-    <div class="highlight-box">
-      <p>אבטחה וממשל בנויים בכל שכבה. אנחנו מיישמים אימות חזק, הגבלת קצב ורישום מפורט כדי שתמיד ידעו מי הפעיל איזה פעולה ומדוע. נתונים רגישים ניתנים להסתרה או הצפנה לפני שיוצאים מהסביבה שלכם.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>ניטור ולולאות משוב</h2>
-      <p>מכיוון שה-AI יקר רק כמידת ההחלטות שהוא מאפשר, אנחנו מייחסים תשומת לב מיוחדת לניטור ולולאות משוב. דשבורדים מדגישים ביצועי מודל, שביעות רצון משתמשים ומדדי עלות בזמן אמת. כשסוכן טועה או נתקל בתרחיש לא צפוי, מנהלים יכולים לסקור את השיחה, לכוון פרומפטים ולשפר רכיבים רלוונטיים. לולאה איטרטיבית זו מבטיחה שהמערכת הולכת ומדויקת יותר עם הזמן.</p>
-    </div>
-
-    <div class="section-block">
-      <h2>מדרגיות אוטומטית</h2>
-      <p>הפריסות שלנו מנצלות פלטפורמות serverless, מיכולים ניהוליים וכלי תזמור מנוהלים — כך שהתשתית של ה-AI שלכם יכולה להתמודד עם עומסים פתאומיים ללא התערבות ידנית. בין אם הצוות שלכם כולל עשרה משתמשים או עשרת אלפים, המערכת מקצה משאבים אוטומטית ושומרת על ביצועים גבוהים.</p>
-    </div>
-
-    <p>השקעה במערכות מבוססות AI היא בסופו של דבר על פתיחת ערך חדש: הפחתת עבודה חוזרת, גילוי דפוסים נסתרים ויצירת חוויות לקוח שמרגישות כמעט קסומות. צרו קשר עוד היום לחקור כיצד סוכן AI מותאם יכול להפוך לחבר הכי שימושי בארגון שלכם.</p>
-  </div>
-
-  <div id="start_promo">
-    <div class="horizontal">
-      <p>רוצים לשלב AI בתהליכי העבודה שלכם? בואו נבנה יחד את הפתרון המתאים</p>
-      <a href="/he/index.html#contact" class="button">התחילו פרויקט <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1667 17.5L18.6667 14M18.6667 14L15.1667 10.5M18.6667 14H9.33333M24.5 14C24.5 19.799 19.799 24.5 14 24.5C8.20101 24.5 3.5 19.799 3.5 14C3.5 8.20101 8.20101 3.5 14 3.5C19.799 3.5 24.5 8.20101 24.5 14Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </div>
-
-  <script src="/nav.js" defer></script>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>

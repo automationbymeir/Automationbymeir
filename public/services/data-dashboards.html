@@ -1,244 +1,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>Automated BI Dashboards, BigQuery &amp; Executive KPI Reporting | ABM</title>
+  <meta name="description" content="Replace manual spreadsheet reporting with live executive BI dashboards. Automated ETL pipelines uniting CRM, ERP, finance, and ad spend into BigQuery, Looker Studio &amp; custom web hubs.">
+  <link rel="canonical" href="https://www.automationbymeir.com/services/data-dashboards.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/services/data-dashboards.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/services/data-dashboards.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/services/data-dashboards.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-    <meta charset="UTF-8">
-<title>Data Dashboards & Reporting Automation | Automation by Meir</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Automation by Meir">
-  <meta property="og:title" content="Data Dashboards & Reporting Automation | Automation by Meir">
-  <meta property="og:description" content="Live dashboards and automated reports that replace manual spreadsheet work — built on your real data sources.">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Automated BI Dashboards, BigQuery &amp; Executive KPI Reporting | ABM">
+  <meta property="og:description" content="Replace manual spreadsheet reporting with live executive BI dashboards. Automated ETL pipelines uniting CRM, ERP, finance, and ad spend into BigQuery, Looker Studio &amp; custom web hubs.">
   <meta property="og:url" content="https://www.automationbymeir.com/services/data-dashboards.html">
   <meta property="og:image" content="https://www.automationbymeir.com/logos/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://www.automationbymeir.com/services/data-dashboards.html">
-  <meta name="description" content="Live dashboards and automated reports that replace manual spreadsheet work — built on your real data sources.">
-  <script src="/analytics.js"></script>
-<style>
-body { font-family: 'IBM Plex Sans', sans-serif; background:#0a0a0a; color:#e0e0e0; padding:2rem; }
- a { color:#00e676; }
- p { margin-bottom:1rem; }
-
-#hero {
-  margin-top: 40px !important; 
-  padding-top: 80px !important; 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.automationbymeir.com/services/data-dashboards.html#service",
+      "name": "Live Executive BI Dashboards & Automated Reporting Pipelines",
+      "serviceType": "Executive BI & Data Dashboards",
+      "description": "Replace manual spreadsheet reporting with live executive BI dashboards. Automated ETL pipelines uniting CRM, ERP, finance, and ad spend into BigQuery, Looker Studio & custom web hubs.",
+      "url": "https://www.automationbymeir.com/services/data-dashboards.html",
+      "inLanguage": "en-US",
+      "provider": {
+        "@type": "ProfessionalService",
+        "@id": "https://www.automationbymeir.com/#organization",
+        "name": "ABM — Automation by Meir",
+        "url": "https://www.automationbymeir.com/",
+        "telephone": "+972-54-463-9636",
+        "email": "service@automationbymeir.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Meir Horwitz",
+          "url": "https://www.automationbymeir.com/about-me.html"
+        }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Israel"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Germany"
+        }
+      ],
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "300.00",
+        "highPrice": "5000.00",
+        "offerCount": "3",
+        "url": "https://www.automationbymeir.com/plans.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.automationbymeir.com/services/data-dashboards.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should we build a custom web dashboard or use Looker Studio / Power BI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your internal team already uses Power BI or wants drag-and-drop ad-hoc charts, backing Looker Studio or Power BI with a clean BigQuery pipeline is super fast and cost-effective. If you need custom branding, mobile simplicity, client-facing logins, or zero per-seat fees, a custom web dashboard on Firebase/Cloud is ideal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often does the dashboard data refresh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depending on each data source, webhooks update critical operational events in real time (seconds), while ad spend and accounting tables refresh automatically every 15–60 minutes or nightly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can different managers or external clients see only their own data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We implement secure authentication and row-level security so department leads, branch managers, or external agency clients only see the metrics authorized for their role."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we still export tables to Excel/CSV or get a weekly PDF summary on email/WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every dashboard can include 1-click CSV/Excel exports plus automated Monday-morning executive summaries delivered via email, Slack, or WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the typical cost and timeline for an automated BI dashboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Single-source or 2-3 source automated dashboards start around $600–$1,200 delivered in 5–7 business days, while multi-system BigQuery data warehouses + custom portals typically range $1,500–$4,000 at a fixed upfront price."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.automationbymeir.com/services/data-dashboards.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.automationbymeir.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.automationbymeir.com/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Executive BI & Data Dashboards",
+          "item": "https://www.automationbymeir.com/services/data-dashboards.html"
+        }
+      ]
+    }
+  ]
 }
-
-
-#about .horizontal {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-#about .horizontal > div:first-child {
-  flex: 1;
-}
-
-#about .stats {
-  width: auto;
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 8px !important;
-  flex-shrink: 0;
-}
-
-#about .stats div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 12px 20px;
-  background: #333333;
-  border-radius: 8px;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  white-space: nowrap;
-  gap: 8px;
-  flex: 1;
-  min-width: 120px;
-  margin-top: 0;
-  box-sizing: border-box;
-}
-
-#about .stats div p {
-  margin: 0;
-  font-size: clamp(0.875rem, 2vw, 1rem);
-  color: #C4C4C4;
-}
-
-
-.service-card, .project-card, .stat-card, .service-item, .dropped-service {
-  overflow: hidden;
-  word-wrap: break-word;
-  box-sizing: border-box;
-}
-
-.service-card *, .project-card *, .stat-card *, .service-item *, .dropped-service * {
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 30px;
-  height: 21px;
-  cursor: pointer;
-  background: rgba(13, 13, 14, 0.6);
-  backdrop-filter: blur(16px);
-  padding: 12px;
-  border-radius: 8px;
-  gap: 3px;
-  position: fixed;
-  top: 40px;
-  right: 40px;
-  z-index: 101;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
-}
-
-
-@media (max-width: 768px) {
-  #header {
-    padding: 16px !important;
-    background: rgba(30, 30, 33, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  #header img {
-    height: 32px !important;
-    padding: 6px !important;
-  }
-
-  .menu-toggle {
-    display: flex !important;
-    top: 16px;
-    right: 16px;
-  }
-
-  nav {
-    display: none !important;
-    position: fixed !important;
-    top: 70px !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
-    max-height: calc(100vh - 100px) !important;
-    background: rgba(13, 13, 14, 0.95) !important;
-    padding: 24px !important;
-    flex-direction: column !important;
-    overflow-y: auto !important;
-    z-index: 99 !important;
-  }
-
-  nav.open {
-    display: flex !important;
-  }
-
-  #hero {
-    min-height: 80vh;
-    padding: 40px 20px 40px;
-    margin-top: 60px !important;
-  }
-
-  #about .horizontal {
-    flex-direction: column !important;
-  }
-
-  #about .stats {
-    width: 100% !important;
-    max-width: none !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-    margin-top: 24px !important;
-  }
-
-  #about .stats div {
-    width: 100% !important;
-    min-width: auto !important;
-    padding: 10px 16px !important;
-  }
-
-  #profile_image {
-    width: 100% !important;
-    max-width: none !important;
-  }
-}
-
-
-#header {
-  z-index: 100;
-}
-
-nav {
-  z-index: 100;
-}
-
-.menu-toggle {
-  z-index: 101;
-}
-</style>
-
-
+  </script>
+  <style>
+    .svc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .svc-breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .svc-breadcrumb a:hover { color: var(--accent); }
+    .svc-breadcrumb [aria-current="page"] { color: #F3F5F8; font-weight: 500; }
+    .svc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .svc-hero-actions .sc-btn-ghost { margin-inline-start: 0; }
+    .svc-pain-card {
+      border-color: rgba(52, 177, 255, 0.2);
+      position: relative;
+    }
+    .svc-pain-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      background: rgba(52, 177, 255, 0.12);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .svc-check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: rgba(114, 255, 163, 0.12);
+      border: 1px solid rgba(114, 255, 163, 0.35);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .svc-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .svc-case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-case-card:hover {
+      border-color: rgba(114, 255, 163, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .svc-case-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+    .svc-case-cta {
+      font-size: 0.82rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+    .svc-case-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .svc-case-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .svc-siblings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .svc-sibling-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .svc-sibling-card:hover {
+      border-color: rgba(52, 177, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .svc-sibling-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .svc-sibling-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .svc-sibling-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+    .svc-sibling-more {
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="ABM — Automation by Meir Home">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/showcases.html">Showcases</a>
+      <a href="/plans.html">Plans</a>
+      <a href="/#services" aria-current="page">Services</a>
+      <a href="/about-me.html">About</a>
+      <a href="/blog">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/he/services/data-dashboards.html" class="lang-pill" lang="he" hreflang="he" aria-label="עברית">עב</a>
+      <a href="/#contact" class="header-cta">Book Free Call</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">Menu</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
 
-  <div id="header">
-    <a href="/index.html"><img src="/ma_logo.svg" alt="Automation by Meir" /></a>
-
-    <nav>
-        <ul>
-          <li><a href="/index.html#services">Services</a></li>
-          <li><a href="/index.html#projects">Projects</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true">Showcases</a>
-            <ul class="dropdown-menu">
-              <li><a href="/showcase2.html">Business Analytics System</a></li>
-              <li><a href="/showcase-job-post-pro.html">Job Post Pro</a></li>
-              <li><a href="/showcase-power-automate.html">Automated Student Onboarding</a></li>
-              <li><a href="/showcase-retail-data-platform.html">Retail Data Intelligence</a></li>
-            </ul>
-          </li>
-          <li><a href="/why-automation.html">Why Automate</a></li>
-          <li><a href="/index.html#contact">Contact</a></li>
-        </ul>
-        <ul>
-          <li><a href="/automation-playground.html">Try the Playground</a></li>
-          <li><a href="/payment.html">Packages</a></li>
-          <li><a href="/he/">עב</a></li>
-        </ul>
+  <dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Full navigation">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="Close menu" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">Core Services</div>
+              <ul class="drawer-links">
+                <li><a href="/services/ai-powered-systems.html">AI Agents &amp; LLM Systems <span>→</span></a></li>
+                <li><a href="/services/api-integration.html">ERP, CRM &amp; API Integration <span>→</span></a></li>
+                <li><a href="/services/process-automation.html">Process &amp; Workflow Automation <span>→</span></a></li>
+                <li><a href="/services/document-generation.html">Automated Document Pipelines <span>→</span></a></li>
+                <li><a href="/services/data-dashboards.html" aria-current="page">Executive BI &amp; Data Dashboards <span>→</span></a></li>
+                <li><a href="/services/web-development.html">Custom Web Apps &amp; Brand Sites <span>→</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="drawer-group-label">Explore ABM</div>
+              <ul class="drawer-links drawer-sublinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/showcases.html">Showcases &amp; Case Studies</a></li>
+                <li><a href="/plans.html">Plans &amp; Fixed Pricing</a></li>
+                <li><a href="/about-me.html">About Meir Horwitz</a></li>
+                <li><a href="/why-automation.html">Why Automate (ROI)</a></li>
+                <li><a href="/blog">Insights &amp; Blog</a></li>
+                <li><a href="/#contact">Book a Free Consultation</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+          <a href="https://wa.me/972544639636" target="_blank" rel="noopener noreferrer" style="color:#6DFF9E;">WhatsApp: +972-54-463-9636 ↗</a>
+          <span>Direct senior execution · Fixed-price proposals</span>
+        </div>
       </nav>
-  </div>
+    </div>
+  </dialog>
 
-<h1>Data Dashboards</h1>
-<p>Your numbers exist — they're just scattered across five spreadsheets and a CRM export nobody refreshes. I build dashboards that pull everything into one live page, so you open a link and see revenue, pipeline, and operations as they are right now, not as they were last month.</p>
-<p>I connect the sources you already have: Google Sheets, BigQuery, Firebase, Monday.com boards, or a vendor API. Refreshes run on a schedule or on webhooks, so the numbers stay current without anyone pressing "update." The dashboard itself can be a custom web page, a Looker Studio report, or an interactive Sheets workbook — whichever your team will actually open.</p>
-<p>A good dashboard acts, not just displays. I wire in threshold alerts to Slack or email — stock dropping below reorder level, a KPI missing target, an invoice going overdue — so the right person hears about a problem before it grows.</p>
-<p>Access is scoped by role so sensitive figures stay private, queries are optimized so large datasets load fast, and everything is documented so you're not dependent on me to change a chart.</p>
-<p>As with every project: a fixed-price proposal before I start, Loom and WhatsApp progress updates while I build, full source code ownership at handover, and a 14-day fix guarantee.</p>
-<p>If you spend Monday mornings assembling a report by hand, <a href="/index.html#contact">book a free 30-minute consultation</a> or email <a href="mailto:service@automationbymeir.com">service@automationbymeir.com</a> — bring the spreadsheet, and I'll tell you what a live version would take.</p>
-<script src="../nav.js" defer></script>
-<script src="/footer-consent.js?v=3"></script>
+<main>
+  <section class="sc-hero">
+    <div class="sc-page">
+      <nav class="svc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#services">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Executive BI &amp; Data Dashboards</span>
+      </nav>
+      <span class="sc-badge">Service 05 · Automated BI Dashboards &amp; Data Engineering</span>
+      <h1>Live Executive BI Dashboards &amp; Automated Reporting Pipelines</h1>
+      <p class="sc-subtitle">Stop spending Monday mornings stitching CSV exports from five platforms. We engineer automated ETL data pipelines, BigQuery warehouses, and fast executive dashboards that unify revenue, margin, marketing attribution, and operations KPIs in real time.</p>
+      <div class="sc-pills">
+        <span class="sc-pill">BigQuery &amp; Cloud ETL</span>
+        <span class="sc-pill">Custom Web BI &amp; Looker Studio</span>
+        <span class="sc-pill">CRM + ERP + Ad Spend Unification</span>
+        <span class="sc-pill">Automated Weekly KPI Digests</span>
+        <span class="sc-pill">Row-Level Access Control</span>
+        <span class="sc-pill">Zero Per-Viewer Licensing</span>
+      </div>
+      <div class="svc-hero-actions">
+        <a href="/#contact" class="sc-btn">Book Free 30-Minute Call →</a>
+        <a href="/plans.html" class="sc-btn sc-btn-ghost">Explore Fixed-Price Plans</a>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">50+</div>
+          <div class="sc-stat-label">Live Executive Views Built</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">100%</div>
+          <div class="sc-stat-label">Automated Scheduled Refresh</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">0h</div>
+          <div class="sc-stat-label">Weekly Manual Report Prep</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">Single</div>
+          <div class="sc-stat-label">Verified Source of Truth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Reporting Blind Spots</p>
+      <h2>Why manual spreadsheet reporting leads to slow, reactive decisions</h2>
+      <p class="sc-intro">Founders and COOs can rarely see true net margin or pipeline velocity in one screen because ad spend lives in Meta/Google Ads, leads sit in a CRM, delivery runs in Monday.com, and actual collected cash sits in billing or an ERP.</p>
+      <div class="sc-features">
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">01</span>
+          <h3>Hours Lost Building Weekly Status Sheets</h3>
+          <p>Analysts and ops managers waste half a day every week exporting CSVs, normalizing currencies and dates, and fixing broken VLOOKUPs — only for numbers to be stale by afternoon.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">02</span>
+          <h3>Conflicting Numbers Across Departments</h3>
+          <p>Marketing reports one conversion figure, sales reports another pipeline total, and finance sees different collected revenue because definitions aren&#x27;t standardized in one warehouse.</p>
+        </div>
+        <div class="sc-feature svc-pain-card">
+          <span class="svc-pain-num">03</span>
+          <h3>Expensive Per-Seat Enterprise BI Licenses</h3>
+          <p>Traditional BI suites charge steep per-viewer fees just so department heads or clients can check five core KPIs on mobile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Data &amp; BI Capabilities</p>
+      <h2>From scattered raw feeds to an instant leadership command center</h2>
+      <p class="sc-intro">We build both the clean data engineering plumbing underneath AND the fast, intuitive visual interface executives actually check every morning.</p>
+      <div class="sc-features">
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Unified Executive KPI Command Centers</h3>
+          <p>Combine bookings, collected revenue, gross margin, CAC/ROAS, churn, and team utilization into one sub-second dashboard tailored to desktop and mobile.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Automated Multi-Source ETL into BigQuery / SQL</h3>
+          <p>Scheduled and webhook-driven connectors pulling clean, deduplicated tables from HubSpot, Monday.com, Priority/Easybill, Shopify, Stripe, Google Ads, and Meta Ads.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Custom Web Dashboards &amp; Client Portals (Zero Seat Fees)</h3>
+          <p>Bespoke React / HTML5 / Chart.js / Firebase dashboards with role-based login — share live views with 50 team members or external clients at zero per-seat cost.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Looker Studio, Power BI &amp; Google Sheets Data Models</h3>
+          <p>Prefer familiar BI tools? We engineer clean warehouse views in BigQuery so Looker Studio, Power BI, or connected Sheets load instantaneously without connector timeouts.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Multi-Vendor Catalog &amp; Inventory Intelligence</h3>
+          <p>Ingest, normalize, and compare heterogeneous supplier price lists, SKU stock feeds, and margin changes automatically at cloud scale.</p>
+        </article>
+        <article class="sc-feature">
+          <span class="svc-check-badge">✓</span>
+          <h3>Proactive Anomaly Alerts &amp; Executive Digests</h3>
+          <p>Receive automated morning Slack/WhatsApp/email digests and instant threshold alerts whenever margin dips, ad CPA spikes, or sync feeds stall.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Data Architecture</p>
+      <h2>Clean data modeling first — so charts never lie</h2>
+      <p class="sc-intro">Pretty charts on top of messy spreadsheets only hide errors faster. Every ABM analytics build establishes a clean, auditable data layer:</p>
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>KPI Dictionary &amp; Source Audit</h3>
+            <p>We define exact formulas for revenue, attribution, cohorts, and operational SLAs with your leadership team so every metric has one unambiguous definition.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>Automated Ingestion &amp; Normalization Layer</h3>
+            <p>Cloud workers extract incremental updates via APIs, normalize currencies, timezones, and IDs, and validate row counts automatically.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>Warehouse Modeling (BigQuery / PostgreSQL / Firestore)</h3>
+            <p>Pre-aggregated, indexed views ensure multi-year trend queries and drill-downs render in milliseconds at virtually zero cloud storage cost.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>Interactive Dashboard, Alerts &amp; Team Handover</h3>
+            <p>Responsive filters, CSV/PDF export buttons, role permissions, and full SQL/code documentation handed over to your team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Analytics Stack</p>
+      <h2>Warehouses, visualization engines, and data sources</h2>
+      <div class="sc-tech-grid" style="margin-top:1.75rem;">
+        <div class="sc-tech-item">
+          <div>
+            <strong>Google BigQuery &amp; PostgreSQL</strong>
+            <span>Fast, serverless analytical storage costing pennies/month</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Custom Web BI (Firebase / Cloud)</strong>
+            <span>Bespoke interactive dashboards with zero per-user fees</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Looker Studio &amp; Power BI</strong>
+            <span>Warehouse-backed executive boards &amp; scheduled PDFs</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Marketing &amp; Revenue APIs</strong>
+            <span>Google Ads, Meta Ads, GA4, Stripe, Shopify, PayPal</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>CRM &amp; ERP Connectors</strong>
+            <span>HubSpot, Salesforce, Monday.com, Priority, Easybill, Sheets</span>
+          </div>
+        </div>
+        <div class="sc-tech-item">
+          <div>
+            <strong>Automated Alerting</strong>
+            <span>Slack, WhatsApp, Teams &amp; branded HTML executive digests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Live BI Case Studies</p>
+      <h2>Analytics platforms we engineered for leadership teams</h2>
+      <div class="svc-cases-grid" style="margin-top:1.75rem;">
+        <a href="/showcase2.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">50+ Live Reports</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>Unified Executive Business Analytics Hub</h3>
+          <p>Consolidated CRM, billing, and marketing performance into one real-time leadership command center replacing manual weekly spreadsheets.</p>
+        </a>
+        <a href="/showcase-retail-data-platform.html" class="svc-case-card">
+          <div class="svc-case-top">
+            <span class="svc-case-pill">Real-Time Feed ETL</span>
+            <span class="svc-case-cta">Case Study →</span>
+          </div>
+          <h3>Retail Vendor Data Intelligence Platform</h3>
+          <p>Cloud data pipeline ingesting and standardizing multi-vendor retail feeds for instant pricing and stock visibility.</p>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="/showcases.html" class="text-link">Browse All Production Case Studies →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section" id="faq">
+    <div class="sc-page">
+      <div class="faq-layout">
+        <div>
+          <p class="sc-label">FAQ</p>
+          <h2>Frequently asked questions about BI dashboards &amp; reporting automation</h2>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>Should we build a custom web dashboard or use Looker Studio / Power BI?</summary>
+            <p class="faq-answer">If your internal team already uses Power BI or wants drag-and-drop ad-hoc charts, backing Looker Studio or Power BI with a clean BigQuery pipeline is super fast and cost-effective. If you need custom branding, mobile simplicity, client-facing logins, or zero per-seat fees, a custom web dashboard on Firebase/Cloud is ideal.</p>
+          </details>
+          <details>
+            <summary>How often does the dashboard data refresh?</summary>
+            <p class="faq-answer">Depending on each data source, webhooks update critical operational events in real time (seconds), while ad spend and accounting tables refresh automatically every 15–60 minutes or nightly.</p>
+          </details>
+          <details>
+            <summary>Can different managers or external clients see only their own data?</summary>
+            <p class="faq-answer">Yes. We implement secure authentication and row-level security so department leads, branch managers, or external agency clients only see the metrics authorized for their role.</p>
+          </details>
+          <details>
+            <summary>Can we still export tables to Excel/CSV or get a weekly PDF summary on email/WhatsApp?</summary>
+            <p class="faq-answer">Yes. Every dashboard can include 1-click CSV/Excel exports plus automated Monday-morning executive summaries delivered via email, Slack, or WhatsApp.</p>
+          </details>
+          <details>
+            <summary>What is the typical cost and timeline for an automated BI dashboard?</summary>
+            <p class="faq-answer">Single-source or 2-3 source automated dashboards start around $600–$1,200 delivered in 5–7 business days, while multi-system BigQuery data warehouses + custom portals typically range $1,500–$4,000 at a fixed upfront price.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">Related Capabilities</p>
+      <h2>Explore other ABM automation & engineering services</h2>
+      <div class="svc-siblings-grid" style="margin-top:1.75rem;">
+        <a href="/services/ai-powered-systems.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>AI Agents &amp; LLM Systems</h3>
+          <p>Production-ready custom AI agents and LLM workflows built with OpenAI, Claude, and Gemini. Automate RFQ triage, PDF extraction, WhatsApp &amp; email ops with full code ownership.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/api-integration.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>ERP, CRM &amp; API Integration</h3>
+          <p>Custom REST, GraphQL &amp; webhook API integrations connecting your ERP, CRM, billing, e-commerce, and databases into one reliable real-time architecture.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/process-automation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Process &amp; Workflow Automation</h3>
+          <p>End-to-end business process automation across Microsoft Power Automate, Google Apps Script, n8n, Make, and Python. Cut manual admin hours by up to 80%.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/document-generation.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Automated Document Pipelines</h3>
+          <p>Generate pixel-perfect PDF proposals, contracts, quotes, invoices, and compliance reports automatically from your CRM, ERP, or intake forms.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+        <a href="/services/web-development.html" class="svc-sibling-card">
+          <span class="svc-sibling-kicker">ABM Service</span>
+          <h3>Custom Web Apps &amp; Brand Sites</h3>
+          <p>Senior full-stack web engineering: custom client portals, internal operations apps, and luxury high-converting brand websites with built-in SEO, GEO &amp; CRM automation.</p>
+          <span class="svc-sibling-more">Explore Service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>Ready to see your entire business on one live, trusted screen?</h2>
+      <p>Book a free 30-minute call — tell us where your data lives today and get a fixed-price BI architecture blueprint.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+      <a href="/#contact" class="sc-btn">Schedule Free Architecture Call →</a>
+      <a href="https://wa.me/972544639636?text=Hi%20Meir%2C%20I%27d%20like%20to%20discuss%20an%20automation%20project" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">Message on WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/" class="brand-link" aria-label="ABM Home">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="Footer">
+        <a href="/showcases.html">Showcases</a>
+        <a href="/plans.html">Plans &amp; Pricing</a>
+        <a href="/about-me.html">About Meir</a>
+        <a href="/blog">Blog</a>
+        <a href="/docs">API Docs</a>
+        <a href="/he/services/data-dashboards.html" lang="he">עברית</a>
+      </nav>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. All rights reserved.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>Analytics cookies help improve this site and only run if you accept. <a href="/privacy-policy.html" style="color:var(--brand-mint);">Privacy Policy</a></span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">Decline</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">Accept</button>
+    </div>
+  </div>
+  <script type="module" src="/abm-redesign.js"></script>
 </body>
 </html>
