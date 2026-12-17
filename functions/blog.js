@@ -4,6 +4,8 @@
 // /blog/:slug (canonical article SSR), and /sitemap.xml (dynamic bilingual XML sitemap).
 
 import functions from "firebase-functions";
+import { getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
 import { sendAgentFriendly404 } from "./notFound.js";
 
 const OPINLY_API = "https://sdk.opinly.ai/v1";
@@ -34,11 +36,46 @@ async function opinlyFetch(path) {
   return res.json();
 }
 
-// Cursor-paginated fetcher retrieving 100% of published Opinly posts (past the old 24-post ceiling)
-async function fetchAllPosts() {
-  return cached("all_posts", CACHE_TTL_MS, async () => {
+// Firestore post store support (from import-opinly-posts workflow) + Opinly live cursor-paginated feed
+function blogDb() {
+  if (!getApps().length) initializeApp();
+  return getFirestore();
+}
+
+async function storePosts(coll = "blogPosts") {
+  const snap = await blogDb().collection(coll).orderBy("firstPublishedAt", "desc").limit(300).get();
+  const now = Date.now();
+  return snap.docs
+    .map((d) => d.data())
+    .filter((p) => p && p.status === "published" && p.slug && Date.parse(p.firstPublishedAt) <= now);
+}
+
+async function storePost(slug, coll = "blogPosts") {
+  const d = await blogDb().collection(coll).doc(slug).get();
+  if (!d.exists) return null;
+  const p = d.data();
+  if (!p || p.status !== "published" || Date.parse(p.firstPublishedAt) > Date.now()) return null;
+  return p;
+}
+
+// Cursor-paginated fetcher retrieving 100% of published posts (merges Firestore + Opinly API without 24-post ceiling)
+async function fetchAllPosts(storeOnly = false) {
+  return cached(storeOnly ? "all_posts:store" : "all_posts", CACHE_TTL_MS, async () => {
     const all = [];
     const seen = new Set();
+
+    const fsRows = await storePosts(storeOnly ? "blogPostsStaging" : "blogPosts").catch((e) => {
+      console.error("firestore posts read failed, falling back", e.message);
+      return [];
+    });
+    for (const p of fsRows || []) {
+      if (p && p.slug && !seen.has(p.slug)) {
+        seen.add(p.slug);
+        all.push(p);
+      }
+    }
+    if (storeOnly) return all;
+
     let cursor = null;
     for (let pageIdx = 0; pageIdx < 20; pageIdx += 1) {
       const qs = `/content/posts?limit=100&sort=newest${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`;
@@ -832,8 +869,8 @@ ${footerHtml}
 </html>`;
 }
 
-async function renderIndex({ he, pageNum = 1 }) {
-  const allPosts = await fetchAllPosts().catch(() => []);
+async function renderIndex({ he, pageNum = 1, storeOnly = false }) {
+  const allPosts = await fetchAllPosts(storeOnly).catch(() => []);
   const hePosts = allPosts.filter((p) => isHebrew(p.title, p.description));
   const enPosts = allPosts.filter((p) => !isHebrew(p.title, p.description));
   const activeList = he ? hePosts : enPosts;
@@ -976,14 +1013,23 @@ async function renderIndex({ he, pageNum = 1 }) {
   });
 }
 
-async function renderPost(slug) {
-  const post = await cached(`post:${slug}`, CACHE_TTL_MS, () =>
-    opinlyFetch(`/content/post?slug=${encodeURIComponent(slug)}`).catch((e) => ({ __error: e.message }))
+async function renderPost(slug, storeOnly = false) {
+  const post = await cached(`post${storeOnly ? ":store" : ""}:${slug}`, CACHE_TTL_MS, () =>
+    storePost(slug, storeOnly ? "blogPostsStaging" : "blogPosts")
+      .catch((e) => {
+        console.error("firestore post read failed, falling back", e.message);
+        return null;
+      })
+      .then((r) => r || (storeOnly ? null : opinlyFetch(`/content/post?slug=${encodeURIComponent(slug)}`)))
+      .catch((e) => ({ __error: e.message }))
   );
   if (!post || post.__nokey || post.__error || !post.slug) return null;
 
   const hero = imageUrl(post.titleFile);
-  const contentHtml = renderContent(post.content);
+  const contentHtml =
+    typeof post.contentHtml === "string" && post.contentHtml
+      ? post.contentHtml
+      : renderContent(post.content);
   const he = isHebrew(post.title, post.metaDescription || post.description);
   const arrow = he ? "←" : "→";
   const blogHubHref = he ? "/he/blog" : "/blog";
@@ -1028,7 +1074,7 @@ async function renderPost(slug) {
     .join("");
 
   // Also link 2 related articles in the same language for crawl depth
-  const allPosts = await fetchAllPosts().catch(() => []);
+  const allPosts = await fetchAllPosts(storeOnly).catch(() => []);
   const siblingPosts = allPosts
     .filter((p) => p.slug !== post.slug && isHebrew(p.title, p.description) === he)
     .slice(0, 2);
@@ -1210,76 +1256,76 @@ async function renderPost(slug) {
   });
 }
 
-export const blog = functions
-  .region("us-central1")
-  .runWith({ timeoutSeconds: 30, memory: "256MB" })
-  .https.onRequest(async (req, res) => {
-    const xfHost = String(req.headers?.["x-forwarded-host"] || req.hostname || "")
-      .split(",")[0]
-      .trim()
-      .toLowerCase();
-    if (xfHost === "automationbymeir.web.app" || xfHost === "automationbymeir.firebaseapp.com") {
-      res.redirect(301, `${SITE}${req.originalUrl || req.url || "/"}`);
-      return;
-    }
-
-    if (req.path === "/sitemap.xml") {
-      res.set("Content-Type", "application/xml; charset=utf-8");
-      res.set("Cache-Control", "public, max-age=900");
-      res.status(200).send(await renderSitemap());
-      return;
-    }
-
-    res.set("Cache-Control", "public, max-age=300");
-    try {
-      const parts = req.path.split("/").filter(Boolean);
-      const pageNum = parseInt(String(req.query?.page || "1"), 10) || 1;
-
-      // /blog -> English blog index
-      if (parts.length === 1 && parts[0] === "blog") {
-        res.status(200).send(await renderIndex({ he: false, pageNum }));
+const makeBlog = (storeOnly = false) =>
+  functions
+    .region("us-central1")
+    .runWith({ timeoutSeconds: 30, memory: "256MB" })
+    .https.onRequest(async (req, res) => {
+      const xfHost = String(req.headers?.["x-forwarded-host"] || req.hostname || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+      if (xfHost === "automationbymeir.web.app" || xfHost === "automationbymeir.firebaseapp.com") {
+        res.redirect(301, `${SITE}${req.originalUrl || req.url || "/"}`);
         return;
       }
 
-      // /he/blog -> Hebrew blog index
-      if (parts.length === 2 && parts[0] === "he" && parts[1] === "blog") {
-        res.status(200).send(await renderIndex({ he: true, pageNum }));
+      if (req.path === "/sitemap.xml") {
+        res.set("Content-Type", "application/xml; charset=utf-8");
+        res.set("Cache-Control", "public, max-age=900");
+        res.status(200).send(await renderSitemap());
         return;
       }
 
-      // /he/blog/:slug -> 301 redirect to canonical /blog/:slug to avoid duplicate article URLs
-      if (parts.length === 3 && parts[0] === "he" && parts[1] === "blog") {
-        res.redirect(301, `${SITE}/blog/${encodeURIComponent(parts[2])}`);
-        return;
-      }
+      res.set("Cache-Control", "public, max-age=300");
+      try {
+        const parts = req.path.split("/").filter(Boolean);
+        const pageNum = parseInt(String(req.query?.page || "1"), 10) || 1;
 
-      // /blog/:slug -> Canonical SSR article (renders RTL Hebrew shell for Hebrew posts, LTR English shell for English posts)
-      if (parts.length === 2 && parts[0] === "blog") {
-        const html = await renderPost(parts[1]);
-        if (html) {
-          res.status(200).send(html);
-        } else {
-          sendAgentFriendly404(req, res);
+        if (parts.length === 1 && parts[0] === "blog") {
+          res.status(200).send(await renderIndex({ he: false, pageNum, storeOnly }));
+          return;
         }
-        return;
-      }
 
-      sendAgentFriendly404(req, res);
-    } catch (e) {
-      console.error("blog render failed", e);
-      const isHePath = req.path.startsWith("/he/");
-      res.status(200).send(
-        pageShell({
-          title: isHePath ? "בלוג אוטומציה ו-AI | ABM" : "Blog | ABM — Automation by Meir",
-          description: isHePath
-            ? "מדריכים מעשיים על אוטומציה עסקית וסוכני AI."
-            : "Practical automation notes from Automation by Meir.",
-          canonical: `${SITE}${isHePath ? "/he/blog" : "/blog"}`,
-          he: isHePath,
-          body: `<div class="blog-wrap"><div class="empty"><p>${
-            isHePath ? "המאמרים ייטענו מיד. נסו לרענן בעוד רגע." : "Posts are loading. Please refresh in a moment."
-          }</p></div></div>`,
-        })
-      );
-    }
-  });
+        if (parts.length === 2 && parts[0] === "he" && parts[1] === "blog") {
+          res.status(200).send(await renderIndex({ he: true, pageNum, storeOnly }));
+          return;
+        }
+
+        if (parts.length === 3 && parts[0] === "he" && parts[1] === "blog") {
+          res.redirect(301, `${SITE}/blog/${encodeURIComponent(parts[2])}`);
+          return;
+        }
+
+        if (parts.length === 2 && parts[0] === "blog") {
+          const html = await renderPost(parts[1], storeOnly);
+          if (html) {
+            res.status(200).send(html);
+          } else {
+            sendAgentFriendly404(req, res);
+          }
+          return;
+        }
+
+        sendAgentFriendly404(req, res);
+      } catch (e) {
+        console.error("blog render failed", e);
+        const isHePath = req.path.startsWith("/he/");
+        res.status(200).send(
+          pageShell({
+            title: isHePath ? "בלוג אוטומציה ו-AI | ABM" : "Blog | ABM — Automation by Meir",
+            description: isHePath
+              ? "מדריכים מעשיים על אוטומציה עסקית וסוכני AI."
+              : "Practical automation notes from Automation by Meir.",
+            canonical: `${SITE}${isHePath ? "/he/blog" : "/blog"}`,
+            he: isHePath,
+            body: `<div class="blog-wrap"><div class="empty"><p>${
+              isHePath ? "המאמרים ייטענו מיד. נסו לרענן בעוד רגע." : "Posts are loading. Please refresh in a moment."
+            }</p></div></div>`,
+          })
+        );
+      }
+    });
+
+export const blog = makeBlog(false);
+export const blogTest = makeBlog(true);
