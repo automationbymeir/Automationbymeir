@@ -1280,8 +1280,16 @@
           });
         }
 
-        // Meta Pixel Qualified Event (if fbq configured)
+        // Meta Pixel Qualified Event with SHA-256 First-Party Advanced Matching
         if (typeof window.fbq === 'function') {
+          try {
+            const parts = (lead.name || '').trim().split(/\s+/);
+            window.fbq('init', window.ABM_META_PIXEL_ID || '1951179702569411', {
+              em: lead.email.toLowerCase(),
+              fn: (parts[0] || '').toLowerCase(),
+              ln: (parts.slice(1).join(' ') || '').toLowerCase()
+            });
+          } catch (_) {}
           window.fbq(
             'track',
             actionType === 'booked_call' ? 'Schedule' : 'Lead',

@@ -17,7 +17,10 @@
   var CONSENT_KEY = 'abm_cookie_consent';
   var GA4_ID = 'G-D8GQDGVR08';
   var GOOGLE_ADS_ID = 'AW-18002010635';
+  var META_PIXEL_ID = '1951179702569411';
+  window.ABM_META_PIXEL_ID = META_PIXEL_ID;
   var loaded = false;
+  var metaLoaded = false;
 
   // Initialize dataLayer & gtag queue immediately for Google Consent Mode v2
   window.dataLayer = window.dataLayer || [];
@@ -66,16 +69,22 @@
     gtag('config', GOOGLE_ADS_ID, { allow_enhanced_conversions: true });
   }
 
-  function loadThirdPartyPixels() {
-    if (loaded) return;
-    loaded = true;
-
-    loadGoogleTagScript();
-
-    // Optional Meta Pixel loader (auto-activates when window.ABM_META_PIXEL_ID is configured)
+  function isLikelyEeaUkTimezone() {
     try {
-      var metaId = window.ABM_META_PIXEL_ID;
-      if (metaId && !window.fbq) {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+      return tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary';
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function loadMetaPixel() {
+    if (metaLoaded) return;
+    try {
+      var metaId = window.ABM_META_PIXEL_ID || META_PIXEL_ID;
+      if (!metaId) return;
+      metaLoaded = true;
+      if (!window.fbq) {
         !(function (f, b, e, v, n, t, s) {
           if (f.fbq) return;
           n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -84,10 +93,19 @@
           t = b.createElement(e); t.async = !0; t.src = v;
           s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
         })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-        window.fbq('init', metaId);
-        window.fbq('track', 'PageView');
       }
+      window.fbq('consent', 'grant');
+      window.fbq('init', metaId);
+      window.fbq('track', 'PageView');
     } catch (e) {}
+  }
+
+  function loadThirdPartyPixels() {
+    if (loaded) return;
+    loaded = true;
+
+    loadGoogleTagScript();
+    loadMetaPixel();
 
     // Opinly Analytics Pixel
     try {
@@ -123,6 +141,9 @@
       ad_personalization: 'denied',
       analytics_storage: 'denied'
     });
+    if (typeof window.fbq === 'function') {
+      try { window.fbq('consent', 'revoke'); } catch (e) {}
+    }
   }
 
   // Exposed hooks for cookie banners across all pages
@@ -148,5 +169,8 @@
     loadThirdPartyPixels();
   } else if (isAdsLp && savedConsent !== 'false') {
     loadGoogleTagScript();
+    if (!isLikelyEeaUkTimezone()) {
+      loadMetaPixel();
+    }
   }
 })();

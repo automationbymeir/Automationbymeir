@@ -1373,6 +1373,16 @@
         }
 
         if (typeof window.fbq === 'function') {
+          try {
+            const parts = (lead.name || '').trim().split(/\s+/);
+            const digits = (lead.phone || '').replace(/\D/g, '').replace(/^0/, '');
+            window.fbq('init', window.ABM_META_PIXEL_ID || '1951179702569411', {
+              em: lead.email.toLowerCase(),
+              ph: digits ? '972' + digits : undefined,
+              fn: (parts[0] || '').toLowerCase(),
+              ln: (parts.slice(1).join(' ') || '').toLowerCase()
+            });
+          } catch (_) {}
           window.fbq(
             'track',
             actionType === 'booked_call' ? 'Schedule' : 'Lead',
