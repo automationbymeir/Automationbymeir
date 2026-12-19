@@ -207,19 +207,33 @@
 
     .lp-form-card select {
       width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      background: var(--bg-obsidian);
+      min-height: 50px;
+      padding: 12px 40px 12px 16px;
+      background-color: #141720;
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: max(1rem, 0.94rem);
+      -webkit-appearance: none;
+      -moz-appearance: none;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239DA5B4' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
-      padding-right: 40px;
+    }
+
+    .lp-clients-strip {
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .lp-clients-strip .clients-label {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.45;
     }
 
     .lp-form-card select:focus {
@@ -668,7 +682,7 @@
     </section>
 
     <!-- ── Monochrome Global Client Strip (Static, Non-Exiting) ── -->
-    <section class="clients-strip" aria-label="Trusted by teams in Germany, the UK, the US, and Israel">
+    <section class="clients-strip lp-clients-strip" aria-label="Trusted by teams in Germany, the UK, the US, and Israel">
       <div class="clients-label">Trusted By Teams Across the US, UK &amp; Europe</div>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,4vw,52px);padding:8px var(--gutter);">
         <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/fbsfahnen.png" alt="FBS Fahnen GmbH — Germany"></span>
@@ -980,9 +994,7 @@
       <button type="button" id="intro-video-close" class="video-dialog-close" aria-label="Close video">✕</button>
     </div>
     <div class="video-player-wrap">
-      <video id="intro-video-player" controls preload="metadata" playsinline poster="/abm-intro-poster.jpg">
-        <source src="/abm-intro.mp4" type="video/mp4">
-      </video>
+      <video id="intro-video-player" src="/abm-intro.mp4" controls preload="none" playsinline poster="/abm-intro-poster.jpg"></video>
     </div>
   </dialog>
 
