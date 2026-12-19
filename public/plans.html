@@ -35,45 +35,99 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "ABM Fixed-Price AI & Workflow Automation Packages",
-      "description": "Transparent fixed-price AI agent, ERP, and workflow automation packages with 100% source-code ownership and a 14-day free fix warranty.",
-      "brand": {
-        "@type": "Organization",
-        "name": "ABM — Automation by Meir",
-        "url": "https://www.automationbymeir.com/"
-      },
-      "url": "https://www.automationbymeir.com/pricing",
-      "offers": [
+      "@graph": [
         {
-          "@type": "Offer",
-          "sku": "abm-basic",
-          "name": "Basic · QuickWin",
-          "description": "Prompt Engineering & Single-Workflow Kickstart (2 business days delivery).",
-          "price": "300.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/pricing"
+          "@type": "Service",
+          "@id": "https://www.automationbymeir.com/plans.html#service",
+          "name": "ABM Fixed-Price AI & Workflow Automation Packages",
+          "serviceType": "Custom AI Agents, ERP Integration & Workflow Automation",
+          "description": "Transparent fixed-price AI agent, ERP, and workflow automation packages with 100% source-code ownership and a 14-day free fix warranty.",
+          "image": "https://www.automationbymeir.com/logos/og-image.png",
+          "url": "https://www.automationbymeir.com/plans.html",
+          "inLanguage": "en-US",
+          "provider": {
+            "@type": "ProfessionalService",
+            "@id": "https://www.automationbymeir.com/#organization",
+            "name": "ABM — Automation by Meir",
+            "url": "https://www.automationbymeir.com/",
+            "telephone": "+972-54-463-9636",
+            "email": "service@automationbymeir.com"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "Israel" },
+            { "@type": "Country", "name": "United States" },
+            { "@type": "Country", "name": "United Kingdom" },
+            { "@type": "Country", "name": "Germany" }
+          ],
+          "offers": [
+            {
+              "@type": "Offer",
+              "sku": "abm-basic",
+              "name": "Basic · QuickWin",
+              "description": "Prompt Engineering & Single-Workflow Kickstart (2 business days delivery).",
+              "price": "300.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/plans.html"
+            },
+            {
+              "@type": "Offer",
+              "sku": "abm-standard",
+              "name": "Standard · BuildOut",
+              "description": "Complete AI Integration & End-to-End Support with 1 revision round (7 business days delivery).",
+              "price": "900.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/plans.html"
+            },
+            {
+              "@type": "Offer",
+              "sku": "abm-premium",
+              "name": "Premium · Multi-System",
+              "description": "Full-Stack Multi-System AI & ERP Orchestration with 2 revision rounds (10 business days delivery).",
+              "price": "1500.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/plans.html"
+            }
+          ]
         },
         {
-          "@type": "Offer",
-          "sku": "abm-standard",
-          "name": "Standard · BuildOut",
-          "description": "Complete AI Integration & End-to-End Support with 1 revision round (7 business days delivery).",
-          "price": "900.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/pricing"
+          "@type": "FAQPage",
+          "@id": "https://www.automationbymeir.com/plans.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Should I pay right away or schedule a discovery call first?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you have a straightforward QuickWin or we have already discussed your scope, you can select a package above to kick off immediately. For multi-system builds, book a free 30-minute discovery call first so you get a written fixed-price blueprint."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are there any recurring ABM license fees after delivery?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Zero. You own 100% of the source code and cloud deployment. You only pay standard direct usage to your own cloud/API providers (often pennies per thousand runs) unless you opt into an ongoing monthly retainer."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the 14-day warranty work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every delivered system is covered for 14 days post-handover: if any part of the automation behaves differently from our agreed specification, I fix it promptly at zero additional cost."
+              }
+            }
+          ]
         },
         {
-          "@type": "Offer",
-          "sku": "abm-premium",
-          "name": "Premium · Multi-System",
-          "description": "Full-Stack Multi-System AI & ERP Orchestration with 2 revision rounds (10 business days delivery).",
-          "price": "1500.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/pricing"
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.automationbymeir.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Plans & Fixed-Price Pricing", "item": "https://www.automationbymeir.com/plans.html" }
+          ]
         }
       ]
     }

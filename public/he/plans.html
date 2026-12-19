@@ -35,42 +35,96 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "חבילות אוטומציה ו-AI במחיר קבוע — ABM",
-      "description": "חבילות אוטומציה ואינטגרציית AI במחיר פיקס ידוע מראש עם בעלות מלאה על קוד המקור ו-14 ימי אחריות.",
-      "brand": {
-        "@type": "Organization",
-        "name": "ABM — Automation by Meir",
-        "url": "https://www.automationbymeir.com/he/"
-      },
-      "url": "https://www.automationbymeir.com/he/plans.html",
-      "offers": [
+      "@graph": [
         {
-          "@type": "Offer",
-          "sku": "abm-basic",
-          "name": "בסיסית · QuickWin",
-          "price": "300.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/he/plans.html"
+          "@type": "Service",
+          "@id": "https://www.automationbymeir.com/he/plans.html#service",
+          "name": "חבילות אוטומציה לעסקים ופיתוח סוכני AI במחיר קבוע — ABM",
+          "serviceType": "אוטומציה לעסקים, פיתוח סוכני AI ואינטגרציות ERP/CRM",
+          "description": "חבילות אוטומציה ואינטגרציית AI במחיר פיקס ידוע מראש עם בעלות מלאה על קוד המקור ו-14 ימי אחריות.",
+          "image": "https://www.automationbymeir.com/logos/og-image.png",
+          "url": "https://www.automationbymeir.com/he/plans.html",
+          "inLanguage": "he-IL",
+          "provider": {
+            "@type": "ProfessionalService",
+            "@id": "https://www.automationbymeir.com/#organization",
+            "name": "ABM — Automation by Meir",
+            "url": "https://www.automationbymeir.com/he/",
+            "telephone": "+972-54-463-9636",
+            "email": "service@automationbymeir.com"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "Israel" },
+            { "@type": "Country", "name": "United States" },
+            { "@type": "Country", "name": "United Kingdom" },
+            { "@type": "Country", "name": "Germany" }
+          ],
+          "offers": [
+            {
+              "@type": "Offer",
+              "sku": "abm-basic",
+              "name": "בסיסית · QuickWin",
+              "price": "300.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/he/plans.html"
+            },
+            {
+              "@type": "Offer",
+              "sku": "abm-standard",
+              "name": "סטנדרטית · BuildOut",
+              "price": "900.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/he/plans.html"
+            },
+            {
+              "@type": "Offer",
+              "sku": "abm-premium",
+              "name": "פרמיום · Multi-System",
+              "price": "1500.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.automationbymeir.com/he/plans.html"
+            }
+          ]
         },
         {
-          "@type": "Offer",
-          "sku": "abm-standard",
-          "name": "סטנדרטית · BuildOut",
-          "price": "900.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/he/plans.html"
+          "@type": "FAQPage",
+          "@id": "https://www.automationbymeir.com/he/plans.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "האם כדאי לבחור חבילה מיד או לתאם שיחת אפיון קודם?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "אם מדובר ב-QuickWin ברור או שכבר שוחחנו וסיכמנו על ההיקף — ניתן לבחור חבילה ולהתחיל מיד. בפרויקטים רב-מערכתיים מומלץ לתאם שיחת 30 דקות ללא עלות ולקבל תוכנית עבודה והצעת מחיר כתובה."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "האם יש דמי רישיון חודשיים ל-ABM לאחר המסירה?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "לא. אתם מקבלים 100% בעלות על קוד המקור והתשתית. העלות היחידה לאחר המסירה היא צריכת הענן/API הישירה בחשבונות שלכם (לרוב דולרים בודדים בחודש), אלא אם תבחרו במסלול ליווי חודשי."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "איך עובדת האחריות ל-14 ימים?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "כל מערכת שנמסרת מכוסה ב-14 ימי אחריות מלאה: אם חלק כלשהו בתהליך אינו מתנהג כפי שהוגדר במסמך האפיון המוסכם — הוא מתוקן בעדיפות עליונה וללא כל עלות."
+              }
+            }
+          ]
         },
         {
-          "@type": "Offer",
-          "sku": "abm-premium",
-          "name": "פרמיום · Multi-System",
-          "price": "1500.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://www.automationbymeir.com/he/plans.html"
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.automationbymeir.com/he/" },
+            { "@type": "ListItem", "position": 2, "name": "תוכניות ומחירים", "item": "https://www.automationbymeir.com/he/plans.html" }
+          ]
         }
       ]
     }
