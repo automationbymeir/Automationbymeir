@@ -113,6 +113,14 @@
         "destination": "/landing-page-ads.html"
       },
       {
+        "source": "/he/lp",
+        "destination": "/he/landing-page-ads.html"
+      },
+      {
+        "source": "/he/lp/**",
+        "destination": "/he/landing-page-ads.html"
+      },
+      {
         "source": "/sitemap.xml",
         "function": "blog"
       },

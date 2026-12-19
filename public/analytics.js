@@ -141,9 +141,9 @@
     }
   } catch (e) {}
 
-  // On dedicated paid-ads landing pages (/lp* or /landing-page-ads.html), load gtag immediately
-  // under Consent Mode v2 (cookieless pings until granted in EEA/UK, full measurement in US).
-  var isAdsLp = /^\/(lp(\/|$)|landing-page-ads\.html)/.test(window.location.pathname || '');
+  // On dedicated paid-ads landing pages (/lp*, /he/lp*, /landing-page-ads.html, /he/landing-page-ads.html),
+  // load gtag immediately under Consent Mode v2 (cookieless pings until granted in EEA/UK, full measurement in US/IL).
+  var isAdsLp = /^\/(he\/)?(lp(\/|$)|landing-page-ads\.html)/.test(window.location.pathname || '');
   if (savedConsent === 'true') {
     loadThirdPartyPixels();
   } else if (isAdsLp && savedConsent !== 'false') {

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/analytics.js"></script>
+  <title>אוטומציה לעסקים, פיתוח סוכני AI ואינטגרציות ERP/CRM | ABM — מאיר הורביץ</title>
+  <meta name="description"
+    content="מחליפים עבודה ידנית ואוטומציות שבירות בסוכני AI דטרמיניסטיים וחיבורי ERP/CRM/Monday בקוד ענן נקי. מחיר פיקס ידוע מראש, 100% בעלות על הקוד, ישירות מול ארכיטקט בכיר.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <style>
+    /* ── ABM Dedicated Israeli B2B Paid Acquisition Layout (RTL Zero-Leak Architecture) ── */
+    body {
+      font-family: "IBM Plex Sans Hebrew", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .lp-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--header-h);
+      padding-inline: var(--gutter);
+      background: rgba(13, 14, 17, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lp-anchor-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .lp-anchor-nav a {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .lp-anchor-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .lp-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(114, 255, 163, 0.08);
+      border: 1px solid rgba(114, 255, 163, 0.24);
+      color: var(--brand-mint);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .lp-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-mint);
+      box-shadow: 0 0 10px var(--brand-mint);
+    }
+
+    .lp-hero {
+      position: relative;
+      padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(48px, 6vw, 84px);
+      background:
+        radial-gradient(circle at 86% 14%, rgba(52, 177, 255, 0.11), transparent 44%),
+        radial-gradient(circle at 14% 26%, rgba(114, 255, 163, 0.08), transparent 42%),
+        var(--bg-obsidian);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lp-hero-grid {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: clamp(32px, 4.5vw, 64px);
+      align-items: start;
+    }
+
+    .lp-hero-title {
+      font-size: clamp(2.1rem, 3.9vw, 3.35rem);
+      font-weight: 300;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 14px 0 18px;
+      background: linear-gradient(264deg, #FFFFFF 0%, #FFFFFF 55%, #34B1FF 82%, #72FFA3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lp-hero-sub {
+      font-size: clamp(1rem, 1.18vw, 1.13rem);
+      font-weight: 300;
+      line-height: 1.72;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+      max-width: 58ch;
+    }
+
+    .lp-proof-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .lp-proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: #DCE2EE;
+    }
+
+    .lp-proof-pill svg {
+      color: var(--brand-mint);
+      flex-shrink: 0;
+    }
+
+    .lp-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lp-metric-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 21, 27, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lp-metric-val {
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      font-weight: 600;
+      color: var(--brand-mint);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .lp-metric-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ── Qualification & Live Calendar Card ── */
+    .lp-form-card {
+      background: linear-gradient(180deg, #151821 0%, #101218 100%);
+      border: 1px solid rgba(52, 177, 255, 0.28);
+      border-radius: 18px;
+      padding: clamp(22px, 2.8vw, 32px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(114, 255, 163, 0.06) inset;
+      position: relative;
+    }
+
+    .lp-form-header {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lp-form-header h2 {
+      font-size: 1.32rem;
+      font-weight: 500;
+      margin: 6px 0 4px;
+    }
+
+    .lp-form-header p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .lp-form-card .field {
+      margin-block-end: 14px;
+    }
+
+    .lp-form-card select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px 12px 40px;
+      background-color: #141720;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: max(1rem, 0.94rem);
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239DA5B4' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+    }
+
+    .lp-form-card select:focus {
+      outline: none;
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 3px rgba(52, 177, 255, 0.16);
+    }
+
+    .lp-form-card textarea {
+      min-height: 82px;
+    }
+
+    .lp-work-email-hint {
+      font-size: 0.77rem;
+      color: var(--brand-cyan);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .lp-trust-micro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Honeypot strictly invisible to humans & screen readers */
+    .abm-hp-trap {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .lp-clients-strip {
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .lp-clients-strip .clients-label {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Case Study Cards (Zero External Exit Links) ── */
+    .lp-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .lp-case-card {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lp-case-card:hover {
+      border-color: rgba(52, 177, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .lp-case-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #161922;
+    }
+
+    .lp-case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lp-case-region {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(13, 14, 17, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #F3F5F8;
+      backdrop-filter: blur(8px);
+    }
+
+    .lp-case-kpi {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(13, 14, 17, 0.9);
+      border: 1px solid rgba(114, 255, 163, 0.4);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--brand-mint);
+    }
+
+    .lp-case-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .lp-case-body h3 {
+      margin: 6px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 500;
+    }
+
+    .lp-case-body p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .lp-case-bullets {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: #D2D8E4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lp-case-bullets li::before {
+      content: "✓ ";
+      color: var(--brand-mint);
+      font-weight: 700;
+    }
+
+    /* ── Architectural Comparison Matrix ── */
+    .lp-compare-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      background: var(--bg-surface);
+    }
+
+    .lp-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: right;
+    }
+
+    .lp-compare-table th,
+    .lp-compare-table td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.93rem;
+      vertical-align: top;
+    }
+
+    .lp-compare-table th {
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: rgba(13, 14, 17, 0.55);
+    }
+
+    .lp-compare-table th.is-abm,
+    .lp-compare-table td.is-abm {
+      background: rgba(114, 255, 163, 0.05);
+      border-inline: 1px solid rgba(114, 255, 163, 0.22);
+    }
+
+    .lp-compare-table th.is-abm {
+      color: var(--brand-mint);
+    }
+
+    .lp-compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ── Fixed-Price Scope Cards ── */
+    .lp-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .lp-tier-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .lp-tier-card.is-featured {
+      border-color: rgba(52, 177, 255, 0.48);
+      background: linear-gradient(180deg, rgba(25, 29, 40, 0.95) 0%, #13151B 100%);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .lp-tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34B1FF, #72FFA3);
+      color: #0B0C0F;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .lp-tier-price {
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 10px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .lp-tier-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .lp-tier-list {
+      list-style: none;
+      padding: 16px 0 0;
+      margin: 0 0 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .lp-tier-list li::before {
+      content: "✓ ";
+      color: var(--brand-mint);
+      font-weight: 700;
+    }
+
+    /* ── FAQ Accordion ── */
+    .lp-faq-list {
+      max-width: 860px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lp-faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    .lp-faq-item summary {
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lp-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lp-faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--brand-cyan);
+      transition: transform 0.2s ease;
+    }
+
+    .lp-faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .lp-faq-item p {
+      margin: 12px 0 0;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* ── Legal Dialog Modal ── */
+    .lp-legal-dialog {
+      max-width: 640px;
+      width: calc(100% - 32px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: right;
+    }
+
+    .lp-legal-dialog::backdrop {
+      background: rgba(6, 7, 10, 0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    @media (max-width: 1024px) {
+      .lp-hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lp-cases-grid,
+      .lp-tiers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lp-anchor-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .lp-metrics-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .lp-status-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- ── סרגל עליון ממוקד המרה (ללא קישורי יציאה החוצה) ── -->
+  <header class="lp-top-bar">
+    <a href="#top" class="brand-link" aria-label="ABM — Automation by Meir">
+      <img src="/abm_logo.svg" alt="ABM — מאיר הורביץ" class="abm-brand-img" width="112" height="46">
+    </a>
+
+    <nav class="lp-anchor-nav" aria-label="סעיפי העמוד">
+      <a href="#proof">פרויקטים מוכחים</a>
+      <a href="#comparison">למה קוד בבעלותכם</a>
+      <a href="#pricing">טווחי מחיר פיקס</a>
+      <a href="#architect">על הארכיטקט</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="lp-status-pill"><span class="lp-status-dot"></span>זמינות לפרויקטים חדשים בישראל</span>
+      <a href="#book" class="header-cta">שיחת אפיון חינם (30 דק׳)</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── HERO + כרטיס סינון B2B ותיאום שיחת Google Meet חיה ── -->
+    <section class="lp-hero" aria-labelledby="lp-main-heading">
+      <div class="lp-hero-grid">
+
+        <div>
+          <div class="eyebrow">סוכני AI מותאמים · אינטגרציות ERP ו-CRM · אוטומציה לעסקים</div>
+          <h1 class="lp-hero-title" id="lp-main-heading">
+            מחליפים עבודה ידנית וחיבורי Zapier שבירים במערכות AI שקוד המקור שלהן בבעלותכם.
+          </h1>
+          <p class="lp-hero-sub">
+            פיתוח סוכני AI דטרמיניסטיים (Claude,‏ OpenAI,‏ Gemini), חיבורי API דו־כיווניים למערכות ERP ו־CRM (פריוריטי, חשבשבת, Monday.com,‏ HubSpot,‏ Salesforce) ואוטומציית הצעות מחיר ודשבורדים — <strong>במחיר פיקס ידוע מראש</strong>, עם <strong>100% בעלות שלכם על הקוד</strong> וללא דמי רישיון חודשיים.
+          </p>
+
+          <div class="lp-proof-pills">
+            <span class="lp-proof-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              עבודה ישירה מול ארכיטקט בכיר (ללא העברה לג׳וניורים)
+            </span>
+            <span class="lp-proof-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              מסמך אפיון ומחיר סופי נעול לפני שורת קוד אחת
+            </span>
+            <span class="lp-proof-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              14 ימי אחריות מלאה על כל מערכת שנמסרת
+            </span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <button type="button" class="video-trigger" data-open-intro aria-haspopup="dialog">
+              <span class="play-disc" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
+              </span>
+              <span>צפו איך ABM עובד</span>
+              <span class="duration" dir="ltr">2:45</span>
+            </button>
+            <a href="#proof" class="btn-secondary" style="padding:12px 20px;font-size:0.9rem;">לתיקי עבודות מישראל ומאירופה ↓</a>
+          </div>
+
+          <div class="lp-metrics-strip" aria-label="מדדי תוצאות בפרודקשן">
+            <div class="lp-metric-box">
+              <div class="lp-metric-val" dir="ltr">&lt; 30 sec</div>
+              <div class="lp-metric-lbl">ממייל/PDF של לקוח להצעת מחיר מאומתת ב-ERP</div>
+            </div>
+            <div class="lp-metric-box">
+              <div class="lp-metric-val" dir="ltr">-80%</div>
+              <div class="lp-metric-lbl">חיסכון בשעות תפעול וקליטת נתונים ידנית</div>
+            </div>
+            <div class="lp-metric-box">
+              <div class="lp-metric-val" dir="ltr">₪0 / חודש</div>
+              <div class="lp-metric-lbl">דמי תלות או רישיון ל-ABM — רץ בחשבון הענן שלכם</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── כרטיס תיאום שיחת אפיון + מנגנון סינון בוטים ולידים ── -->
+        <div class="lp-form-card" id="book">
+          <div class="lp-form-header">
+            <div class="eyebrow" style="margin-bottom:2px;">שיחת אפיון הנדסית ללא עלות · 30 דקות</div>
+            <h2>נמפה את צוואר הבקבוק ונגבש הצעת מחיר פיקס</h2>
+            <p>שיחה ישירה עם מאיר הורביץ (ארכיטקט מערכות ראשי). ללא אנשי מכירות — בדיקת היתכנות אמיתית, תרשים פתרון והצעת מחיר נעולה.</p>
+          </div>
+
+          <form id="lpQualForm" novalidate>
+            <!-- Honeypot field: bots fill this, humans never see it -->
+            <div class="abm-hp-trap" aria-hidden="true">
+              <label for="company_fax_ext">Company Fax Extension</label>
+              <input type="text" id="company_fax_ext" name="company_fax_ext" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div id="lpStep1">
+              <div class="field-row">
+                <div class="field">
+                  <label for="lp-name">שם מלא <span aria-hidden="true">*</span></label>
+                  <input type="text" id="lp-name" name="name" required minlength="2" autocomplete="name" placeholder="דנה כהן">
+                </div>
+
+                <div class="field">
+                  <label for="lp-phone">טלפון נייד / וואטסאפ <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="lp-phone" name="phone" required minlength="9" autocomplete="tel" dir="ltr" style="text-align:left;" placeholder="054-0000000">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="lp-email">אימייל עסקי <span aria-hidden="true">*</span></label>
+                  <input type="email" id="lp-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" dir="ltr" style="text-align:left;" placeholder="dana@company.co.il">
+                  <div id="lp-email-hint" class="lp-work-email-hint">מומלץ להזין אימייל ארגוני לשליחת זימון היומן והאפיון.</div>
+                </div>
+
+                <div class="field">
+                  <label for="lp-company">שם החברה או אתר החברה <span aria-hidden="true">*</span></label>
+                  <input type="text" id="lp-company" name="companyUrl" required minlength="2" placeholder="אלפא לוגיסטיקה / company.co.il">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lp-budget">היקף הפרויקט המשוער <span aria-hidden="true">*</span></label>
+                <select id="lp-budget" name="budgetTier" required>
+                  <option value="" disabled selected>בחרו טווח משוער...</option>
+                  <option value="standard_900_2500">מערכת ליבה AI / אינטגרציית ERP-CRM (₪3,200 – ₪9,000)</option>
+                  <option value="multi_2500_5000">ארכיטקטורה רב-מערכתית / דשבורד BI (₪9,000 – ₪18,000+)</option>
+                  <option value="quickwin_300_900">אוטומציה ממוקדת · QuickWin (₪1,100 – ₪3,200)</option>
+                  <option value="exploring_under_300">התייעצות ראשונית בלבד / תקציב מתחת ל-₪1,100</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="lp-details">איזה תהליך ידני או חיבור בין מערכות תרצו לפתור? <span aria-hidden="true">*</span></label>
+                <textarea id="lp-details" name="details" required minlength="10" placeholder="לדוגמה: קריאת הזמנות PDF למערכת ה-ERP/פריוריטי, חיבור Monday.com להפקת הצעות מחיר אוטומטיות, או החלפת תרחישי Make/Zapier שבירים..."></textarea>
+              </div>
+
+              <!-- Optional Cloudflare Turnstile mount -->
+              <div id="abm-turnstile-mount" data-sitekey=""></div>
+
+              <div class="form-actions" style="margin-top:16px;">
+                <button type="button" id="lpToSlotsBtn" class="btn-primary" style="flex:1.25;">
+                  לבחירת מועד לשיחת Google Meet ←
+                </button>
+                <button type="button" id="lpBriefOnlyBtn" class="btn-secondary" style="flex:0.75;">
+                  שליחת בריף בלבד
+                </button>
+              </div>
+            </div>
+
+            <div id="lpStep2" hidden>
+              <h3 id="lpStep2Heading" tabindex="-1" style="margin:0 0 4px;font-size:1.18rem;font-weight:500;">בחרו מועד פנוי לשיחת וידאו (30 דקות)</h3>
+              <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-muted);">השעות מוצגות לפי שעון ישראל (<span id="lpTzLabel" dir="ltr">Asia/Jerusalem</span>).</p>
+              <div id="lpSlotsLoader" class="loader" hidden></div>
+              <div id="lpTimeSlots"></div>
+              <div class="form-actions" style="margin-top:18px;">
+                <button type="button" id="lpBackBtn" class="btn-secondary">→ חזרה לפרטים</button>
+                <button type="submit" id="lpConfirmBookBtn" class="btn-primary" style="flex:1;">אישור ושליחת זימון ליומן</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="lpFormMessage" role="status"></div>
+
+          <div class="lp-trust-micro">
+            <span>🔒 סודיות מלאה (אפשרות ל-NDA)</span>
+            <span>מענה אישי תוך יום עסקים אחד</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── שורת לקוחות מהארץ ומהעולם (ללא יציאה מהדף) ── -->
+    <section class="clients-strip lp-clients-strip" aria-label="ארגונים וחברות בישראל, באירופה ובארה״ב שסומכים על ABM">
+      <div class="clients-label">מערכות חיות בפרודקשן עבור חברות בישראל, באירופה ובארה״ב</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,4vw,52px);padding:8px var(--gutter);">
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/dranatfallon.svg" alt="קליניקת ד״ר ענת פלון — ישראל"></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/fbsfahnen.png" alt="FBS Fahnen GmbH — גרמניה"></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/hatfieldwick.png" alt="Hatfield Wick Education — בריטניה"></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/profitforge.webp" alt=""><span>ProfitForge</span></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/petach.png" alt=""><span>Petach.ai</span></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/crownsensor.png" alt="Crown EAS"></span>
+        <span class="client-mark" style="pointer-events:none;"><img src="/logos/clients/sarandimfg.png" alt="Sarandi Manufacturing"></span>
+      </div>
+    </section>
+
+    <!-- ── 3 מערכות פרודקשן מוכחות ── -->
+    <section class="section surface" id="proof" aria-labelledby="proof-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">תוצאות אמיתיות בפרודקשן</div>
+          <h2 class="section-title" id="proof-heading">מערכות שעובדות יום־יום בשטח ומייצרות ROI מדיד.</h2>
+        </div>
+        <p class="section-lead">כל מערכת מתוכננת עם בקרת שגיאות, לוגים שקופים ובעלות מלאה שלכם על התשתית והקוד.</p>
+      </div>
+
+      <div class="lp-cases-grid">
+        <!-- Case 1: FBS Germany -->
+        <article class="lp-case-card">
+          <div class="lp-case-media">
+            <img src="/logos/showcase_fbs_realistic.jpg" alt="מערכת AI להצעות מחיר וחיבור ERP עבור FBS Fahnen" width="1280" height="800" loading="lazy">
+            <span class="lp-case-region">תעשייה וייצור · גרמניה</span>
+            <span class="lp-case-kpi" dir="ltr">RFQ → ERP &lt; 30s</span>
+          </div>
+          <div class="lp-case-body">
+            <div class="showcase-tag">סוכני AI + אינטגרציית ERP</div>
+            <h3>FBS Fahnen GmbH — אוטומציית הצעות מחיר מהמייל ישירות ל-ERP</h3>
+            <p>סוכני AI שקוראים פניות חופשיות וקובצי PDF מורכבים במייל, מאמתים מק״טים ומחירונים מול חוקי התמחור, ומייצרים הצעת מחיר מוכנה לשליחה בתוך ה־ERP תוך שניות במקום שעות תמחור ידני.</p>
+            <ul class="lp-case-bullets">
+              <li>פענוח דטרמיניסטי של מיילים ומפרטי PDF עם בדיקת תקינות</li>
+              <li>סנכרון דו־כיווני מלא מול ה־ERP ללא הקלדה כפולה</li>
+              <li>החזר השקעה מלא כבר בחודש הפעילות הראשון</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Case 2: Dr Anat Fallon Israel -->
+        <article class="lp-case-card">
+          <div class="lp-case-media">
+            <img src="/logos/showcase_dranatfallon_card.jpg" alt="פלטפורמה דיגיטלית ואוטומציית קליטת לידים לקליניקת ד״ר ענת פלון בישראל" width="1280" height="800" loading="lazy">
+            <span class="lp-case-region">קליניקה ושירותים · ישראל</span>
+            <span class="lp-case-kpi">100% זרימת לידים אוטומטית</span>
+          </div>
+          <div class="lp-case-body">
+            <div class="showcase-tag">פיתוח Full-Stack + אוטומציית לידים</div>
+            <h3>ד״ר ענת פלון — פלטפורמת מותג מהירה וצינור קליטת פניות אוטומטי</h3>
+            <p>בנייה מחדש של הנכס הדיגיטלי בעברית מלאה (RTL), מהירות טעינה מיידית, SEO טכני מתקדם ומערכת קליטת פניות אמינה שמנתבת כל ליד בזמן אמת ישירות לצוות הקליניקה ללא איבוד פניות.</p>
+            <ul class="lp-case-bullets">
+              <li>ארכיטקטורת ענן מהירה עם אבטחה וזמינות מלאה</li>
+              <li>חיבור ישיר של טופסי הפנייה למייל, להתראות ולמעקב</li>
+              <li>100% בעלות על הקוד ללא תלות בתוספי וורדפרס כבדים</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Case 3: Hatfield Wick + BI -->
+        <article class="lp-case-card">
+          <div class="lp-case-media">
+            <img src="/logos/showcase_onboarding_realistic.jpg" alt="מערכת אוטומציה ארגונית ב-Microsoft Power Automate ודשבורד ניהולי" width="1280" height="800" loading="lazy">
+            <span class="lp-case-region">תפעול וארגונים · בריטניה</span>
+            <span class="lp-case-kpi">-80% זמן תפעול אדמיניסטרטיבי</span>
+          </div>
+          <div class="lp-case-body">
+            <div class="showcase-tag">Power Automate · SharePoint · BI</div>
+            <h3>Hatfield Wick — אוטומציית קליטה, מסמכים ובקרה ניהולית</h3>
+            <p>החלפת עשרות גיליונות אקסל ומיילים ידניים במערכת Microsoft Power Automate ו־SharePoint שיוצרת תיקיות, שולחת טפסים דיגיטליים, מתזכרת אוטומטית ומעדכנת סטטוס הנהלה בזמן אמת.</p>
+            <ul class="lp-case-bullets">
+              <li>אפס מסמכים שנשכחים או עיכובים בשרשרת האישורים</li>
+              <li>הרשאות אבטחה מובנות בתוך סביבת Microsoft 365 של הארגון</li>
+              <li>שקיפות מלאה להנהלה בלחיצת כפתור</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── טבלת השוואה חדה למקבלי החלטות ── -->
+    <section class="section" id="comparison" aria-labelledby="compare-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">השוואה הנדסית וכלכלית</div>
+          <h2 class="section-title" id="compare-heading">למה מנהלי תפעול ומנכ״לים עוברים מ־Zapier ומריטיינרים לקוד בבעלותם.</h2>
+        </div>
+      </div>
+
+      <div class="lp-compare-wrap">
+        <table class="lp-compare-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">קריטריון</th>
+              <th class="is-abm" style="width:30%;">ABM — ארכיטקטורה ישירה (מאיר הורביץ)</th>
+              <th style="width:24%;">שרשראות Zapier / Make רגילות</th>
+              <th style="width:24%;">סוכנויות אוטומציה / בתי תוכנה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>עלות חודשית שוטפת</strong></td>
+              <td class="is-abm"><strong>₪0 דמי רישיון ל-ABM.</strong> תשלום חד־פעמי לפיתוח; צריכת הענן/API הישירה לרוב שקלים בודדים בחודש.</td>
+              <td>"קנס משימות" שמזנק ל־₪800–₪3,000+ בחודש ברגע שהעסק גדל.</td>
+              <td>ריטיינרים חודשיים כבדים וחיובי שעות בלתי נגמרים.</td>
+            </tr>
+            <tr>
+              <td><strong>אמינות וטיפול בשגיאות</strong></td>
+              <td class="is-abm"><strong>קוד דטרמיניסטי ובקרת שגיאות:</strong> מנגנוני Retry, אימות סכמה לפני כתיבה ל־ERP והתראות חכמות.</td>
+              <td>נשבר בשקט כששדה משתנה או כשקובץ PDF מגיע בפורמט שונה.</td>
+              <td>תלוי בג׳וניור התורן שקיבל את המשימה באותו שבוע.</td>
+            </tr>
+            <tr>
+              <td><strong>בעלות ואבטחת מידע</strong></td>
+              <td class="is-abm"><strong>100% בעלות מלאה שלכם</strong> על קוד המקור והתשתית בתוך חשבון הענן של החברה.</td>
+              <td>נעילת ספק (Vendor Lock-in) ודאטה רגיש שעובר בעשרות צדדים שלישיים.</td>
+              <td>לעיתים קרובות הקוד מוחזק בחשבון הסוכנות כדי לכבול אתכם לריטיינר.</td>
+            </tr>
+            <tr>
+              <td><strong>זמן אספקה ואחריות</strong></td>
+              <td class="is-abm"><strong>3 עד 21 ימים</strong> (לפי היקף), מחיר פיקס חתום מראש + <strong>14 ימי אחריות מלאה</strong>.</td>
+              <td>מהיר לדמו ראשוני, אך דורש תחזוקה וכיבוי שריפות תמידי.</td>
+              <td>חודשים של ישיבות אפיון ועלות סופית שכמעט תמיד חורגת מהתקציב.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── טווחי מחיר שקופים (מסנן לידים לא רלוונטיים ובונה אמון מיידי) ── -->
+    <section class="section surface" id="pricing" aria-labelledby="pricing-heading">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">שקיפות מלאה מראש</div>
+          <h2 class="section-title" id="pricing-heading">טווחי השקעה ברורים במחיר פיקס — לפני שמתחילים.</h2>
+        </div>
+        <p class="section-lead">מקבלים מסמך אפיון הנדסי והצעת מחיר סגורה מראש לאחר שיחת 30 הדקות — בלי שעון רץ ובלי הפתעות.</p>
+      </div>
+
+      <div class="lp-tiers-grid">
+        <article class="lp-tier-card">
+          <div class="eyebrow">אוטומציה ממוקדת · QuickWin</div>
+          <div class="lp-tier-price" dir="ltr">₪1,100 – ₪3,200</div>
+          <div class="lp-tier-sub">פיתוח חד־פעמי (US$300–$900) · אספקה תוך 2–5 ימי עסקים</div>
+          <ul class="lp-tier-list">
+            <li>פתרון צוואר בקבוק בודד או חיבור API בין שתי מערכות</li>
+            <li>שילוב מודל AI ממוקד לסיכום, סיווג או הפקת טיוטות</li>
+            <li>סנכרון אוטומטי ל־Monday.com / CRM / Google Workspace</li>
+            <li>מסירת קוד מקור מלא + הדרכה חיה + 14 ימי אחריות</li>
+          </ul>
+          <button type="button" class="btn-secondary" style="width:100%;justify-content:center;" data-pick-scope="quickwin_300_900">תיאום שיחה למסלול QuickWin ↑</button>
+        </article>
+
+        <article class="lp-tier-card is-featured">
+          <span class="lp-tier-badge">המסלול המבוקש ביותר לחברות</span>
+          <div class="eyebrow">מערכת ליבה · AI &amp; ERP/CRM</div>
+          <div class="lp-tier-price" dir="ltr">₪3,200 – ₪9,000</div>
+          <div class="lp-tier-sub">פיתוח חד־פעמי (US$900–$2,500) · אספקה תוך 7–14 ימים</div>
+          <ul class="lp-tier-list">
+            <li>סוכן AI מקצה לקצה לקריאת מיילים, PDF, הצעות מחיר או חשבוניות</li>
+            <li>אינטגרציה דו־כיוונית ל־ERP / פריוריטי / Monday / HubSpot עם בקרת שגיאות</li>
+            <li>שערי אימות נתונים (Human-in-the-Loop) ולוגים מלאים</li>
+            <li>100% בעלות על הקוד, תיעוד מלא, סרטוני הדרכה ו־14 ימי אחריות</li>
+          </ul>
+          <button type="button" class="btn-primary" style="width:100%;justify-content:center;" data-pick-scope="standard_900_2500">תיאום שיחת אפיון למערכת ליבה ↑</button>
+        </article>
+
+        <article class="lp-tier-card">
+          <div class="eyebrow">ארכיטקטורה רב־מערכתית ו-BI</div>
+          <div class="lp-tier-price" dir="ltr">₪9,000 – ₪18,000+</div>
+          <div class="lp-tier-sub">לפי אבני דרך מוסכמות (US$2,500–$5,000+) · 2–4 שבועות</div>
+          <ul class="lp-tier-list">
+            <li>תשתית אוטומציה חוצת־ארגון או צינור נתונים ודשבורד BI להנהלה</li>
+            <li>פורטל לקוחות / מערכת ווב פנימית מותאמת בענן (GCP / AWS / Azure)</li>
+            <li>הרשאות אבטחה ארגוניות, ניטור שוטף ו־2 סבבי התאמות מלאים</li>
+            <li>הטמעה מלאה לצוות ומסירת תשתית עצמאית בבעלותכם</li>
+          </ul>
+          <button type="button" class="btn-secondary" style="width:100%;justify-content:center;" data-pick-scope="multi_2500_5000">תיאום שיחה לפרויקט רב־מערכתי ↑</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── סמכות המייסד + המלצות לקוחות ── -->
+    <section class="section" id="architect" aria-labelledby="founder-heading">
+      <div class="about-split">
+        <div class="founder-card">
+          <div class="eyebrow">מי בונה את המערכת שלכם</div>
+          <div class="founder-head">
+            <div class="founder-avatar-wrap">
+              <img src="/profile.jpeg" alt="מאיר הורביץ — מייסד וארכיטקט אוטומציה ראשי ב-ABM" class="founder-avatar" width="76" height="76" loading="lazy">
+            </div>
+            <div>
+              <h2 class="founder-name" id="founder-heading" style="margin:0;">מאיר הורביץ</h2>
+              <div class="founder-role">מייסד וארכיטקט AI ואוטומציה ראשי · ABM</div>
+            </div>
+          </div>
+          <p class="founder-bio">
+            עם מעל 8 שנות ניסיון בארכיטקטורת אוטומציה, מערכות פיננסיות, צינורות AI ופיתוח ענן — אתם עובדים ישירות מולי משיחת האפיון הראשונה ועד העלייה לאוויר. בלי מנהלי תיקים שמתרגמים באמצע, בלי הפתעות של שעות, ועם מערכות הנדסיות שנבנות להחזיק שנים.
+          </p>
+          <div class="founder-stats">
+            <div><div class="stat-num" dir="ltr">8+</div><div class="stat-label">שנות ניסיון</div></div>
+            <div><div class="stat-num" dir="ltr">50+</div><div class="stat-label">מערכות בפרודקשן</div></div>
+            <div><div class="stat-num" dir="ltr">100%</div><div class="stat-label">בעלות שלכם על הקוד</div></div>
+            <div><div class="stat-num">פיקס</div><div class="stat-label">מחיר נעול מראש</div></div>
+          </div>
+        </div>
+
+        <div class="testimonials-stack" aria-label="לקוחות מספרים">
+          <blockquote class="quote-card">
+            <p>״מאיר הגדיל ראש הרבה מעבר למצופה בהטמעת פתרונות AI בתהליכים שלנו. ההבנה ההנדסית והעסקית שלו חסכה לנו אינספור שעות עבודה והפכה משימות מורכבות לפשוטות ומהירות.״</p>
+            <footer>
+              <img src="/logos/clients/profitforge.webp" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+              <div>
+                <div class="quote-author">טוד קאופמן</div>
+                <div class="quote-org">מייסד · ProfitForge</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>״המערכת שבנה מאיר הפכה תהליך קליטה ידני ומסורבל לזרימה חלקה ואוטומטית לחלוטין שחסכה לצוות שלנו כ־80% מהזמן האדמיניסטרטיבי. תקשורת מצוינת ועמידה מדויקת ביעדים.״</p>
+            <footer>
+              <img src="/logos/clients/hatfieldwick.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+              <div>
+                <div class="quote-author">ג׳וש דאוני</div>
+                <div class="quote-org">מנהל תפעול · Hatfield Wick</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>״ביצוע מהיר, מדויק ואמין מקצה לקצה. מאיר לקח דרישה עסקית מורכבת ותרגם אותה למערכת יציבה שרצה אצלנו יום־יום ללא תקלות.״</p>
+            <footer>
+              <img src="/logos/clients/petach.png" alt="" class="quote-logo" width="36" height="36" loading="lazy">
+              <div>
+                <div class="quote-author">שמעון קליין</div>
+                <div class="quote-org">מייסד־שותף · Petach.ai</div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── שאלות נפוצות של מקבלי החלטות ── -->
+    <section class="section surface" id="faq" aria-labelledby="faq-heading">
+      <div class="section-header" style="text-align:center;max-width:700px;margin-inline:auto;">
+        <div style="width:100%;">
+          <div class="eyebrow">שאלות נפוצות</div>
+          <h2 class="section-title" id="faq-heading">כל מה שחשוב לדעת לפני שיחת האפיון</h2>
+        </div>
+      </div>
+
+      <div class="lp-faq-list">
+        <details class="lp-faq-item" open>
+          <summary>האם אתם מתממשקים גם למערכות ישראליות כמו פריוריטי, חשבשבת, Monday.com ווואטסאפ עסקי?</summary>
+          <p>כן. כל עוד למערכת קיים ממשק API,‏ Webhook,‏ מסד נתונים או ייבוא/ייצוא מובנה (כולל Priority,‏ חשבשבת,‏ Monday.com,‏ HubSpot,‏ Salesforce,‏ Green Invoice / Morning,‏ Google Workspace,‏ Microsoft 365 ו־WhatsApp Business API) — אנחנו בונים חיבור דו־כיווני מאובטח עם בדיקות תקינות ולוגים מלאים.</p>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>איך אנחנו מוודאים שה־AI לא "ימציא" מספרים או ישבש נתונים במערכת ה־ERP?</summary>
+          <p>אנחנו לעולם לא נותנים למודל שפה לכתוב ישירות למסד הנתונים שלכם ללא בקרה. המודל משמש לפענוח וחילוץ מובנה (Structured JSON Schema), ואחריו רצה שכבת קוד דטרמיניסטית שבודקת מק״טים, סכומים, חוקי מע״מ והתאמה למחירון — ורק פריטים שעברו אימות מלא נכתבים למערכת (עם אפשרות לאישור אנושי בלחיצה במקרי קצה).</p>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>האם המידע העסקי שלנו מאובטח ואינו משמש לאימון מודלי AI חיצוניים?</summary>
+          <p>בהחלט. אנחנו עובדים אך ורק מול ממשקי ה־API העסקיים הרשמיים (Enterprise/API Tiers של OpenAI,‏ Anthropic Claude ו־Google Cloud Vertex/Gemini) שבהם המידע אינו משמש לאימון מודלים כברירת מחדל. המערכת פרוסה בחשבון הענן שלכם, ואנחנו חותמים בשמחה על הסכם סודיות (NDA) לפני תחילת העבודה.</p>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>מה בדיוק מקבלים בשיחת האפיון של 30 הדקות?</summary>
+          <p>בשיחה נעבור יחד על התהליך הידני או צוואר הבקבוק הקיים אצלכם, נזהה איפה אוטומציה או סוכן AI יחסכו הכי הרבה זמן וכסף, ולאחריה תקבלו הצעת מחיר פיקס ברורה עם חלוקה לתוצרים ולוח זמנים מדויק — ללא שום התחייבות.</p>
+        </details>
+      </div>
+
+      <div style="text-align:center;margin-top:36px;">
+        <a href="#book" class="btn-primary">לתיאום שיחת אפיון חינם (30 דק׳) ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── פוטר ממוקד ללא יציאות החוצה ── -->
+  <footer class="arch-footer">
+    <div class="arch-footer-inner" style="grid-template-columns: 1fr auto; align-items:center;">
+      <div class="arch-footer-brand">
+        <img src="/abm_logo.svg" alt="ABM — מאיר הורביץ" class="abm-brand-img" width="104" height="44">
+        <p style="margin-top:8px;">ארכיטקטורת סוכני AI, אינטגרציות ERP/CRM ואוטומציה לעסקים במחיר פיקס ובעלות מלאה על הקוד.</p>
+      </div>
+      <a href="#book" class="header-cta">תיאום שיחת 30 דק׳ חינם ↑</a>
+    </div>
+
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — מאיר הורביץ (Automation by Meir). כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <button type="button" data-open-legal="privacy" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font:inherit;padding:0;text-decoration:underline;">מדיניות פרטיות ואבטחת מידע</button>
+        <button type="button" data-open-legal="terms" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font:inherit;padding:0;text-decoration:underline;">תנאי התקשרות ואחריות 14 יום</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── חלון סרטון היכרות ── -->
+  <dialog id="intro-video-dialog" class="video-dialog" closedby="any" aria-labelledby="intro-video-title">
+    <div class="video-dialog-bar">
+      <h2 id="intro-video-title" class="video-dialog-title">
+        <img src="/abm_logo.svg" alt="" class="abm-brand-img" style="height:22px;width:auto;">
+        <span>סקירת ארכיטקטורת ABM — 2:45</span>
+      </h2>
+      <button type="button" id="intro-video-close" class="video-dialog-close" aria-label="סגירת וידאו">✕</button>
+    </div>
+    <div class="video-player-wrap">
+      <video id="intro-video-player" src="/abm-intro.mp4" controls preload="none" playsinline poster="/abm-intro-poster.jpg"></video>
+    </div>
+  </dialog>
+
+  <!-- ── חלון מדיניות פרטיות ותנאים (ללא נטישת דף הנחיתה) ── -->
+  <dialog id="lp-legal-dialog" class="lp-legal-dialog" closedby="any" aria-labelledby="lp-legal-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 id="lp-legal-title" style="margin:0;font-size:1.25rem;font-weight:500;">מדיניות פרטיות ותנאים</h2>
+      <button type="button" id="lp-legal-close" class="video-dialog-close" aria-label="סגירה">✕</button>
+    </div>
+    <div id="lp-legal-body" style="font-size:0.92rem;line-height:1.7;color:#C2CAD8;"></div>
+  </dialog>
+
+  <!-- ── באנר עוגיות תקני (Consent Mode v2) ── -->
+  <div id="abm-cookie-bar" class="abm-cookie-bar" hidden>
+    <span>אנו משתמשים בעוגיות אנליטיקה ומדידת המרות כדי למדוד פניות ותיאומי שיחות בהתאם למדיניות הפרטיות.</span>
+    <div class="abm-cookie-actions">
+      <button type="button" id="abm-cookie-decline" class="abm-cookie-btn">סירוב</button>
+      <button type="button" id="abm-cookie-accept" class="abm-cookie-btn accept">אישור</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const formLoadedAt = Date.now();
+      let humanInteracted = false;
+      const markHuman = () => { humanInteracted = true; };
+      window.addEventListener('pointerdown', markHuman, { once: true, passive: true });
+      window.addEventListener('keydown', markHuman, { once: true, passive: true });
+
+      // ── 1. שמירת פרמטרי ייחוס ממומן (gclid, gbraid, wbraid, fbclid, utm_*) ──
+      const ATTR_KEYS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      const STORAGE_ATTR = 'abm_paid_attribution';
+      const currentParams = new URLSearchParams(window.location.search);
+      let storedAttr = {};
+      try { storedAttr = JSON.parse(sessionStorage.getItem(STORAGE_ATTR) || '{}'); } catch (_) {}
+      ATTR_KEYS.forEach((k) => {
+        const v = currentParams.get(k);
+        if (v) storedAttr[k] = v.slice(0, 180);
+      });
+      if (!storedAttr.landing_path) storedAttr.landing_path = window.location.pathname;
+      try { sessionStorage.setItem(STORAGE_ATTR, JSON.stringify(storedAttr)); } catch (_) {}
+
+      // ── 2. רשימת חסימת אימיילים זמניים ובוטים ──
+      const DISPOSABLE_DOMAINS = new Set([
+        'mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com',
+        'yopmail.com', 'sharklasers.com', 'trashmail.com', 'getnada.com',
+        'maildrop.cc', 'fakeinbox.com', 'temp-mail.org', 'throwawaymail.com',
+        'dispostable.com', 'mohmal.com', 'emailondeck.com'
+      ]);
+      const FREE_EMAIL_DOMAINS = new Set([
+        'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com',
+        'walla.com', 'walla.co.il', 'nana10.co.il', 'aol.com', 'live.com', 'proton.me', 'protonmail.com'
+      ]);
+
+      const emailInput = document.getElementById('lp-email');
+      const emailHint = document.getElementById('lp-email-hint');
+      emailInput?.addEventListener('blur', () => {
+        const val = (emailInput.value || '').trim().toLowerCase();
+        const domain = val.split('@')[1] || '';
+        if (domain && FREE_EMAIL_DOMAINS.has(domain)) {
+          emailHint.style.display = 'block';
+        } else {
+          emailHint.style.display = 'none';
+        }
+      });
+
+      const budgetSelect = document.getElementById('lp-budget');
+      document.querySelectorAll('[data-pick-scope]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (budgetSelect) budgetSelect.value = btn.dataset.pickScope;
+          document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => document.getElementById('lp-name')?.focus(), 420);
+        });
+      });
+
+      const tzEl = document.getElementById('lpTzLabel');
+      try {
+        if (tzEl) tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem';
+      } catch (_) {}
+
+      // ── 3. מודל וידאו ומדיניות פרטיות מובנית ──
+      const videoDialog = document.getElementById('intro-video-dialog');
+      const videoEl = document.getElementById('intro-video-player');
+      document.querySelectorAll('[data-open-intro]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          videoDialog?.showModal();
+          videoEl?.play().catch(() => {});
+        });
+      });
+      document.getElementById('intro-video-close')?.addEventListener('click', () => videoDialog?.close());
+      videoDialog?.addEventListener('close', () => videoEl?.pause());
+
+      const legalDialog = document.getElementById('lp-legal-dialog');
+      const legalTitle = document.getElementById('lp-legal-title');
+      const legalBody = document.getElementById('lp-legal-body');
+      const LEGAL_COPY = {
+        privacy: {
+          title: 'מדיניות פרטיות ואבטחת מידע',
+          html: '<p><strong>ABM — מאיר הורביץ</strong> אוספת אך ורק את פרטי הקשר ותיאור הפרויקט שאתם מזינים מרצונכם לצורך תיאום שיחת אפיון או קבלת הצעת מחיר.</p><p>איננו מוכרים, משכירים או מעבירים את פרטיכם או מידע עסקי כלשהו לצדדים שלישיים. עוגיות מדידה פועלות תחת תקן Google Consent Mode v2. לכל פנייה בנושא פרטיות והסרת פרטים ניתן לפנות לכתובת <a href="mailto:service@automationbymeir.com" style="color:#72FFA3;" dir="ltr">service@automationbymeir.com</a>.</p>'
+        },
+        terms: {
+          title: 'תנאי התקשרות ואחריות מפרט ל-14 יום',
+          html: '<p>כל פרויקט ב-ABM מתחיל במסמך אפיון כתוב ומחיר פיקס מוסכם מראש לפני תחילת הפיתוח. עם השלמת המסירה והתשלום, הלקוח מקבל 100% בעלות על קוד המקור והתצורות שנמסרו.</p><p><strong>אחריות ל-14 יום:</strong> כל מערכת מכוסה ב-14 ימי אחריות מלאה לאחר המסירה לתיקון כל סטייה או באג ביחס למסמך האפיון המוסכם ללא כל עלות נוספת.</p>'
+        }
+      };
+      document.querySelectorAll('[data-open-legal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = LEGAL_COPY[btn.dataset.openLegal];
+          if (!item || !legalDialog) return;
+          legalTitle.textContent = item.title;
+          legalBody.innerHTML = item.html;
+          legalDialog.showModal();
+        });
+      });
+      document.getElementById('lp-legal-close')?.addEventListener('click', () => legalDialog?.close());
+
+      // ── 4. באנר עוגיות Consent Mode v2 ──
+      const CONSENT_KEY = 'abm_cookie_consent';
+      const cookieBar = document.getElementById('abm-cookie-bar');
+      try {
+        if (cookieBar && !localStorage.getItem(CONSENT_KEY)) {
+          setTimeout(() => { cookieBar.hidden = false; }, 700);
+        }
+      } catch (_) {}
+      document.getElementById('abm-cookie-accept')?.addEventListener('click', () => {
+        try { localStorage.setItem(CONSENT_KEY, 'true'); } catch (_) {}
+        cookieBar.hidden = true;
+        if (window.abmGrantConsent) window.abmGrantConsent();
+        else if (window.abmLoadAnalytics) window.abmLoadAnalytics();
+      });
+      document.getElementById('abm-cookie-decline')?.addEventListener('click', () => {
+        try { localStorage.setItem(CONSENT_KEY, 'false'); } catch (_) {}
+        cookieBar.hidden = true;
+        if (window.abmDenyConsent) window.abmDenyConsent();
+      });
+
+      // ── 5. חיבור API ליומן + סינון בוטים ואיכות B2B ──
+      const ENDPOINTS = ['/api/v1/schedule', '/api/schedule'];
+      async function apiCall(path, options = {}) {
+        let lastErr;
+        for (const base of ENDPOINTS) {
+          try {
+            const res = await fetch(base + path, {
+              ...options,
+              headers: { Accept: 'application/json', ...(options.headers || {}) }
+            });
+            const ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (!ct.includes('json')) continue;
+            const data = await res.json();
+            if (!res.ok || !data?.success) {
+              lastErr = new Error(data?.message || data?.detail || `HTTP ${res.status}`);
+              continue;
+            }
+            return data;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error('שגיאת תקשורת מול שרת היומן.');
+      }
+
+      const form = document.getElementById('lpQualForm');
+      const step1 = document.getElementById('lpStep1');
+      const step2 = document.getElementById('lpStep2');
+      const msgEl = document.getElementById('lpFormMessage');
+      const slotsLoader = document.getElementById('lpSlotsLoader');
+      const slotsContainer = document.getElementById('lpTimeSlots');
+      const toSlotsBtn = document.getElementById('lpToSlotsBtn');
+      const briefOnlyBtn = document.getElementById('lpBriefOnlyBtn');
+      const backBtn = document.getElementById('lpBackBtn');
+      const confirmBookBtn = document.getElementById('lpConfirmBookBtn');
+      let selectedSlot = null;
+
+      function showError(text) {
+        msgEl.className = 'error';
+        msgEl.textContent = text;
+      }
+
+      function clearMsg() {
+        msgEl.className = '';
+        msgEl.textContent = '';
+      }
+
+      function validateStep1AndBotGate() {
+        clearMsg();
+        const hp = document.getElementById('company_fax_ext')?.value;
+        const elapsedMs = Date.now() - formLoadedAt;
+        if (hp || !humanInteracted || elapsedMs < 2800) {
+          return { ok: false, silentBot: true };
+        }
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          form.querySelector(':invalid')?.focus();
+          return { ok: false };
+        }
+        const phoneRaw = (document.getElementById('lp-phone')?.value || '').replace(/[^\d+]/g, '');
+        if (phoneRaw.length < 9) {
+          showError('נא להזין מספר טלפון נייד תקין לתיאום.');
+          document.getElementById('lp-phone')?.focus();
+          return { ok: false };
+        }
+        const email = emailInput.value.trim().toLowerCase();
+        const emailDomain = (email.split('@')[1] || '').trim();
+        if (!emailDomain || DISPOSABLE_DOMAINS.has(emailDomain)) {
+          showError('נא להזין כתובת אימייל עסקית תקינה (כתובות אימייל זמניות אינן נתמכות).');
+          emailInput.focus();
+          return { ok: false };
+        }
+        const companyRaw = document.getElementById('lp-company').value.trim();
+        if (companyRaw.length < 2) {
+          showError('נא לציין את שם החברה או כתובת האתר של העסק.');
+          document.getElementById('lp-company').focus();
+          return { ok: false };
+        }
+        return { ok: true, email, emailDomain, companyRaw, phoneRaw };
+      }
+
+      function buildEnrichedPayload() {
+        const name = document.getElementById('lp-name').value.trim();
+        const phone = document.getElementById('lp-phone').value.trim();
+        const email = emailInput.value.trim();
+        const company = document.getElementById('lp-company').value.trim();
+        const budgetTier = budgetSelect.value;
+        const budgetLabel = budgetSelect.options[budgetSelect.selectedIndex]?.text || budgetTier;
+        const rawDetails = document.getElementById('lp-details').value.trim();
+        const emailDomain = (email.split('@')[1] || '').toLowerCase();
+
+        // כללי סינון המרה לאלגוריתמים: יורים המרה רק לליד עסקי אמיתי מעל סף התקציב (₪1,100+)
+        const isQualifiedB2B = budgetTier !== 'exploring_under_300' && company.length >= 2;
+        const isHighTier = budgetTier === 'multi_2500_5000' || budgetTier === 'standard_900_2500';
+        const isCorporateEmail = !FREE_EMAIL_DOMAINS.has(emailDomain);
+
+        const attrSummary = Object.entries(storedAttr)
+          .map(([k, v]) => `${k}=${v}`)
+          .join(', ');
+
+        const enrichedDetails =
+          `${rawDetails}\n\n` +
+          `--- סינון ליד B2B (קמפיין ישראל) ---\n` +
+          `טלפון / וואטסאפ: ${phone}\n` +
+          `חברה / אתר: ${company}\n` +
+          `היקף משוער: ${budgetLabel}\n` +
+          `סוג דומיין: ${isCorporateEmail ? 'ארגוני (' + emailDomain + ')' : 'פרטי (' + emailDomain + ')'}\n` +
+          `נספר כהמרה איכותית: ${isQualifiedB2B ? 'כן' : 'לא (מתחת לסף תקציב)'}\n` +
+          (attrSummary ? `ייחוס מודעה: ${attrSummary}` : '');
+
+        return {
+          name,
+          phone,
+          email,
+          company,
+          budgetTier,
+          isQualifiedB2B,
+          isHighTier,
+          isCorporateEmail,
+          enrichedDetails
+        };
+      }
+
+      // ── 6. יריית המרות מותנית (מאמנת את Google ו-Meta להביא רק לידים עסקיים עם תקציב!) ──
+      function fireQualifiedConversions(lead, actionType) {
+        if (!lead.isQualifiedB2B) {
+          return;
+        }
+        const convValue = actionType === 'booked_call'
+          ? (lead.isHighTier ? 450.0 : 250.0)
+          : (lead.isHighTier ? 180.0 : 90.0);
+        const eventId = 'abm_il_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+        if (typeof window.gtag === 'function') {
+          try {
+            window.gtag('set', 'user_data', {
+              email: lead.email.toLowerCase(),
+              phone_number: lead.phone.startsWith('+')
+                ? lead.phone.replace(/[^\d+]/g, '')
+                : '+972' + lead.phone.replace(/\D/g, '').replace(/^0/, '')
+            });
+          } catch (_) {}
+
+          window.gtag('event', actionType === 'booked_call' ? 'schedule_consultation' : 'generate_lead', {
+            value: convValue,
+            currency: 'USD',
+            market: 'IL',
+            lead_scope: lead.budgetTier,
+            corporate_email: lead.isCorporateEmail,
+            event_id: eventId
+          });
+
+          window.gtag('event', 'conversion', {
+            send_to: 'AW-18002010635/sYMHCM7p54ccEIvEg4hD',
+            value: convValue,
+            currency: 'USD',
+            transaction_id: eventId
+          });
+        }
+
+        if (typeof window.fbq === 'function') {
+          window.fbq(
+            'track',
+            actionType === 'booked_call' ? 'Schedule' : 'Lead',
+            { value: convValue, currency: 'USD', content_name: lead.budgetTier, content_category: 'IL_B2B' },
+            { eventID: eventId }
+          );
+        }
+      }
+
+      async function loadCalendarSlots() {
+        slotsLoader.hidden = false;
+        slotsContainer.innerHTML = '';
+        try {
+          const data = await apiCall('/slots');
+          const slots = data.slots || [];
+          if (!slots.length) {
+            slotsContainer.innerHTML = '<p style="color:var(--text-secondary);font-size:0.9rem;">אין חלונות פנויים ב-7 הימים הקרובים — לחצו חזרה ובחרו ב״שליחת בריף בלבד״ לתיאום מועד מועדף.</p>';
+            return;
+          }
+          const byDay = {};
+          slots.forEach((iso) => {
+            const k = new Date(iso).toDateString();
+            (byDay[k] ||= []).push(iso);
+          });
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          let html = '<div class="weekly-calendar">';
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(today);
+            d.setDate(today.getDate() + i);
+            const daySlots = byDay[d.toDateString()] || [];
+            const dayName = d.toLocaleDateString('he-IL', { weekday: 'short' });
+            const monthName = d.toLocaleDateString('he-IL', { month: 'short' });
+            html += `
+              <div class="calendar-day">
+                <div class="calendar-day-header">
+                  <span class="calendar-day-name">${dayName}</span>
+                  <span class="calendar-day-number">${d.getDate()} ${monthName}</span>
+                </div>
+                <div class="calendar-time-slots">
+                  ${
+                    daySlots.length
+                      ? daySlots.map((iso) => {
+                          const lbl = new Date(iso).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
+                          return `<button type="button" class="time-slot-btn" data-value="${iso}" dir="ltr">${lbl}</button>`;
+                        }).join('')
+                      : '<div class="calendar-empty-day">מלא</div>'
+                  }
+                </div>
+              </div>`;
+          }
+          html += '</div>';
+          slotsContainer.innerHTML = html;
+        } catch (_) {
+          slotsContainer.innerHTML = '<p style="color:var(--text-secondary);font-size:0.9rem;">לא ניתן לטעון כרגע את היומן החי. לחצו חזרה ובחרו ״שליחת בריף בלבד״ ונחזור אליכם מיד.</p>';
+        } finally {
+          slotsLoader.hidden = true;
+        }
+      }
+
+      slotsContainer?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.time-slot-btn');
+        if (!btn) return;
+        slotsContainer.querySelectorAll('.time-slot-btn').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedSlot = btn.dataset.value;
+        clearMsg();
+      });
+
+      toSlotsBtn?.addEventListener('click', () => {
+        const check = validateStep1AndBotGate();
+        if (check.silentBot) {
+          form.hidden = true;
+          msgEl.className = 'success';
+          msgEl.innerHTML = '<strong>תודה!</strong><p style="margin:6px 0 0;">פנייתך נקלטה במערכת.</p>';
+          return;
+        }
+        if (!check.ok) return;
+        step1.hidden = true;
+        step2.hidden = false;
+        document.getElementById('lpStep2Heading')?.focus();
+        loadCalendarSlots();
+      });
+
+      backBtn?.addEventListener('click', () => {
+        step2.hidden = true;
+        step1.hidden = false;
+        clearMsg();
+      });
+
+      briefOnlyBtn?.addEventListener('click', async () => {
+        const check = validateStep1AndBotGate();
+        if (check.silentBot) {
+          form.hidden = true;
+          msgEl.className = 'success';
+          msgEl.innerHTML = '<strong>תודה!</strong><p style="margin:6px 0 0;">פנייתך נקלטה במערכת.</p>';
+          return;
+        }
+        if (!check.ok) return;
+
+        const lead = buildEnrichedPayload();
+        const origText = briefOnlyBtn.textContent;
+        briefOnlyBtn.disabled = true;
+        toSlotsBtn.disabled = true;
+        briefOnlyBtn.textContent = 'שולח...';
+
+        const fd = new FormData();
+        fd.append('name', lead.name);
+        fd.append('email', lead.email);
+        fd.append('brief', lead.enrichedDetails);
+        fd.append('lang', 'he');
+
+        try {
+          await apiCall('/brief', {
+            method: 'POST',
+            headers: { 'Idempotency-Key': 'lp_he_brief_' + lead.email + '_' + Math.floor(Date.now() / 60000) },
+            body: fd
+          });
+          fireQualifiedConversions(lead, 'submitted_brief');
+          form.hidden = true;
+          msgEl.className = 'success';
+          msgEl.innerHTML = '<strong>הבריף התקבל בהצלחה ✓</strong><p style="margin:6px 0 0;">אישור נשלח למייל שלך — מאיר הורביץ יעבור על הפרטים ויחזור אליך תוך יום עסקים אחד.</p>';
+        } catch (_) {
+          showError('שגיאת תקשורת — נסו שוב או שלחו מייל ישיר ל-service@automationbymeir.com.');
+          briefOnlyBtn.disabled = false;
+          toSlotsBtn.disabled = false;
+          briefOnlyBtn.textContent = origText;
+        }
+      });
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedSlot) {
+          showError('נא לבחור שעה פנויה מתוך היומן למעלה.');
+          return;
+        }
+        const lead = buildEnrichedPayload();
+        confirmBookBtn.disabled = true;
+        confirmBookBtn.textContent = 'משריין מועד...';
+
+        try {
+          await apiCall('/book', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Idempotency-Key': 'lp_he_book_' + lead.email + '_' + selectedSlot
+            },
+            body: JSON.stringify({
+              name: lead.name,
+              email: lead.email,
+              details: lead.enrichedDetails,
+              dateTime: selectedSlot,
+              lang: 'he'
+            })
+          });
+          fireQualifiedConversions(lead, 'booked_call');
+          form.hidden = true;
+          msgEl.className = 'success';
+          msgEl.innerHTML = '<strong>שיחת האפיון (30 דק׳) תואמה בהצלחה ✓</strong><p style="margin:6px 0 0;">זימון ליומן עם קישור לשיחת Google Meet נשלח כעת לכתובת <strong dir="ltr">' + lead.email.replace(/[<>&"]/g, '') + '</strong>.</p>';
+        } catch (err) {
+          showError(err.message || 'ייתכן שהמועד שבחרת נתפס כרגע — נא לבחור שעה אחרת.');
+          confirmBookBtn.disabled = false;
+          confirmBookBtn.textContent = 'אישור ושליחת זימון ליומן';
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
