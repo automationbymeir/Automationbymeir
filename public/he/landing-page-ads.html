@@ -638,15 +638,15 @@
             </span>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
-            <button type="button" class="video-trigger" data-open-intro aria-haspopup="dialog">
-              <span class="play-disc" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-intro" data-open-intro aria-haspopup="dialog">
+              <span class="intro-thumb" style="background:linear-gradient(135deg, rgba(52,177,255,0.24), rgba(114,255,163,0.24));display:flex;align-items:center;justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#72FFA3" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
               </span>
               <span>צפו איך ABM עובד</span>
-              <span class="duration" dir="ltr">2:45</span>
+              <span class="intro-duration" dir="ltr">2:45</span>
             </button>
-            <a href="#proof" class="btn-secondary" style="padding:12px 20px;font-size:0.9rem;">לתיקי עבודות מישראל ומאירופה ↓</a>
+            <a href="#proof" class="btn-secondary">לתיקי עבודות מישראל ומאירופה ↓</a>
           </div>
 
           <div class="lp-metrics-strip" aria-label="מדדי תוצאות בפרודקשן">
@@ -659,7 +659,7 @@
               <div class="lp-metric-lbl">חיסכון בשעות תפעול וקליטת נתונים ידנית</div>
             </div>
             <div class="lp-metric-box">
-              <div class="lp-metric-val" dir="ltr">₪0 / חודש</div>
+              <div class="lp-metric-val">0 ₪ לחודש</div>
               <div class="lp-metric-lbl">דמי תלות או רישיון ל-ABM — רץ בחשבון הענן שלכם</div>
             </div>
           </div>
@@ -710,10 +710,10 @@
                 <label for="lp-budget">היקף הפרויקט המשוער <span aria-hidden="true">*</span></label>
                 <select id="lp-budget" name="budgetTier" required>
                   <option value="" disabled selected>בחרו טווח משוער...</option>
-                  <option value="standard_900_2500">מערכת ליבה AI / אינטגרציית ERP-CRM (₪3,200 – ₪9,000)</option>
-                  <option value="multi_2500_5000">ארכיטקטורה רב-מערכתית / דשבורד BI (₪9,000 – ₪18,000+)</option>
-                  <option value="quickwin_300_900">אוטומציה ממוקדת · QuickWin (₪1,100 – ₪3,200)</option>
-                  <option value="exploring_under_300">התייעצות ראשונית בלבד / תקציב מתחת ל-₪1,100</option>
+                  <option value="standard_900_2500">מערכת ליבה — סוכן AI וחיבור מערכות · 3,200–9,000 ש״ח</option>
+                  <option value="multi_2500_5000">ארכיטקטורה רב־מערכתית ודשבורד BI · 9,000–18,000+ ש״ח</option>
+                  <option value="quickwin_300_900">אוטומציה ממוקדת · 1,100–3,200 ש״ח</option>
+                  <option value="exploring_under_300">התייעצות ראשונית בלבד · מתחת ל־1,100 ש״ח</option>
                 </select>
               </div>
 
