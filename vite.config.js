@@ -40,6 +40,7 @@ export default defineConfig({
         docs: resolve(__dirname, 'public/docs.html'),
         sdk: resolve(__dirname, 'public/sdk.html'),
         playground: resolve(__dirname, 'public/automation-playground.html'),
+        landingPageAds: resolve(__dirname, 'public/landing-page-ads.html'),
         aboutMe: resolve(__dirname, 'public/about-me.html'),
         aboutMeHe: resolve(__dirname, 'public/he/about-me.html'),
         svcAi: resolve(__dirname, 'public/services/ai-powered-systems.html'),

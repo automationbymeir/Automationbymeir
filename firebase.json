@@ -105,6 +105,14 @@
         "destination": "/sdk.html"
       },
       {
+        "source": "/lp",
+        "destination": "/landing-page-ads.html"
+      },
+      {
+        "source": "/lp/**",
+        "destination": "/landing-page-ads.html"
+      },
+      {
         "source": "/sitemap.xml",
         "function": "blog"
       },

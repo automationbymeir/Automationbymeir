@@ -1,5 +1,5 @@
-// Consent-gated analytics loader (GA4 + Microsoft Clarity).
-// Nothing loads until the visitor accepts cookies (abm_cookie_consent === 'true').
+// Consent-gated analytics & ad conversion loader (Google Consent Mode v2 + GA4 + Google Ads + Clarity).
+// Compliant with EU/EEA & UK Consent Mode v2 while preserving cookieless attribution modeling (url_passthrough).
 (function () {
   try {
     var host = window.location && window.location.hostname;
@@ -15,21 +15,79 @@
   } catch (e) {}
 
   var CONSENT_KEY = 'abm_cookie_consent';
+  var GA4_ID = 'G-D8GQDGVR08';
+  var GOOGLE_ADS_ID = 'AW-18002010635';
   var loaded = false;
 
-  function loadAnalytics() {
+  // Initialize dataLayer & gtag queue immediately for Google Consent Mode v2
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  var savedConsent = null;
+  try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+
+  // EEA + UK + CH strict default: denied until explicit accept.
+  var EEA_UK_REGIONS = [
+    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT',
+    'LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'
+  ];
+
+  gtag('consent', 'default', {
+    ad_storage: savedConsent === 'true' ? 'granted' : 'denied',
+    ad_user_data: savedConsent === 'true' ? 'granted' : 'denied',
+    ad_personalization: savedConsent === 'true' ? 'granted' : 'denied',
+    analytics_storage: savedConsent === 'true' ? 'granted' : 'denied',
+    region: EEA_UK_REGIONS,
+    wait_for_update: 500
+  });
+
+  // US & Rest-of-World default (unless visitor explicitly declined)
+  gtag('consent', 'default', {
+    ad_storage: savedConsent === 'false' ? 'denied' : 'granted',
+    ad_user_data: savedConsent === 'false' ? 'denied' : 'granted',
+    ad_personalization: savedConsent === 'false' ? 'denied' : 'granted',
+    analytics_storage: savedConsent === 'false' ? 'denied' : 'granted'
+  });
+
+  // Preserve gclid/wbraid across internal navigation when ad_storage is denied
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
+
+  function loadGoogleTagScript() {
+    if (document.getElementById('abm-gtag-js')) return;
+    var ga = document.createElement('script');
+    ga.id = 'abm-gtag-js';
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', GA4_ID, { anonymize_ip: true });
+    gtag('config', GOOGLE_ADS_ID, { allow_enhanced_conversions: true });
+  }
+
+  function loadThirdPartyPixels() {
     if (loaded) return;
     loaded = true;
 
-    // Google Analytics 4
-    var ga = document.createElement('script');
-    ga.async = true;
-    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-D8GQDGVR08';
-    document.head.appendChild(ga);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-D8GQDGVR08', { anonymize_ip: true });
+    loadGoogleTagScript();
+
+    // Optional Meta Pixel loader (auto-activates when window.ABM_META_PIXEL_ID is configured)
+    try {
+      var metaId = window.ABM_META_PIXEL_ID;
+      if (metaId && !window.fbq) {
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', metaId);
+        window.fbq('track', 'PageView');
+      }
+    } catch (e) {}
 
     // Opinly Analytics Pixel
     try {
@@ -38,20 +96,39 @@
       opinly.src = 'https://static.opinly.ai/p.js';
       opinly.setAttribute('data-key', 'pk-Stb7vvt1BQWA0LL8K8a9y6g0qIqzcAx0q8p91Po');
       document.head.appendChild(opinly);
-    } catch (e) {
-      console.warn('Opinly pixel error', e);
-    }
+    } catch (e) {}
 
     // Microsoft Clarity
     (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', 'sxaf839npz');
   }
 
-  // Exposed so the cookie banner can trigger loading on Accept.
-  window.abmLoadAnalytics = loadAnalytics;
+  function grantConsent() {
+    gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted'
+    });
+    loadThirdPartyPixels();
+  }
+
+  function denyConsent() {
+    gtag('consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  }
+
+  // Exposed hooks for cookie banners across all pages
+  window.abmLoadAnalytics = grantConsent;
+  window.abmGrantConsent = grantConsent;
+  window.abmDenyConsent = denyConsent;
 
   // Load WebMCP in-page agent tools (cookie-free, zero tracking).
   try {
@@ -64,7 +141,12 @@
     }
   } catch (e) {}
 
-  try {
-    if (localStorage.getItem(CONSENT_KEY) === 'true') loadAnalytics();
-  } catch (e) { /* localStorage unavailable — stay unloaded */ }
+  // On dedicated paid-ads landing pages (/lp* or /landing-page-ads.html), load gtag immediately
+  // under Consent Mode v2 (cookieless pings until granted in EEA/UK, full measurement in US).
+  var isAdsLp = /^\/(lp(\/|$)|landing-page-ads\.html)/.test(window.location.pathname || '');
+  if (savedConsent === 'true') {
+    loadThirdPartyPixels();
+  } else if (isAdsLp && savedConsent !== 'false') {
+    loadGoogleTagScript();
+  }
 })();
