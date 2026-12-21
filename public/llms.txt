@@ -36,6 +36,7 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 
 ## Production Case Studies
 
+- [Chic Stays Luxury Travel Command Center](https://www.automationbymeir.com/showcase-chic-stays-command-center.html): Bespoke internal luxury hospitality platform uniting Client 360° CRM, Claude Sonnet 5.5 concierge agent, strictly Draft-Only 8-mailbox Gmail studio, live 1:1 editable Canva Connect folio generation, PCI-safe hotel guarantee tracking, and read-only Stripe reconciliation (100% synthetic demo UI explorer).
 - [FBS ERP & Operations Automation](https://www.automationbymeir.com/showcase-fbs-erp-automation.html): Multi-department ERP automation eliminating manual order and inventory bottlenecks.
 - [Dr. Anat Fallon Aesthetic Medicine Platform](https://www.automationbymeir.com/showcase-dr-anat-fallon.html): Bespoke RTL clinical web platform (`https://www.dranatfallon.com/`) featuring an interactive 3-angle Before/After & anatomical CC dosage viewer, 17-treatment catalog, and instant consultation routing.
 - [Automated Student Onboarding](https://www.automationbymeir.com/showcase-power-automate.html): Microsoft Power Automate pipeline cutting onboarding administration from hours to minutes.

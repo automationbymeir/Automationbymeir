@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/analytics.js"></script>
+  <title>חקר מקרה: Chic Stays — מרכז שליטה ו-AI לסוכנות תיירות יוקרה + סטודיו Canva חי | ABM</title>
+  <link rel="canonical" href="https://www.automationbymeir.com/he/showcase-chic-stays-command-center.html">
+  <link rel="alternate" hreflang="en" href="https://www.automationbymeir.com/showcase-chic-stays-command-center.html">
+  <link rel="alternate" hreflang="he" href="https://www.automationbymeir.com/he/showcase-chic-stays-command-center.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.automationbymeir.com/showcase-chic-stays-command-center.html">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="description" content="פלטפורמת שליטה, CRM וסוכן AI (Claude Sonnet 5.5) שנבנתה עבור סוכנות תיירות היוקרה Chic Stays Travel בארה״ב: חיבור Draft-Only ל-8 תיבות Gmail, סנכרון חי של 4 גיליונות Google Sheets, מחולל פוליו 1:1 חי ב-Canva וסנכרון Stripe.">
+  <link rel="ard" href="https://www.automationbymeir.com/.well-known/ard.json" type="application/json">
+  <link rel="describedby" href="https://www.automationbymeir.com/llms.txt" type="text/plain">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABM — Automation by Meir">
+  <meta property="og:title" content="חקר מקרה: Chic Stays — מרכז שליטה ו-AI לתיירות יוקרה + סטודיו Canva 1:1 | ABM">
+  <meta property="og:description" content="מערכת CRM ותפעול יוקרתית בהתאמה אישית עם סוכן Claude Sonnet 5.5, חיבור מאובטח ל-8 תיבות Gmail במצב טיוטות בלבד, הפקת פוליו 1:1 ב-Canva וסנכרון Stripe.">
+  <meta property="og:url" content="https://www.automationbymeir.com/he/showcase-chic-stays-command-center.html">
+  <meta property="og:image" content="https://www.automationbymeir.com/logos/chicstays_shot_dashboard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/abm-redesign.css">
+  <link rel="stylesheet" href="/showcase-base.css">
+  <script src="/webmcp.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "חקר מקרה: Chic Stays — מרכז שליטה ו-AI לתיירות יוקרה וסטודיו Canva חי",
+        "description": "מערכת תפעול, CRM וסוכן Claude Sonnet 5.5 שנבנתה בהתאמה אישית עבור Chic Stays Travel בארה״ב, כולל חיבור Draft-Only ל-8 תיבות Gmail, סנכרון 4 גיליונות Google Sheets והפקת מסלולי Canva 1:1.",
+        "image": "https://www.automationbymeir.com/logos/chicstays_shot_dashboard.jpg",
+        "url": "https://www.automationbymeir.com/he/showcase-chic-stays-command-center.html",
+        "inLanguage": "he-IL",
+        "author": { "@type": "Person", "name": "מאיר הורביץ", "url": "https://www.automationbymeir.com/he/about-me.html" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ABM — Automation by Meir",
+          "url": "https://www.automationbymeir.com/he/",
+          "logo": { "@type": "ImageObject", "url": "https://www.automationbymeir.com/logos/favicon-512x512.png?v=2" }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.automationbymeir.com/he/" },
+          { "@type": "ListItem", "position": 2, "name": "תיקי עבודות", "item": "https://www.automationbymeir.com/he/showcases.html" },
+          { "@type": "ListItem", "position": 3, "name": "Chic Stays Command Center", "item": "https://www.automationbymeir.com/he/showcase-chic-stays-command-center.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans', sans-serif !important; direction: rtl; }
+    .cs-explorer {
+      margin-top: 28px;
+      background: #10131A;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .cs-explorer-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px;
+      background: #0B0D12;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .cs-tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #B6BFCE;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .cs-tab-btn:hover {
+      color: #FFFFFF;
+      border-color: rgba(114, 255, 163, 0.35);
+    }
+    .cs-tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(114, 255, 163, 0.18), rgba(52, 177, 255, 0.18));
+      color: #FFFFFF;
+      border-color: rgba(114, 255, 163, 0.65);
+      font-weight: 600;
+    }
+    .cs-browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: #141821;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      color: #94A3B8;
+      direction: ltr;
+      flex-wrap: wrap;
+    }
+    .cs-browser-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cs-browser-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .cs-browser-dots i:nth-child(1) { background: #F87171; }
+    .cs-browser-dots i:nth-child(2) { background: #FBBF24; }
+    .cs-browser-dots i:nth-child(3) { background: #34D399; }
+    .cs-url-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.38);
+      color: #E2E8F0;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cs-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #72FFA3;
+      background: rgba(114, 255, 163, 0.1);
+      border: 1px solid rgba(114, 255, 163, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      direction: rtl;
+    }
+    .cs-viewport-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: #0F1A2C;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .cs-viewport-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cs-zoom-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(11, 13, 18, 0.85);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .cs-explorer-caption {
+      padding: 18px 22px;
+      background: #131722;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .cs-explorer-caption h3 {
+      margin: 0 0 5px;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+    .cs-explorer-caption p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #B6BFCE;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+    .cs-nav-arrows {
+      display: inline-flex;
+      gap: 8px;
+    }
+    .cs-arrow-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .cs-arrow-btn:hover {
+      border-color: #72FFA3;
+      color: #72FFA3;
+    }
+    .sc-shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .sc-shot-card {
+      background: #13151B;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+    .sc-shot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #0D0E11;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      color: #8E97A8;
+      direction: ltr;
+    }
+    .sc-shot-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .sc-shot-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-block;
+    }
+    .sc-shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .sc-shot-caption {
+      padding: 16px 20px;
+      font-size: 0.92rem;
+      color: #B6BFCE;
+      line-height: 1.6;
+    }
+    .sc-shot-caption strong {
+      color: #F3F5F8;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+    dialog.cs-lightbox {
+      max-width: min(95vw, 1520px);
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      background: #0B0D12;
+      color: #fff;
+      padding: 12px;
+    }
+    dialog.cs-lightbox::backdrop {
+      background: rgba(4, 6, 10, 0.86);
+      backdrop-filter: blur(6px);
+    }
+    dialog.cs-lightbox img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    @media (max-width: 820px) {
+      .sc-shots-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="top-bar">
+    <a href="/he/" class="brand-link" aria-label="ABM — דף הבית">
+      <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="116" height="48">
+    </a>
+    <nav class="primary-nav" aria-label="ניווט ראשי">
+      <a href="/he/showcases.html" aria-current="page">תיקי עבודות</a>
+      <a href="/he/plans.html">תוכניות ומחירים</a>
+      <a href="/he/#services">יכולות</a>
+      <a href="/he/#about">אודות ותהליך</a>
+      <a href="/he/#contact">יצירת קשר</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/showcase-chic-stays-command-center.html" class="lang-pill" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="/he/#contact" class="header-cta">שיחת ייעוץ חינם</a>
+      <button type="button" id="drawer-open" class="drawer-trigger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-drawer">
+        <span class="drawer-trigger-label">תפריט</span>
+        <span class="burger-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="site-drawer" aria-label="תפריט ניווט">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="ניווט מלא">
+        <div>
+          <div class="drawer-top">
+            <img src="/abm_logo.svg" alt="ABM" class="abm-brand-img" width="96" height="40">
+            <button type="button" id="drawer-close" class="drawer-close-btn" aria-label="סגירת תפריט" autofocus>✕</button>
+          </div>
+          <div class="drawer-nav-groups">
+            <div>
+              <div class="drawer-group-label">ניווט ראשי</div>
+              <ul class="drawer-links">
+                <li><a href="/he/">דף הבית <span>←</span></a></li>
+                <li><a href="/he/showcases.html" aria-current="page">כל תיקי העבודות <span>←</span></a></li>
+                <li><a href="/he/plans.html">תוכניות ומחירים <span>←</span></a></li>
+                <li><a href="/he/#contact">תיאום שיחת היכרות <span>←</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <a href="mailto:service@automationbymeir.com" style="color:var(--brand-mint);">service@automationbymeir.com</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+<main>
+  <!-- ── Hero ── -->
+  <section class="sc-hero">
+    <div class="sc-page">
+      <a href="/he/showcases.html" class="sc-back-link">→ חזרה לכל תיקי העבודות</a>
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+        <span class="sc-badge" style="margin-bottom:0;">מרכז שליטה ו-AI · תיירות יוקרה וקונסיירז׳</span>
+        <a href="https://www.chicstaystravel.com/" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:0.65rem; background:rgba(255,255,255,0.96); padding:0.42rem 0.95rem; border-radius:999px; text-decoration:none; color:#0F1A2C; font-size:0.8rem; font-weight:600;">
+          <img src="/logos/clients/chicstays_accent.png" alt="Chic Stays Travel" width="110" height="14" style="height:13px; width:auto; object-fit:contain;">
+          <span>ארה״ב · תיירות יוקרה ↗</span>
+        </a>
+      </div>
+
+      <h1>Chic Stays — מרכז שליטה, CRM<br>וסטודיו Canva 1:1 מבוסס AI</h1>
+      <p class="sc-subtitle">
+        מערכת תפעול וקונסיירז׳ שנבנתה מאפס עבור סוכנות תיירות היוקרה האמריקאית <strong>Chic Stays Travel</strong> — מאחדת מעל 250 מסלולי VIP מארבעה גיליונות Google Sheets מרובי-לשוניות, 8 תיבות Gmail במצב <strong>טיוטות בלבד (Draft-Only)</strong>, סוכן <strong>Claude Sonnet 5.5</strong> עם 12 כלים חיים, הפקת פוליו <strong>1:1 חי ב-Canva</strong> וסנכרון ריטיינרים מ-Stripe בענן שבבעלות הלקוח.
+      </p>
+
+      <div class="sc-pills">
+        <span class="sc-pill" dir="ltr"><img src="/logos/claude.svg" alt="" onerror="this.style.display='none'"> Claude Sonnet 5.5</span>
+        <span class="sc-pill" dir="ltr">Canva Connect 1:1 API</span>
+        <span class="sc-pill"><img src="/logos/gmail.svg" alt="" onerror="this.style.display='none'"> 8 תיבות Gmail (Draft-Only)</span>
+        <span class="sc-pill"><img src="/logos/googlesheets.svg" alt="" onerror="this.style.display='none'"> סנכרון חי ל-16 לשוניות Sheets</span>
+        <span class="sc-pill" dir="ltr"><img src="/logos/firebase.svg" alt="" onerror="this.style.display='none'"> React · TypeScript · Firebase</span>
+        <span class="sc-pill" dir="ltr">Stripe Read-Only API</span>
+      </div>
+
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val">8</div>
+          <div class="sc-stat-label">תיבות Gmail במצב טיוטה בלבד</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">1:1</div>
+          <div class="sc-stat-label">הפקת פוליו חי ב-Canva</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">16</div>
+          <div class="sc-stat-label">לשוניות Sheets בסנכרון דו-כיווני מוגן</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val">397/397</div>
+          <div class="sc-stat-label">בדיקות אוטומטיות ואבטחת PCI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── סיור אינטראקטיבי ב-6 מסכי המערכת ── -->
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">הדגמת מערכת אינטראקטיבית</p>
+      <h2>סיור חי בכל 6 מרחבי העבודה של ה-Command Center</h2>
+      <p class="sc-intro">
+        לחצו על הלשוניות למטה כדי לדפדף בין מסכי המערכת האמיתיים (או לחצו על המסך להגדלה ברזולוציה מלאה). מאחר שהמערכת הפעילה היא פנים-ארגונית ומוגנת בחשבונות הצוות של Chic Stays, כלל המסכים כאן מוצגים מתוך <strong>סביבת הדגמה סינתטית ב-100%</strong> ללא אף פרט של לקוחות אמיתיים.
+      </p>
+
+      <div class="cs-explorer" id="cs-explorer">
+        <div class="cs-explorer-tabs" role="tablist" aria-label="מרחבי העבודה במערכת Chic Stays">
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="true" data-idx="0">1. מרכז שליטה והתראות</button>
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="1">2. סטודיו Canva 1:1 חי</button>
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="2">3. איחוד חדרים ומעקב PCI</button>
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="3">4. סוכן Claude 5.5 וטיוטות Gmail</button>
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="4">5. מטריצת נסיעות שנתית</button>
+          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="5">6. אנליטיקס שותפים ו-Stripe</button>
+        </div>
+
+        <div class="cs-browser-bar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="cs-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cs-url-pill" id="cs-explorer-url">chicstays-command-center / #dashboard</span>
+          </div>
+          <span class="cs-privacy-pill">✓ נתוני הדגמה סינתטיים · אפס מידע של לקוחות אמיתיים</span>
+        </div>
+
+        <button type="button" class="cs-viewport-btn" id="cs-viewport-zoom" aria-label="הגדלת מסך המערכת">
+          <img id="cs-explorer-img" src="/logos/chicstays_shot_dashboard.jpg" alt="מסך מרכז השליטה של Chic Stays עם נתוני הדגמה סינתטיים" width="1440" height="900">
+          <span class="cs-zoom-hint">🔍 לחצו להגדלה ברזולוציה מלאה</span>
+        </button>
+
+        <div class="cs-explorer-caption">
+          <div>
+            <h3 id="cs-explorer-title">1. מרכז שליטה ניהולי, ניטור שיבושי טיסות/מזג אוויר ובריף בוקר אוטומטי</h3>
+            <p id="cs-explorer-desc">תמונת מצב מיידית בכל בוקר: 6 כרטיסי KPI לחיצים, יציאות קרובות, תור אישורים (Review Queue), התראות 14 יום על חוסר במספרי אישור, ואזהרות מזג אוויר/שביתות מאומתות ממקורות רשת חיים.</p>
+          </div>
+          <div class="cs-nav-arrows">
+            <button type="button" class="cs-arrow-btn" id="cs-prev">→ הקודם</button>
+            <button type="button" class="cs-arrow-btn" id="cs-next">הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── האתגר ── -->
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">האתגר העסקי</p>
+      <h2>ניהול מאות מסלולי VIP מורכבים בין 16 לשוניות אקסל, 8 תיבות מייל ומסמכי פוליו ב-Canva</h2>
+      <p class="sc-intro">
+        תפירת חופשות יוקרה מרובות-יעדים בפוזיטנו, קאפרי, קיוטו, קורשבל וסנט בארת׳ דרשה תיאום של מאות סוויטות, יאכטות פרטיות, מסוקים (Blade, VistaJet, Sennair), רכבי שרד (Moveolux) ומסעדות מישלן שהתפזרו על פני <strong>4 קובצי Google Sheets בעלי 16 לשוניות</strong>, <strong>8 תיבות Gmail אישיות ומשותפות</strong> ו-<strong>חוברות מסלול בנות 40 עמודים ב-Canva</strong> — תוך דרישת אבטחה מוחלטת שאף מייל לא יישלח אוטומטית ללקוח ואף מספר אשראי או CVV לא יישמר לעולם במערכת.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── ארכיטקטורת המערכת ── -->
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">ארכיטקטורה והנדסה</p>
+      <h2>ארבע שכבות בקרה דטרמיניסטיות סביב Claude Sonnet 5.5</h2>
+
+      <div class="sc-steps">
+        <div class="sc-step">
+          <div class="sc-step-num">1</div>
+          <div>
+            <h3>סנכרון מוגן-קונפליקטים מ-4 גיליונות Google Sheets ואיחוד חכם של הזמנות מרובות-חדרים</h3>
+            <p>סנכרון רציף 24/7 של רשימות הלקוחות ואישורי ההזמנות לשנות 2026–2027 עם מצב תצוגה מקדימה (Dry-Run) והגנה אוטומטית שמונעת מתאים ישנים בגיליון לדרוס עדכונים חדשים שבוצעו ב-CRM. כאשר משפחה מזמינה מספר חדרים באותו מלון ותאריכים, המערכת מאחדת אותם לשהות אחת ביומן, ברשימת הלקוחות ובמסלול ה-Canva.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">2</div>
+          <div>
+            <h3>סוכן Claude Sonnet 5.5 וסטודיו Gmail ל-8 תיבות במצב Draft-Only מוחלט</h3>
+            <p>צ׳אט קונסיירז׳ חי (גלובלי ולכל תיק לקוח) עם 12 כלים לשליפת הצעות חדרים ישירות מ-Gmail בקריאה בלבד (עם צנזור אוטומטי של ספרות אשראי), רישום הזמנות שהתקבלו ב-WhatsApp ישר לתיק הנסיעה, למידת סגנון הכתיבה האישי של כל יועץ (ללא שמירת תוכן גולמי), ואכיפה ברמת קוד השרת (<code>gmail-allowlist.ts</code>) שחוסמת לחלוטין שליחת מייל אוטומטית ושומרת אך ורק לטיוטות.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">3</div>
+          <div>
+            <h3>סטודיו Canva 1:1 חי ללא צורך ברישיונות לכל עובד + מבקר Pre-Send בן 20 חוקים</h3>
+            <p>חיבור שרת יחיד (OAuth 2.1 PKCE) שמאפשר לכל צוות הסוכנות לשכפל ולאכלס את תבניות ה-Canva הרשמיות של Chic Stays, להרחיב דינמית עמודי מלונות, לשבץ תמונות סוויטות ללא כפילויות, להריץ בקרת איכות אוטומטית שמאתרת פערי העברות, אי-התאמות בחדרים וחריגות מחוקי הכתיבה — ולייצא PDF מוכן להדפסה.</p>
+          </div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-num">4</div>
+          <div>
+            <h3>כספת דרכונים מבודדת, חסימת אשראי/CVV עמוקה והפרדת הרשאות פיננסיות לשותפים</h3>
+            <p>פרטי דרכונים נשמרים בתת-אוסף מבודד בצד השרת שכל גישה אליו מתועדת ב-<code>auditLog</code>; סורק PCI רקורסיבי חוסם מספרי כרטיס ו-CVV בכל שדה; ונתוני עמלות ה-Service Fee מ-Stripe וטבלת ה-Top Spenders נגישים בלעדית לשני השותפים המנהלים (ב-UI, ב-API ובכלי ה-AI).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── גלריית מסכים ── -->
+  <section class="sc-section">
+    <div class="sc-page">
+      <p class="sc-label">מסכים מרכזיים מקרוב</p>
+      <h2>שפה עיצובית יוקרתית בגווני Navy, שמפניה ושמנת</h2>
+
+      <div class="sc-shots-grid">
+        <figure class="sc-shot-card">
+          <div class="sc-shot-bar">
+            <span class="sc-shot-dots"><i></i><i></i><i></i></span>
+            <span>Client 360° — 1:1 Canva Folio Studio</span>
+          </div>
+          <img src="/logos/chicstays_shot_canva_studio.jpg" alt="סטודיו Canva 1:1 חי בתיק לקוח 360 עם תמונות הדגמה" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_canva_studio.jpg">
+          <figcaption class="sc-shot-caption">
+            <strong>סטודיו Canva 1:1 חי מתוך תיק הלקוח</strong>
+            משייך תמונות סוויטות ויעדים לכל מלון במסלול, משכפל אוטומטית את תבנית האב ב-Canva ומייצא PDF ממותג בלחיצה.
+          </figcaption>
+        </figure>
+
+        <figure class="sc-shot-card">
+          <div class="sc-shot-bar">
+            <span class="sc-shot-dots"><i></i><i></i><i></i></span>
+            <span>AI Concierge — Claude Sonnet 5.5 + Gmail Read</span>
+          </div>
+          <img src="/logos/chicstays_shot_ai_concierge.jpg" alt="סוכן Claude Sonnet 5.5 מושך הצעת מחיר ממלון ב-Gmail ורושם יאכטה פרטית" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_ai_concierge.jpg">
+          <figcaption class="sc-shot-caption">
+            <strong>צ׳אט קונסיירז׳ ב-Claude Sonnet 5.5 וחיפוש חי ב-Gmail</strong>
+            שולף הצעות מחיר עדכניות מתיבות המייל בקריאה בלבד, רושם הזמנות חיצוניות ישר למסלול ומפיק שורת טקסט תקנית ל-Canva.
+          </figcaption>
+        </figure>
+
+        <figure class="sc-shot-card">
+          <div class="sc-shot-bar">
+            <span class="sc-shot-dots"><i></i><i></i><i></i></span>
+            <span>Client 360° — Multi-Room Grouping &amp; PCI Tracker</span>
+          </div>
+          <img src="/logos/chicstays_shot_bookings_pci.jpg" alt="טבלת הזמנות מאוחדת עם תגית איחוד חדרים ומעקב ערבויות תשלום ללא שמירת אשראי" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_bookings_pci.jpg">
+          <figcaption class="sc-shot-caption">
+            <strong>איחוד חדרים באותה שהות ומעקב ערבויות PCI-Safe</strong>
+            מציג מספר חדרים באותו מלון תחת שהות אחת תוך שמירה על מספר אישור וסטטוס ערבות לכל חדר בנפרד — ללא שמירת מספרי כרטיס או CVV.
+          </figcaption>
+        </figure>
+
+        <figure class="sc-shot-card">
+          <div class="sc-shot-bar">
+            <span class="sc-shot-dots"><i></i><i></i><i></i></span>
+            <span>Partner Insights — Stripe Retainers vs. Booked Volume</span>
+          </div>
+          <img src="/logos/chicstays_shot_spend_briefing.jpg" alt="מסך אנליטיקס לשותפים המפריד בין דמי שירות ב-Stripe לבין היקף הזמנות מלונות ויאכטות" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_spend_briefing.jpg">
+          <figcaption class="sc-shot-caption">
+            <strong>אנליטיקס לשותפים בלבד וסנכרון Stripe בקריאה בלבד</strong>
+            מתאים אוטומטית תשלומי ריטיינר מ-Stripe (כולל המרת מטבעות) ושומר על הפרדה מלאה בין הכנסות שירות להיקף ההזמנות אצל ספקים.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── שירותים קשורים ── -->
+  <section class="sc-section sc-related-services">
+    <div class="sc-page">
+      <p class="sc-label">שירותים קשורים</p>
+      <h2>השירותים שעומדים מאחורי הפיתוח הזה</h2>
+      <div class="sc-pills" style="margin-top:1.25rem;margin-bottom:0;">
+        <a href="/he/services/ai-powered-systems.html" class="sc-pill" style="text-decoration:none;color:#F3F5F8;border-color:rgba(52,177,255,0.35);padding:0.55rem 1.1rem;font-size:0.88rem;">פיתוח סוכני AI ומערכות Claude <span style="color:#72FFA3;">←</span></a>
+        <a href="/he/services/web-development.html" class="sc-pill" style="text-decoration:none;color:#F3F5F8;border-color:rgba(52,177,255,0.35);padding:0.55rem 1.1rem;font-size:0.88rem;">בניית פורטלים ומערכות Command Center <span style="color:#72FFA3;">←</span></a>
+        <a href="/he/services/api-integration.html" class="sc-pill" style="text-decoration:none;color:#F3F5F8;border-color:rgba(52,177,255,0.35);padding:0.55rem 1.1rem;font-size:0.88rem;">אינטגרציית Gmail, Canva, Sheets ו-Stripe <span style="color:#72FFA3;">←</span></a>
+        <a href="/he/services/document-generation.html" class="sc-pill" style="text-decoration:none;color:#F3F5F8;border-color:rgba(52,177,255,0.35);padding:0.55rem 1.1rem;font-size:0.88rem;">אוטומציית מסמכים והצעות מעוצבות <span style="color:#72FFA3;">←</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-cta">
+    <div class="sc-page">
+      <h2>רוצים מרכז שליטה ו-AI שתפור בדיוק לאופן שבו הצוות שלכם עובד?</h2>
+      <p>ארכיטקטורה ופיתוח ישיר על ידי מהנדס בכיר אחד, גבולות אבטחה דטרמיניסטיים ו-100% בעלות שלכם על הקוד והענן — במחיר פיקס ידוע מראש.</p>
+      <a href="/he/#contact" class="sc-btn">תיאום שיחת ייעוץ חינם (30 דק׳)</a>
+      <a href="https://www.chicstaystravel.com/" target="_blank" rel="noopener" class="sc-btn sc-btn-ghost">לאתר chicstaystravel.com ↗</a>
+    </div>
+  </section>
+</main>
+
+  <dialog class="cs-lightbox" id="cs-lightbox" aria-label="תצוגת מסך מוגדלת">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px 10px;">
+      <span id="cs-lightbox-caption" style="font-size:0.85rem;color:#CBD5E1;font-weight:500;">Chic Stays Command Center (נתוני הדגמה סינתטיים)</span>
+      <button type="button" id="cs-lightbox-close" class="cs-arrow-btn" style="padding:4px 12px;">סגירה ✕</button>
+    </div>
+    <img id="cs-lightbox-img" src="/logos/chicstays_shot_dashboard.jpg" alt="תצוגת מערכת מוגדלת">
+  </dialog>
+
+  <footer class="arch-footer">
+    <div class="arch-footer-top">
+      <a href="/he/" class="brand-link" aria-label="ABM דף הבית">
+        <img src="/abm_logo.svg" alt="ABM — Automation by Meir" class="abm-brand-img" width="104" height="44">
+      </a>
+      <nav class="arch-footer-nav" aria-label="ניווט תחתון">
+        <a href="/he/showcases.html">תיקי עבודות</a>
+        <a href="/he/plans.html">תוכניות ומחירים</a>
+        <a href="/docs" dir="ltr">API Docs</a>
+        <a href="/showcase-chic-stays-command-center.html" lang="en">English</a>
+      </nav>
+      <a href="#top" class="back-to-top">חזרה למעלה ↑</a>
+    </div>
+    <div class="arch-footer-bottom">
+      <span>© 2026 ABM — Automation by Meir. כל הזכויות שמורות.</span>
+      <div class="arch-footer-legal">
+        <a href="/privacy-policy.html">מדיניות פרטיות</a>
+        <a href="/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var slides = [
+        {
+          url: "chicstays-command-center / #dashboard",
+          img: "/logos/chicstays_shot_dashboard.jpg",
+          title: "1. מרכז שליטה ניהולי, ניטור שיבושי טיסות/מזג אוויר ובריף בוקר אוטומטי",
+          desc: "תמונת מצב מיידית בכל בוקר: 6 כרטיסי KPI לחיצים, יציאות קרובות, תור אישורים (Review Queue), התראות 14 יום על חוסר במספרי אישור, ואזהרות מזג אוויר/שביתות מאומתות ממקורות רשת חיים."
+        },
+        {
+          url: "chicstays-command-center / #client/demo-guest/canva-studio",
+          img: "/logos/chicstays_shot_canva_studio.jpg",
+          title: "2. סטודיו Canva 1:1 חי ללא רישיונות נוספים + בקרת איכות Pre-Send",
+          desc: "משכפל ומאכלס את תבניות האב של Chic Stays ב-Canva דרך חיבור שרת יחיד, משבץ תמונות סוויטות לפי מלון ללא כפילויות ובודק 20 חוקי עריכה לפני ייצוא PDF ללקוח."
+        },
+        {
+          url: "chicstays-command-center / #client/demo-guest/bookings-payments",
+          img: "/logos/chicstays_shot_bookings_pci.jpg",
+          title: "3. איחוד חכם של הזמנות מרובות-חדרים ומעקב ערבויות PCI-Safe",
+          desc: "מאחד הזמנות של מספר חדרים באותו מלון לשהות אחת ('Room 1 of 2 · Same Stay') תוך שמירה על מספר אישור וסטטוס ערבות לכל חדר — באפס שמירה של מספרי אשראי או CVV."
+        },
+        {
+          url: "chicstays-command-center / #concierge/claude-sonnet-5-5",
+          img: "/logos/chicstays_shot_ai_concierge.jpg",
+          title: "4. סוכן Claude Sonnet 5.5 וחיבור ל-8 תיבות Gmail במצב טיוטות בלבד",
+          desc: "מחפש ושולף הצעות מחיר ממלונות ישירות מ-Gmail בקריאה בלבד, רושם הזמנות מ-WhatsApp ישר לתיק הנסיעה ושומר טיוטות מייל מאומתות ללא יכולת שליחה אוטומטית."
+        },
+        {
+          url: "chicstays-command-center / #clients/annual-trip-matrix",
+          img: "/logos/chicstays_shot_calendar_matrix.jpg",
+          title: "5. מטריצת נסיעות ואירועים שנתית אינטראקטיבית (2026–2027)",
+          desc: "לוח שנה ויזואלי של 12 חודשים המאחד שהיות במלונות, הפלגות ומסוקים פרטיים, והתראות 21 יום מראש לימי הולדת וימי נישואין של לקוחות."
+        },
+        {
+          url: "chicstays-command-center / #insights/partner-revenue-split",
+          img: "/logos/chicstays_shot_spend_briefing.jpg",
+          title: "6. אנליטיקס לשותפים בלבד וסנכרון ריטיינרים מ-Stripe בקריאה בלבד",
+          desc: "מוצג בלעדית לשני השותפים המנהלים: מסנכרן אוטומטית עמלות שירות מ-Stripe עם המרת מטבעות ושומר על הפרדה מלאה מהיקף ההזמנות אצל בתי המלון והספקים."
+        }
+      ];
+
+      var idx = 0;
+      var btns = Array.prototype.slice.call(document.querySelectorAll(".cs-tab-btn"));
+      var imgEl = document.getElementById("cs-explorer-img");
+      var urlEl = document.getElementById("cs-explorer-url");
+      var titleEl = document.getElementById("cs-explorer-title");
+      var descEl = document.getElementById("cs-explorer-desc");
+      var lightbox = document.getElementById("cs-lightbox");
+      var lbImg = document.getElementById("cs-lightbox-img");
+      var lbCap = document.getElementById("cs-lightbox-caption");
+
+      function render(nextIdx) {
+        idx = (nextIdx + slides.length) % slides.length;
+        var s = slides[idx];
+        imgEl.src = s.img;
+        urlEl.textContent = s.url;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        btns.forEach(function (b, i) {
+          b.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          render(Number(b.getAttribute("data-idx") || 0));
+        });
+      });
+      document.getElementById("cs-prev").addEventListener("click", function () { render(idx - 1); });
+      document.getElementById("cs-next").addEventListener("click", function () { render(idx + 1); });
+
+      function openZoom(src, caption) {
+        if (!lightbox || typeof lightbox.showModal !== "function") return;
+        lbImg.src = src;
+        lbCap.textContent = caption || "Chic Stays Command Center (נתוני הדגמה סינתטיים)";
+        lightbox.showModal();
+      }
+
+      document.getElementById("cs-viewport-zoom").addEventListener("click", function () {
+        openZoom(slides[idx].img, slides[idx].title + " — נתוני הדגמה סינתטיים");
+      });
+      document.querySelectorAll("[data-zoom-src]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          openZoom(el.getAttribute("data-zoom-src"), el.getAttribute("alt"));
+        });
+      });
+      document.getElementById("cs-lightbox-close").addEventListener("click", function () {
+        lightbox.close();
+      });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) lightbox.close();
+      });
+    })();
+  </script>
+  <script type="module" src="/abm-redesign.js"></script>
+</body>
+</html>

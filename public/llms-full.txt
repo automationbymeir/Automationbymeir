@@ -71,11 +71,13 @@ All packages can be selected and paid online at https://www.automationbymeir.com
 
 ## 5. Production Case Studies
 
-1. **FBS ERP & Operations Automation** (`https://www.automationbymeir.com/showcase-fbs-erp-automation.html`): End-to-end ERP synchronization and automated operational workflows removing manual double-entry across departments.
-2. **Automated Student Onboarding** (`https://www.automationbymeir.com/showcase-power-automate.html`): Power Automate orchestration automating intake forms, document provisioning, permissions, and welcome communications.
-3. **Retail Data Intelligence Platform** (`https://www.automationbymeir.com/showcase-retail-data-platform.html`): Multi-store retail ETL pipeline normalizing POS and inventory data into real-time executive dashboards.
-4. **Job Post Pro** (`https://www.automationbymeir.com/showcase-job-post-pro.html`): AI-assisted job requisition drafting, formatting, and publishing system.
-5. **Business Analytics System** (`https://www.automationbymeir.com/showcase2.html`): Automated cross-channel revenue and operations KPI reporting suite.
+1. **Chic Stays Luxury Travel Command Center** (`https://www.automationbymeir.com/showcase-chic-stays-command-center.html`): Bespoke internal luxury hospitality platform uniting Client 360° CRM, Claude Sonnet 5.5 concierge agent, strictly Draft-Only 8-mailbox Gmail studio, live 1:1 editable Canva Connect folio generation, PCI-safe hotel guarantee tracking, and read-only Stripe reconciliation.
+2. **FBS ERP & Operations Automation** (`https://www.automationbymeir.com/showcase-fbs-erp-automation.html`): End-to-end ERP synchronization and automated operational workflows removing manual double-entry across departments.
+3. **Dr. Anat Fallon Aesthetic Medicine Platform** (`https://www.automationbymeir.com/showcase-dr-anat-fallon.html`): Bespoke RTL clinical web platform (`https://www.dranatfallon.com/`) featuring an interactive 3-angle Before/After & anatomical CC dosage viewer and 17-treatment catalog.
+4. **Automated Student Onboarding** (`https://www.automationbymeir.com/showcase-power-automate.html`): Power Automate orchestration automating intake forms, document provisioning, permissions, and welcome communications.
+5. **Retail Data Intelligence Platform** (`https://www.automationbymeir.com/showcase-retail-data-platform.html`): Multi-store retail ETL pipeline normalizing POS and inventory data into real-time executive dashboards.
+6. **Job Post Pro** (`https://www.automationbymeir.com/showcase-job-post-pro.html`): AI-assisted job requisition drafting, formatting, and publishing system.
+7. **Business Analytics System** (`https://www.automationbymeir.com/showcase2.html`): Automated cross-channel revenue and operations KPI reporting suite.
 
 ## 6. Public HTTP APIs (Direct Agent & Client Access)
 

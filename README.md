@@ -27,6 +27,7 @@ Led by **Meir Horwitz (מאיר הורביץ)** — Founder & Principal Automati
 
 ## Selected Production Case Studies
 
+- **[Chic Stays — Luxury Travel AI Command Center](https://www.automationbymeir.com/showcase-chic-stays-command-center.html):** Bespoke Client 360° CRM, Claude Sonnet 5.5 concierge agent, strictly Draft-Only 8-mailbox Gmail studio, live 1:1 Canva Connect folio generation, and read-only Stripe reconciliation.
 - **[FBS Fahnen GmbH — Autonomous AI Quotation & ERP Suite](https://www.automationbymeir.com/showcase-fbs-erp-automation.html):** 3-engine AI system parsing German RFQs and PDF purchase orders into validated Easybill ERP quotes and automated follow-ups in under 30 seconds.
 - **[Dr. Anat Fallon — Clinical Web & Conversion Platform](https://www.automationbymeir.com/showcase-dr-anat-fallon.html):** Bespoke RTL luxury aesthetic medicine platform featuring a 3-angle interactive Before/After clinical viewer with anatomical CC dosage breakdowns.
 - **[Microsoft Power Automate Onboarding Engine](https://www.automationbymeir.com/showcase-power-automate.html):** End-to-end SharePoint, Forms, and Outlook approval pipeline cutting onboarding processing time by 80%.

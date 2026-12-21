@@ -4,6 +4,7 @@ import { google } from "googleapis";
 import functions from "firebase-functions";
 import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
+import crypto from "crypto";
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const busboy = require("busboy");
@@ -865,6 +866,236 @@ scheduleRouter.post("/cookie-consent", idempotencyMiddleware, async (req, res) =
   } catch (error) {
     functions.logger.error("Error recording consent", error);
     return res.status(200).json({ success: true, note: "logged_error" });
+  }
+});
+
+// --- Authenticated Internal ABM Platform Alert & Read-Only Sheets Bridge -----
+let cachedBridgeCfg = null;
+let cachedBridgeAt = 0;
+
+async function getInternalPlatformBridgeConfig() {
+  if (cachedBridgeCfg && Date.now() - cachedBridgeAt < 60_000) {
+    return cachedBridgeCfg;
+  }
+  const snap = await db.doc("internal_config/platform_bridge").get();
+  cachedBridgeCfg = snap.exists ? snap.data() : null;
+  cachedBridgeAt = Date.now();
+  return cachedBridgeCfg;
+}
+
+function constantTimeTokenMatch(provided, expected) {
+  if (!provided || !expected || typeof provided !== "string" || typeof expected !== "string") {
+    return false;
+  }
+  const a = Buffer.from(provided.trim(), "utf8");
+  const b = Buffer.from(expected.trim(), "utf8");
+  if (a.length === 0 || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+scheduleRouter.post("/platform-alert", async (req, res) => {
+  try {
+    const cfg = await getInternalPlatformBridgeConfig();
+    const expectedToken = cfg?.bridgeToken || process.env.ABM_PLATFORM_BRIDGE_TOKEN;
+    const providedToken = String(req.headers["x-abm-bridge-token"] || "");
+
+    if (!constantTimeTokenMatch(providedToken, expectedToken)) {
+      return sendApiError(res, req, {
+        status: 401,
+        code: "UNAUTHORIZED_BRIDGE",
+        title: "Unauthorized Platform Alert Request",
+        message: "Missing or invalid X-ABM-Bridge-Token header.",
+      });
+    }
+
+    const {
+      alertId = uuidv4(),
+      project = "Client Platform",
+      projectUrl = "https://www.automationbymeir.com",
+      category = "ai-escalation",
+      subject = "Platform Operational Notification",
+      summary = "",
+      actorEmail = "system",
+      clientId = null,
+      taskId = null,
+      details = {},
+      timestamp = new Date().toISOString(),
+    } = req.body ?? {};
+
+    const safeProject = escapeHtml(String(project));
+    const safeCategory = escapeHtml(String(category).toUpperCase());
+    const safeSubject = escapeHtml(String(subject));
+    const safeSummary = escapeHtml(String(summary)).replace(/\n/g, "<br/>");
+    const safeActor = escapeHtml(String(actorEmail));
+    const safeClient = clientId ? escapeHtml(String(clientId)) : "—";
+    const safeTask = taskId ? escapeHtml(String(taskId)) : "—";
+    const safeTs = escapeHtml(String(timestamp));
+    const safeUrl = /^https:\/\//i.test(String(projectUrl))
+      ? escapeHtml(String(projectUrl))
+      : "https://chicstays-command-center.web.app";
+    const safeDetails = details && Object.keys(details).length > 0
+      ? escapeHtml(JSON.stringify(details, null, 2))
+      : "";
+
+    const contentHtml = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0B192C;">
+        <div style="display: inline-block; background: #0B192C; color: #D4AF37; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;">
+          ${safeProject} &middot; ${safeCategory}
+        </div>
+        <h2 style="margin: 0 0 12px 0; font-size: 20px; color: #0B192C;">${safeSubject}</h2>
+        <div style="background: #FAF8F5; border-left: 4px solid #C5A059; padding: 14px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; color: #1E293B;">
+          ${safeSummary || "Platform alert triggered."}
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 18px;">
+          <tr><td style="padding: 6px 0; color: #64748B; width: 140px;">Triggered By:</td><td style="padding: 6px 0; font-weight: 600;">${safeActor}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748B;">Linked Client:</td><td style="padding: 6px 0; font-family: monospace;">${safeClient}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748B;">Task ID:</td><td style="padding: 6px 0; font-family: monospace;">${safeTask}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748B;">Timestamp (UTC):</td><td style="padding: 6px 0; font-family: monospace;">${safeTs}</td></tr>
+        </table>
+        ${safeDetails ? `<pre style="background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-size:12px;overflow-x:auto;margin-bottom:18px;">${safeDetails}</pre>` : ""}
+        <div style="margin-top: 18px;">
+          <a href="${safeUrl}" target="_blank" style="display: inline-block; background: #0B192C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; padding: 11px 20px; border-radius: 8px;">
+            Open in Command Center &rarr;
+          </a>
+        </div>
+      </div>
+    `;
+
+    const htmlBody = getEmailTemplate(contentHtml);
+    await sendEmail({
+      to: NOTIFICATION_EMAIL,
+      subject: `[${String(project).slice(0, 40)}] ${String(subject).slice(0, 120)}`,
+      htmlBody,
+    });
+
+    await db.collection("platform_alerts").doc(String(alertId)).set({
+      alertId,
+      project,
+      category,
+      subject,
+      summary,
+      actorEmail,
+      clientId,
+      taskId,
+      timestamp,
+      deliveredTo: NOTIFICATION_EMAIL,
+      createdAt: FieldValue.serverTimestamp(),
+    }).catch(() => {});
+
+    return res.status(200).json({
+      success: true,
+      alertId,
+      deliveredTo: NOTIFICATION_EMAIL,
+    });
+  } catch (error) {
+    functions.logger.error("Failed to dispatch platform alert email", error);
+    return sendApiError(res, req, {
+      status: 500,
+      code: "ALERT_DELIVERY_FAILED",
+      title: "Platform Alert Delivery Failed",
+      message: error.message || "Could not dispatch platform alert email.",
+    });
+  }
+});
+
+const CHIC_STAYS_ALLOWED_SHEET_IDS = new Set([
+  "1zVf2GJJGXe2thPfQdkqoFSkdTB_-l_42Yx7JspAepCU",
+  "1j_N_Ox52pZDyVZQ4fpMStks2TcbicVtinspm3takmx0",
+  "1NsWA2Z1HqtOKI0Nwzw-aPqjCeHymLWGP2wbZiTBWig0",
+  "1Y9LYjzvRO-CbHOCaO4hB7A5irrqWYbYnEFRy1GF9nFk",
+]);
+
+scheduleRouter.post("/chicstays-sheets-values", async (req, res) => {
+  try {
+    const cfg = await getInternalPlatformBridgeConfig();
+    const expectedToken = cfg?.bridgeToken || process.env.ABM_PLATFORM_BRIDGE_TOKEN;
+    const providedToken = String(req.headers["x-abm-bridge-token"] || "");
+
+    if (!constantTimeTokenMatch(providedToken, expectedToken)) {
+      return sendApiError(res, req, {
+        status: 401,
+        code: "UNAUTHORIZED_BRIDGE",
+        title: "Unauthorized Sheets Bridge Request",
+        message: "Missing or invalid X-ABM-Bridge-Token header.",
+      });
+    }
+
+    const spreadsheetId = String(req.body?.spreadsheetId || "").trim();
+    const tabName = String(req.body?.tabName || "").trim();
+    if (!CHIC_STAYS_ALLOWED_SHEET_IDS.has(spreadsheetId) || !tabName) {
+      return sendApiError(res, req, {
+        status: 400,
+        code: "INVALID_SHEET_TARGET",
+        title: "Disallowed Spreadsheet ID or Missing Tab",
+        message: "Only the 4 authorized Chic Stays spreadsheets may be queried.",
+      });
+    }
+
+    let accessToken = null;
+
+    // Option A: Default Cloud Functions runtime service account (automationbymeir@appspot.gserviceaccount.com)
+    try {
+      const adcClient = await google.auth.getClient({
+        scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
+      });
+      const adcTok = await adcClient.getAccessToken();
+      accessToken = (typeof adcTok === "string" ? adcTok : adcTok?.token) || null;
+    } catch (adcErr) {
+      functions.logger.warn("ADC Sheets token fallback", adcErr.message);
+    }
+
+    // Option B: Refresh token stored in internal_config/platform_bridge
+    if (!accessToken && cfg?.sheetsRefreshToken && cfg?.sheetsClientId && cfg?.sheetsClientSecret) {
+      const oauth2 = new google.auth.OAuth2(cfg.sheetsClientId, cfg.sheetsClientSecret);
+      oauth2.setCredentials({ refresh_token: cfg.sheetsRefreshToken });
+      const tok = await oauth2.getAccessToken();
+      accessToken = tok?.token || null;
+    }
+
+    // Option C: Direct service account JWT (without Domain-Wide Delegation subject)
+    if (!accessToken && process.env.GOOGLE_SERVICE_ACCOUNT) {
+      const sa = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+      const jwt = new google.auth.JWT({
+        email: sa.client_email,
+        key: sa.private_key,
+        scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
+      });
+      const tok = await jwt.authorize();
+      accessToken = tok?.access_token || null;
+    }
+
+    if (!accessToken) {
+      return sendApiError(res, req, {
+        status: 503,
+        code: "SHEETS_AUTH_UNAVAILABLE",
+        title: "Sheets Bridge Credentials Not Configured",
+        message: "No delegated or refresh token available for Google Sheets read.",
+      });
+    }
+
+    const range = encodeURIComponent(`'${tabName}'!A1:M1500`);
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`;
+    const sheetRes = await fetch(url, {
+      headers: { authorization: `Bearer ${accessToken}` },
+    });
+    if (!sheetRes.ok) {
+      return sendApiError(res, req, {
+        status: sheetRes.status,
+        code: "SHEETS_UPSTREAM_ERROR",
+        title: "Google Sheets API Returned Error",
+        message: `Upstream Google Sheets HTTP ${sheetRes.status}`,
+      });
+    }
+    const data = await sheetRes.json();
+    return res.status(200).json({ values: data.values ?? [] });
+  } catch (error) {
+    functions.logger.error("Failed to read Chic Stays sheet via ABM bridge", error);
+    return sendApiError(res, req, {
+      status: 500,
+      code: "SHEETS_BRIDGE_FAILED",
+      title: "Sheets Bridge Error",
+      message: error.message || "Failed to read Google Sheet.",
+    });
   }
 });
 

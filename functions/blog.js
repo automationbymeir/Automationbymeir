@@ -116,6 +116,7 @@ const SITEMAP_BILINGUAL_PAIRS = [
   ["/blog", "/he/blog", "0.85"],
   ["/about-me.html", "/he/about-me.html", "0.8"],
   ["/why-automation.html", "/he/why-automation.html", "0.8"],
+  ["/showcase-chic-stays-command-center.html", "/he/showcase-chic-stays-command-center.html", "0.85"],
   ["/showcase-fbs-erp-automation.html", "/he/showcase-fbs-erp-automation.html", "0.8"],
   ["/showcase-dr-anat-fallon.html", "/he/showcase-dr-anat-fallon.html", "0.8"],
   ["/showcase-power-automate.html", "/he/showcase-power-automate.html", "0.75"],

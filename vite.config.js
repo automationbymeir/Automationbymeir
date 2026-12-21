@@ -31,6 +31,8 @@ export default defineConfig({
         hebrewLegacy: resolve(__dirname, 'public/index-he.html'),
         showcases: resolve(__dirname, 'public/showcases.html'),
         showcasesHe: resolve(__dirname, 'public/he/showcases.html'),
+        showcaseChicStays: resolve(__dirname, 'public/showcase-chic-stays-command-center.html'),
+        showcaseChicStaysHe: resolve(__dirname, 'public/he/showcase-chic-stays-command-center.html'),
         showcaseDrFallon: resolve(__dirname, 'public/showcase-dr-anat-fallon.html'),
         showcaseDrFallonHe: resolve(__dirname, 'public/he/showcase-dr-anat-fallon.html'),
         plans: resolve(__dirname, 'public/plans.html'),

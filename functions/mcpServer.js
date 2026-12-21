@@ -96,6 +96,14 @@ const PACKAGES = [
 
 const CASE_STUDIES = [
   {
+    slug: "chic-stays-command-center",
+    title: "Chic Stays — Luxury Travel AI Command Center",
+    category: "AI Command Center · Luxury Hospitality (US)",
+    summary:
+      "Bespoke Client 360° CRM, Claude Sonnet 5.5 concierge agent, strictly Draft-Only 8-mailbox Gmail studio, live 1:1 editable Canva folio builder, PCI-safe booking & Stripe reconciliation, and partner financial visibility controls.",
+    url: `${SITE}/showcase-chic-stays-command-center.html`,
+  },
+  {
     slug: "dr-anat-fallon-clinic-platform",
     title: "Dr. Anat Fallon — Clinical Web & Conversion Platform",
     category: "Custom Web Platform · Healthcare",
