@@ -54,6 +54,10 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 - [Agentic Resource Discovery Catalog](https://www.automationbymeir.com/.well-known/ard.json): ARD manifest cataloging ABM MCP server, REST v1 API, WebMCP browser tools, and docs.
 - [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/v1/schedule/slots`), booking (`POST /api/v1/schedule/book`), project brief submission (`POST /api/v1/schedule/brief`), and MCP (`POST /api/v1/mcp`).
 - [GitHub Organization](https://github.com/automationbymeir): Official GitHub profile for Automation by Meir.
+- [Official LinkedIn Company Page](https://www.linkedin.com/company/automationbymeir/): Official LinkedIn presence for ABM — Automation by Meir.
+- [Official MCP Registry Entry](https://registry.modelcontextprotocol.io/v0/servers?search=automationbymeir): Verified Model Context Protocol Registry listing (`com.automationbymeir.www/abm-mcp-server`).
+- [Trustpilot Business Profile](https://www.trustpilot.com/review/www.automationbymeir.com): Public client reviews for ABM — Automation by Meir.
+- [Dun & Bradstreet Israel (DunsGuide)](https://www.dunsguide.co.il/Cf2aeef945209c1784da63d936797c8a5_%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%94%D7%99%D7%99%D7%98%D7%A7_%D7%95%D7%9E%D7%99%D7%97%D7%A9%D7%95%D7%91/%D7%9E%D7%90%D7%99%D7%A8_%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%95%D7%AA/): Official Israeli business directory record (`מאיר אוטומציות`).
 - [XML Sitemap](https://www.automationbymeir.com/sitemap.xml): Canonical index of all public pages in English and Hebrew.
 
 ## Optional
