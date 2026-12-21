@@ -400,13 +400,13 @@
     </div>
   </section>
 
-  <!-- ── סיור אינטראקטיבי ב-6 מסכי המערכת ── -->
+  <!-- ── סיור אינטראקטיבי ב-5 מסכי המערכת ── -->
   <section class="sc-section">
     <div class="sc-page">
       <p class="sc-label">הדגמת מערכת אינטראקטיבית</p>
-      <h2>סיור חי בכל 6 מרחבי העבודה של ה-Command Center</h2>
+      <h2>סיור חי ב-5 מרחבי העבודה התפעוליים של ה-Command Center</h2>
       <p class="sc-intro">
-        לחצו על הלשוניות למטה כדי לדפדף בין מסכי המערכת האמיתיים (או לחצו על המסך להגדלה ברזולוציה מלאה). מאחר שהמערכת הפעילה היא פנים-ארגונית ומוגנת בחשבונות הצוות של Chic Stays, כלל המסכים כאן מוצגים מתוך <strong>סביבת הדגמה סינתטית ב-100%</strong> ללא אף פרט של לקוחות אמיתיים.
+        לחצו על הלשוניות למטה כדי לדפדף בין מסכי התפעול של המערכת (או לחצו על המסך להגדלה ברזולוציה מלאה). מאחר שהמערכת הפעילה היא פנים-ארגונית ומוגנת בחשבונות הצוות של Chic Stays, כלל המסכים כאן מוצגים מתוך <strong>סביבת הדגמה סינתטית ב-100%</strong> ללא אף פרט של לקוחות אמיתיים — ומסך הפיננסים וה-Stripe לנעילת שותפים מתואר בטקסט בלבד בהמשך הדף (ללא צילום מסך).
       </p>
 
       <div class="cs-explorer" id="cs-explorer">
@@ -416,7 +416,6 @@
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="2">3. איחוד חדרים ומעקב PCI</button>
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="3">4. סוכן Claude 5.5 וטיוטות Gmail</button>
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="4">5. מטריצת נסיעות שנתית</button>
-          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="5">6. אנליטיקס שותפים ו-Stripe</button>
         </div>
 
         <div class="cs-browser-bar">
@@ -542,14 +541,24 @@
         <figure class="sc-shot-card">
           <div class="sc-shot-bar">
             <span class="sc-shot-dots"><i></i><i></i><i></i></span>
-            <span>Partner Insights — Stripe Retainers vs. Booked Volume</span>
+            <span>Clients &amp; Calendar — 12-Month Trip &amp; Celebration Matrix</span>
           </div>
-          <img src="/logos/chicstays_shot_spend_briefing.jpg" alt="מסך אנליטיקס לשותפים המפריד בין דמי שירות ב-Stripe לבין היקף הזמנות מלונות ויאכטות" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_spend_briefing.jpg">
+          <img src="/logos/chicstays_shot_calendar_matrix.jpg" alt="מטריצת נסיעות ואירועים שנתית המאחדת שהיות במלונות, יאכטות וימי הולדת של לקוחות" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_calendar_matrix.jpg">
           <figcaption class="sc-shot-caption">
-            <strong>אנליטיקס לשותפים בלבד וסנכרון Stripe בקריאה בלבד</strong>
-            מתאים אוטומטית תשלומי ריטיינר מ-Stripe (כולל המרת מטבעות) ושומר על הפרדה מלאה בין הכנסות שירות להיקף ההזמנות אצל ספקים.
+            <strong>מטריצת נסיעות ואירועים שנתית אינטראקטיבית (2026–2027)</strong>
+            לוח שנה ויזואלי של 12 חודשים המאחד שהיות במלונות, הפלגות ומסוקים פרטיים, והתראות 21 יום מראש לימי הולדת וימי נישואין.
           </figcaption>
         </figure>
+      </div>
+
+      <div style="margin-top:22px;padding:22px 26px;border-radius:16px;background:rgba(19,21,27,0.92);border:1px solid rgba(114,255,163,0.22);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(114,255,163,0.1);color:#72FFA3;border:1px solid rgba(114,255,163,0.28);">🔒 מודול פיננסי לשותפים בלבד · מתואר בטקסט ללא צילום מסך</span>
+        </div>
+        <h3 style="margin:4px 0 0;font-size:1.08rem;color:#F3F5F8;">בקרה פיננסית לשותפים המנהלים וסנכרון ריטיינרים מ-Stripe (תיאור ארכיטקטוני)</h3>
+        <p style="margin:0;color:#B6BFCE;font-size:0.93rem;line-height:1.7;">
+          בנוסף למסכי התפעול המוצגים למעלה, המערכת כוללת מודול פיננסי ייעודי המחובר ל-Stripe באמצעות מפתח הרשאה מוגבל לקריאה בלבד (<code>rk_live_</code>). המודול מתאים אוטומטית תשלומי ריטיינר במטבעות שונים לתיקי הלקוחות תוך הפרדה חשבונאית מלאה בין דמי השירות של הסוכנות לבין היקף ההזמנות אצל מלונות, חברות תעופה ויאכטות — ונועל את כלל הנתונים הפיננסיים וטבלאות ההכנסות לעיני השותפים המנהלים בלבד (בממשק, ב-API ובכלי ה-AI). כדי למנוע כל אי-הבנה סביב מספרים כספיים, בחרנו לתאר מודול זה בטקסט בלבד ללא צילום מסך.
+        </p>
       </div>
     </div>
   </section>
@@ -640,12 +649,6 @@
           img: "/logos/chicstays_shot_calendar_matrix.jpg",
           title: "5. מטריצת נסיעות ואירועים שנתית אינטראקטיבית (2026–2027)",
           desc: "לוח שנה ויזואלי של 12 חודשים המאחד שהיות במלונות, הפלגות ומסוקים פרטיים, והתראות 21 יום מראש לימי הולדת וימי נישואין של לקוחות."
-        },
-        {
-          url: "chicstays-command-center / #insights/partner-revenue-split",
-          img: "/logos/chicstays_shot_spend_briefing.jpg",
-          title: "6. אנליטיקס לשותפים בלבד וסנכרון ריטיינרים מ-Stripe בקריאה בלבד",
-          desc: "מוצג בלעדית לשני השותפים המנהלים: מסנכרן אוטומטית עמלות שירות מ-Stripe עם המרת מטבעות ושומר על הפרדה מלאה מהיקף ההזמנות אצל בתי המלון והספקים."
         }
       ];
 

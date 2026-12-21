@@ -400,9 +400,9 @@
   <section class="sc-section">
     <div class="sc-page">
       <p class="sc-label">Interactive Product Walkthrough</p>
-      <h2>Explore all 6 workspaces of the Command Center</h2>
+      <h2>Explore 5 operational workspaces of the Command Center</h2>
       <p class="sc-intro">
-        Click through the six live operational views below (or click any screen to zoom full-size). Because the production platform is private to Chic Stays’ internal Google Workspace, every screen below is rendered from an isolated <strong>100% synthetic demonstration dataset</strong> containing zero real client PII.
+        Click through five core operational views below (or click any screen to zoom full-size). Because the production platform is private to Chic Stays’ internal Google Workspace, every screen below is rendered from an isolated <strong>100% synthetic demonstration dataset</strong> containing zero real client PII — and the Managing-Partner financial &amp; Stripe analytics workspace is described in text only below rather than shown visually.
       </p>
 
       <div class="cs-explorer" id="cs-explorer">
@@ -412,7 +412,6 @@
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="2">3. Multi-Room &amp; PCI Tracker</button>
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="3">4. Claude 5.5 &amp; Draft-Only Mail</button>
           <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="4">5. Annual Trip Matrix</button>
-          <button type="button" role="tab" class="cs-tab-btn" aria-selected="false" data-idx="5">6. Partner Spend &amp; Stripe Split</button>
         </div>
 
         <div class="cs-browser-bar">
@@ -538,14 +537,24 @@
         <figure class="sc-shot-card">
           <div class="sc-shot-bar">
             <span class="sc-shot-dots"><i></i><i></i><i></i></span>
-            <span>Partner Insights — Stripe Retainers vs. Booked Volume</span>
+            <span>Clients &amp; Calendar — 12-Month Trip &amp; Celebration Matrix</span>
           </div>
-          <img src="/logos/chicstays_shot_spend_briefing.jpg" alt="Managing Partner revenue split separating Stripe service fees from booked hotel and charter volume" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_spend_briefing.jpg">
+          <img src="/logos/chicstays_shot_calendar_matrix.jpg" alt="Annual trip and celebration matrix combining grouped hotel stays, charters, and client birthdays/anniversaries" width="1440" height="900" loading="lazy" data-zoom-src="/logos/chicstays_shot_calendar_matrix.jpg">
           <figcaption class="sc-shot-caption">
-            <strong>Managing-Partner Spend Split &amp; Read-Only Stripe Sync</strong>
-            Matches settled multi-currency Stripe planning retainers automatically while keeping flat service fees strictly separate from supplier hotel &amp; charter spend.
+            <strong>Interactive 2026–2027 Annual Trip &amp; Celebration Matrix</strong>
+            12-month visual schedule combining grouped hotel stays, private yacht &amp; helicopter charters, and 21-day client birthday and anniversary alerts.
           </figcaption>
         </figure>
+      </div>
+
+      <div style="margin-top:22px;padding:22px 26px;border-radius:16px;background:rgba(19,21,27,0.92);border:1px solid rgba(114,255,163,0.22);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.74rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(114,255,163,0.1);color:#72FFA3;border:1px solid rgba(114,255,163,0.28);">🔒 Partner-Only Financial Workspace · Screenshot Omitted by Design</span>
+        </div>
+        <h3 style="margin:4px 0 0;font-size:1.08rem;color:#F3F5F8;">Managing-Partner Financial Analytics &amp; Read-Only Stripe Retainer Sync (Written Overview)</h3>
+        <p style="margin:0;color:#B6BFCE;font-size:0.93rem;line-height:1.65;">
+          In addition to the operational workspaces shown above, the Command Center includes a dedicated partner financial module that connects to Stripe via a strictly read-only restricted key (<code>rk_live_</code>). It automatically reconciles settled multi-currency planning retainers against client profiles while keeping flat agency service fees strictly separated from supplier hotel, aviation, and yacht volume — and locks all revenue KPIs, service-fee columns, and spend leaderboards exclusively to Managing Partners across the UI, backend APIs, and Claude AI tools. To prevent any ambiguity around financial figures, this workspace is intentionally described here in text rather than depicted in screenshots.
+        </p>
       </div>
     </div>
   </section>
@@ -636,12 +645,6 @@
           img: "/logos/chicstays_shot_calendar_matrix.jpg",
           title: "5. Interactive 2026–2027 Annual Trip & Celebration Matrix",
           desc: "12-month visual schedule combining grouped hotel stays, private yacht/helicopter charters, and 21-day client birthday & wedding anniversary alerts (both on-trip and off-trip)."
-        },
-        {
-          url: "chicstays-command-center / #insights/partner-revenue-split",
-          img: "/logos/chicstays_shot_spend_briefing.jpg",
-          title: "6. Partner-Only Spend Analytics & Read-Only Stripe Retainer Sync",
-          desc: "Restricted strictly to Managing Partners: syncs settled multi-currency Stripe planning retainers read-only while keeping flat service fees separate from hotel and aviation/yacht booking volume."
         }
       ];
 
