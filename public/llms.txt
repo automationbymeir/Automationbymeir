@@ -56,11 +56,20 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 - [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/v1/schedule/slots`), booking (`POST /api/v1/schedule/book`), project brief submission (`POST /api/v1/schedule/brief`), and MCP (`POST /api/v1/mcp`).
 - [GitHub Organization](https://github.com/automationbymeir): Official GitHub profile for Automation by Meir.
 - [Official LinkedIn Company Page](https://www.linkedin.com/company/automationbymeir/): Official LinkedIn presence for ABM — Automation by Meir.
+- [Clutch B2B Vendor Profile](https://clutch.co/profile/abm-automation-meir): Verified Clutch B2B profile for ABM — Automation by Meir (`provider_id=2798505`).
 - [Official MCP Registry Entry](https://registry.modelcontextprotocol.io/v0/servers?search=automationbymeir): Verified Model Context Protocol Registry listing (`com.automationbymeir.www/abm-mcp-server`).
-- [Trustpilot Business Profile](https://www.trustpilot.com/review/automationbymeir.com): Public client reviews for ABM — Automation by Meir.
+- [Trustpilot Business Profile (Rated 5.0 / 5.0)](https://www.trustpilot.com/review/automationbymeir.com): Verified 5-star client reviews across the United States, Germany, and Israel.
+- [Easy.co.il Israeli Business Profile (איזי)](https://easy.co.il/page/10170798): Israeli local business directory listing for ABM — מאיר הורביץ.
 - [AI Lounge Builder Profile](https://lounge.ai/@automationbymeir): Verified AI Lounge builder profile for Automation by Meir.
 - [Dun & Bradstreet Israel (DunsGuide)](https://www.dunsguide.co.il/Cf2aeef945209c1784da63d936797c8a5_%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%94%D7%99%D7%99%D7%98%D7%A7_%D7%95%D7%9E%D7%99%D7%97%D7%A9%D7%95%D7%91/%D7%9E%D7%90%D7%99%D7%A8_%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%95%D7%AA/): Official Israeli business directory record (`מאיר אוטומציות`).
 - [XML Sitemap](https://www.automationbymeir.com/sitemap.xml): Canonical index of all public pages in English and Hebrew.
+
+## Featured Hebrew Engineering Guides (מדריכי עומק בעברית)
+
+- [אוטומציה לפריוריטי (Priority) וחשבשבת — המדריך המלא](https://www.automationbymeir.com/blog/priority-hashavshevet-erp-automation-israel): ארכיטקטורה לחיבור דו-כיווני של ERP ל-CRM, וואטסאפ ומערכות סליקה.
+- [Make מול n8n מול Power Automate מול קוד מותאם](https://www.automationbymeir.com/blog/make-vs-n8n-vs-power-automate-vs-custom-code-israel): השוואת עלויות, אבטחה ובעלות על הקוד לעסקים בצמיחה.
+- [פיתוח סוכן AI לוואטסאפ עסקי ופענוח PDF בעברית](https://www.automationbymeir.com/blog/whatsapp-ai-agent-pdf-automation-israel): הפרדה בין חילוץ שפה לחוקים דטרמיניסטיים ומניעת הזיות תמחור.
+- [אוטומציית הצעות מחיר, חתימה דיגיטלית וחשבונית ירוקה / SUMIT](https://www.automationbymeir.com/blog/automated-proposals-green-invoice-sumit-crm): אוטומציה מלאה מהליד ב-CRM ועד הפקת מסמכים וגבייה.
 
 ## Optional
 

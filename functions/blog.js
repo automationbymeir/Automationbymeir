@@ -7,6 +7,7 @@ import functions from "firebase-functions";
 import { getApps, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { sendAgentFriendly404 } from "./notFound.js";
+import { HEBREW_CORNERSTONE_POSTS } from "./hebrewCornerstonePosts.js";
 
 const OPINLY_API = "https://sdk.opinly.ai/v1";
 const SITE = "https://www.automationbymeir.com";
@@ -74,7 +75,15 @@ async function fetchAllPosts(storeOnly = false) {
         all.push(p);
       }
     }
-    if (storeOnly) return all;
+    for (const p of HEBREW_CORNERSTONE_POSTS) {
+      if (p && p.slug && !seen.has(p.slug)) {
+        seen.add(p.slug);
+        all.push(p);
+      }
+    }
+    if (storeOnly) {
+      return all.sort((a, b) => (Date.parse(b.firstPublishedAt || 0) || 0) - (Date.parse(a.firstPublishedAt || 0) || 0));
+    }
 
     let cursor = null;
     for (let pageIdx = 0; pageIdx < 20; pageIdx += 1) {
@@ -99,7 +108,7 @@ async function fetchAllPosts(storeOnly = false) {
       seen.add(`__cursor:${next}`);
       cursor = next;
     }
-    return all;
+    return all.sort((a, b) => (Date.parse(b.firstPublishedAt || 0) || 0) - (Date.parse(a.firstPublishedAt || 0) || 0));
   });
 }
 
@@ -130,9 +139,9 @@ const SITEMAP_SINGLE_URLS = [
   ["/docs", "0.65"],
   ["/mcp", "0.6"],
   ["/sdk", "0.6"],
-  ["/privacy-policy.html", "0.3"],
-  ["/terms.html", "0.3"],
 ];
+
+const STATIC_LASTMOD = "2026-12-22";
 
 function isoDateOnly(raw) {
   if (!raw) return new Date().toISOString().slice(0, 10);
@@ -146,7 +155,7 @@ function isoDateOnly(raw) {
 
 async function renderSitemap() {
   const posts = await fetchAllPosts().catch(() => []);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = STATIC_LASTMOD;
   const urls = [];
 
   for (const [enPath, hePath, priority] of SITEMAP_BILINGUAL_PAIRS) {
@@ -576,11 +585,11 @@ function pageShell({
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
 ${hreflangTags}
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
-  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logos/favicon-96x96.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logos/favicon-48x48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="ard" href="${SITE}/.well-known/ard.json" type="application/json">
   <link rel="describedby" href="${SITE}/llms.txt" type="text/plain">
@@ -1015,14 +1024,15 @@ async function renderIndex({ he, pageNum = 1, storeOnly = false }) {
 }
 
 async function renderPost(slug, storeOnly = false) {
+  const builtin = HEBREW_CORNERSTONE_POSTS.find((p) => p.slug === slug) || null;
   const post = await cached(`post${storeOnly ? ":store" : ""}:${slug}`, CACHE_TTL_MS, () =>
     storePost(slug, storeOnly ? "blogPostsStaging" : "blogPosts")
       .catch((e) => {
         console.error("firestore post read failed, falling back", e.message);
         return null;
       })
-      .then((r) => r || (storeOnly ? null : opinlyFetch(`/content/post?slug=${encodeURIComponent(slug)}`)))
-      .catch((e) => ({ __error: e.message }))
+      .then((r) => r || builtin || (storeOnly ? null : opinlyFetch(`/content/post?slug=${encodeURIComponent(slug)}`)))
+      .catch((e) => builtin || ({ __error: e.message }))
   );
   if (!post || post.__nokey || post.__error || !post.slug) return null;
 
