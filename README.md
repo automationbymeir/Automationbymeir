@@ -52,4 +52,4 @@ ABM exposes first-class agent-ready endpoints for discovering availability, book
 - **Book a Free 30-Minute Discovery Call:** https://www.automationbymeir.com/#contact
 - **Email:** [service@automationbymeir.com](mailto:service@automationbymeir.com)
 - **WhatsApp:** https://wa.me/972544639636
-- **LinkedIn:** [Meir Horwitz](https://www.linkedin.com/in/meir-horwitz-81972189/)
+- **LinkedIn:** [Meir Horwitz](https://www.linkedin.com/in/meir-horwitz/)

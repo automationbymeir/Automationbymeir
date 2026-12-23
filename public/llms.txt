@@ -56,6 +56,7 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 - [OpenAPI 3.1 Specification](https://www.automationbymeir.com/openapi.json): Machine-readable schema for consultation slot lookup (`GET /api/v1/schedule/slots`), booking (`POST /api/v1/schedule/book`), project brief submission (`POST /api/v1/schedule/brief`), and MCP (`POST /api/v1/mcp`).
 - [GitHub Organization](https://github.com/automationbymeir): Official GitHub profile for Automation by Meir.
 - [Official LinkedIn Company Page](https://www.linkedin.com/company/automationbymeir/): Official LinkedIn presence for ABM — Automation by Meir.
+- [Founder LinkedIn Profile (Meir Horwitz)](https://www.linkedin.com/in/meir-horwitz/): Official LinkedIn profile of Founder & Principal AI Architect Meir Horwitz.
 - [Clutch B2B Vendor Profile](https://clutch.co/profile/abm-automation-meir): Verified Clutch B2B profile for ABM — Automation by Meir (`provider_id=2798505`).
 - [Official MCP Registry Entry](https://registry.modelcontextprotocol.io/v0/servers?search=automationbymeir): Verified Model Context Protocol Registry listing (`com.automationbymeir.www/abm-mcp-server`).
 - [Trustpilot Business Profile (Rated 5.0 / 5.0)](https://www.trustpilot.com/review/automationbymeir.com): Verified 5-star client reviews across the United States, Germany, and Israel.

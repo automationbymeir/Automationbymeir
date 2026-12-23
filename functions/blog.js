@@ -1123,7 +1123,7 @@ async function renderPost(slug, storeOnly = false) {
         "name": authorName,
         "url": `${SITE}${aboutHref}`,
         "sameAs": [
-          "https://www.linkedin.com/in/meir-horwitz-81972189/",
+          "https://www.linkedin.com/in/meir-horwitz/",
           "https://github.com/automationbymeir",
         ],
       },
