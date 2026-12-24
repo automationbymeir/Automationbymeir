@@ -2,6 +2,39 @@
   "entries": [
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:automationbymeir.com:a2a:abm-agent",
+      "displayName": "ABM — Automation by Meir A2A Agent (v0.3.0)",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://www.automationbymeir.com/.well-known/agent-card.json",
+      "description": "Public Agent2Agent (A2A v0.3.0) JSON-RPC 2.0 agent at https://www.automationbymeir.com/api/v1/a2a exposing fixed-price AI & automation packages, verified production case studies, and real-time Google Calendar consultation slots.",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-24T10:15:00Z",
+      "tags": [
+        "a2a",
+        "agent2agent",
+        "json-rpc",
+        "automation",
+        "ai-agents",
+        "scheduling",
+        "pricing"
+      ],
+      "capabilities": [
+        "pricing-and-services",
+        "production-case-studies",
+        "consultation-scheduling"
+      ],
+      "representativeQueries": [
+        "What fixed-price AI and workflow automation packages does ABM offer?",
+        "Show verified production AI and ERP automation case studies built by ABM.",
+        "What open 30-minute consultation slots are available with Meir Horwitz this week?"
+      ],
+      "trustManifest": {
+        "identity": "https://www.automationbymeir.com",
+        "identityType": "https"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:automationbymeir.com:mcp:abm-mcp-server",
       "displayName": "Automation by Meir MCP Server",
       "type": "application/mcp-server-card+json",

@@ -33,6 +33,7 @@ import {
   CURRENT_API_VERSION,
 } from "./apiHelpers.js";
 import { createMcpRouter, MCP_SERVER_CARD } from "./mcpServer.js";
+import { createA2aRouter, A2A_AGENT_CARD } from "./a2aServer.js";
 import { MCP_DOCS_HTML, MCP_DOCS_MARKDOWN } from "./mcpPage.js";
 
 const runtimeConfig = functions.config() ?? {};
@@ -614,13 +615,20 @@ app.use((req, res, next) => {
 });
 
 // Mount MCP Streamable HTTP server at /api/v1/mcp, /api/mcp, and POST/DELETE /mcp
-const mcpHandler = createMcpRouter({
+const sharedAgentActions = {
   timezone: TIMEZONE,
   listSlots: listSlotsAction,
   bookSlot: bookSlotAction,
   submitBrief: submitBriefAction,
   sendChecklist: sendChecklistAction,
-});
+};
+
+const mcpHandler = createMcpRouter(sharedAgentActions);
+const a2aHandler = createA2aRouter(sharedAgentActions);
+
+app.all("/api/v1/a2a", a2aHandler);
+app.all("/api/a2a", a2aHandler);
+app.all("/a2a", a2aHandler);
 
 app.all("/api/v1/mcp", mcpHandler);
 app.all("/api/mcp", mcpHandler);
@@ -661,6 +669,8 @@ const apiIndexPayload = {
   openapiUrl: "https://www.automationbymeir.com/openapi.json",
   mcpServerUrl: "https://www.automationbymeir.com/api/v1/mcp",
   mcpServerCardUrl: "https://www.automationbymeir.com/.well-known/mcp/server-card.json",
+  a2aEndpointUrl: "https://www.automationbymeir.com/api/v1/a2a",
+  a2aAgentCardUrl: "https://www.automationbymeir.com/.well-known/agent-card.json",
   deprecationPolicyUrl: "https://www.automationbymeir.com/docs#versioning",
   endpoints: {
     listSlots: "GET https://www.automationbymeir.com/api/v1/schedule/slots",
@@ -668,6 +678,7 @@ const apiIndexPayload = {
     submitBrief: "POST https://www.automationbymeir.com/api/v1/schedule/brief",
     requestChecklist: "POST https://www.automationbymeir.com/api/v1/schedule/checklist",
     mcpStreamableHttp: "POST https://www.automationbymeir.com/api/v1/mcp",
+    a2aJsonRpc: "POST https://www.automationbymeir.com/api/v1/a2a",
   },
 };
 
@@ -1135,3 +1146,4 @@ export const schedule = functions
 export { blog, blogTest } from "./blog.js";
 export { notFound } from "./notFound.js";
 export { MCP_SERVER_CARD };
+export { A2A_AGENT_CARD };

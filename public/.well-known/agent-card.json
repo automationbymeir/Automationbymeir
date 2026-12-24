@@ -1,0 +1,108 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "ABM — Automation by Meir",
+  "description": "Custom B2B AI agents, two-way ERP & CRM API integrations, and production workflow automation with locked fixed upfront pricing, 100% source-code ownership, and direct execution by Principal Architect Meir Horwitz.",
+  "url": "https://www.automationbymeir.com/api/v1/a2a",
+  "preferredTransport": "JSONRPC",
+  "iconUrl": "https://www.automationbymeir.com/logos/apple-touch-icon.png",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "ABM — Automation by Meir",
+    "url": "https://www.automationbymeir.com"
+  },
+  "documentationUrl": "https://www.automationbymeir.com/docs",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json",
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json",
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "pricing-and-services",
+      "name": "Fixed-Price AI & Automation Packages",
+      "description": "Inspect ABM's transparent fixed-price AI & workflow automation packages (Basic US$300, Standard US$900, Premium US$1,500), custom ERP/CRM architecture services, delivery timelines, and 100% source-code ownership terms.",
+      "tags": [
+        "pricing",
+        "automation",
+        "ai-agents",
+        "erp",
+        "crm"
+      ],
+      "examples": [
+        "What fixed-price AI and workflow automation packages does ABM offer?",
+        "Compare ABM Basic, Standard, and Premium automation packages and delivery timelines."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ]
+    },
+    {
+      "id": "production-case-studies",
+      "name": "Verified Production AI & ERP Case Studies",
+      "description": "Browse verified B2B production deployments by Automation by Meir across ERP operations, AI command centers, Power Automate, healthcare platforms, and automated BI pipelines.",
+      "tags": [
+        "case-studies",
+        "showcases",
+        "erp",
+        "ai-command-center",
+        "portals"
+      ],
+      "examples": [
+        "Show verified production AI and ERP automation case studies built by ABM.",
+        "What ERP and CRM integration showcases has Meir Horwitz delivered?"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ]
+    },
+    {
+      "id": "consultation-scheduling",
+      "name": "Live Consultation Slot Lookup & Booking",
+      "description": "Query real-time open 30-minute Google Meet consultation slots for the next 7 days with Principal AI Architect Meir Horwitz, or book a consultation when name, email, ISO 8601 dateTime, and details are supplied.",
+      "tags": [
+        "scheduling",
+        "consultation",
+        "calendar",
+        "google-meet"
+      ],
+      "examples": [
+        "What open 30-minute consultation slots are available with Meir Horwitz this week?",
+        "List available consultation times in Asia/Jerusalem timezone."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text"
+      ]
+    }
+  ]
+}

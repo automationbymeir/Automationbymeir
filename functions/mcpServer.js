@@ -36,7 +36,7 @@ export const MCP_SERVER_CARD = {
   ],
 };
 
-const PACKAGES = [
+export const PACKAGES = [
   {
     id: "basic",
     name: "Basic · QuickWin",
@@ -94,7 +94,7 @@ const PACKAGES = [
   },
 ];
 
-const CASE_STUDIES = [
+export const CASE_STUDIES = [
   {
     slug: "chic-stays-command-center",
     title: "Chic Stays — Luxury Travel AI Command Center",

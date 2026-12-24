@@ -49,6 +49,7 @@ ABM works directly with founders, COOs, and operations leaders worldwide (servin
 - [Automation by Meir API Documentation](https://www.automationbymeir.com/docs): Official developer guide for ABM REST API v1 (`/api/v1`), authentication, `Idempotency-Key` safe retries, RFC 9457 typed JSON error responses, and 180-day Sunset/Deprecation policy.
 - [Automation by Meir API Docs (Markdown)](https://www.automationbymeir.com/docs.md): Token-efficient Markdown edition of the ABM API documentation.
 - [Automation by Meir MCP Server](https://www.automationbymeir.com/mcp): Streamable HTTP Model Context Protocol server (`https://www.automationbymeir.com/api/v1/mcp`) and client setup guide for Claude, ChatGPT, and Cursor.
+- [Automation by Meir A2A Agent (v0.3.0)](https://www.automationbymeir.com/.well-known/agent-card.json): Public Agent2Agent (A2A) v0.3.0 AgentCard and live JSON-RPC 2.0 endpoint (`https://www.automationbymeir.com/api/v1/a2a`) for pricing, verified case studies, and live consultation slot lookup.
 - [MCP Server Card (SEP-2127)](https://www.automationbymeir.com/.well-known/mcp/server-card.json): Machine-readable MCP Server Card manifest.
 - [Automation by Meir SDK & CLI](https://www.automationbymeir.com/sdk): TypeScript/JavaScript SDK, Python client, OpenAPI code generation, and CLI commands.
 - [Full AI Context Reference (llms-full.txt)](https://www.automationbymeir.com/llms-full.txt): Complete single-file Markdown documentation of ABM services, pricing tiers, case studies, and live API endpoints.
