@@ -136,7 +136,9 @@ if (videoDialog && videoEl) {
   videoOpenBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       videoDialog.showModal();
-      videoEl.play().catch(() => {});
+      requestAnimationFrame(() => {
+        setTimeout(() => { videoEl.play().catch(() => {}); }, 0);
+      });
     });
   });
 
@@ -181,6 +183,7 @@ if (worksTrack && prevWorkBtn && nextWorkBtn) {
 const capCards = document.querySelectorAll('.cap-card');
 capCards.forEach((card) => {
   const activate = () => {
+    if (card.classList.contains('is-active')) return;
     capCards.forEach((c) => c.classList.remove('is-active'));
     card.classList.add('is-active');
   };
@@ -493,25 +496,34 @@ if (cookieBar && !localStorage.getItem(CONSENT_KEY)) {
     document.body.classList.add('has-cookie-bar');
   }, 900);
   document.getElementById('abm-cookie-accept')?.addEventListener('click', () => {
-    localStorage.setItem(CONSENT_KEY, 'true');
     cookieBar.hidden = true;
     document.body.classList.remove('has-cookie-bar');
-    if (window.abmLoadAnalytics) window.abmLoadAnalytics();
-    requestSchedule('/cookie-consent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userAgent: navigator.userAgent,
-        timestamp: new Date().toISOString(),
-        consentType: 'all',
-        url: window.location.href,
-      }),
-    }).catch(() => {});
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        try { localStorage.setItem(CONSENT_KEY, 'true'); } catch {}
+        if (window.abmLoadAnalytics) window.abmLoadAnalytics();
+        requestSchedule('/cookie-consent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userAgent: navigator.userAgent,
+            timestamp: new Date().toISOString(),
+            consentType: 'all',
+            url: window.location.href,
+          }),
+        }).catch(() => {});
+      }, 0);
+    });
   });
   document.getElementById('abm-cookie-decline')?.addEventListener('click', () => {
-    localStorage.setItem(CONSENT_KEY, 'false');
     cookieBar.hidden = true;
     document.body.classList.remove('has-cookie-bar');
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        try { localStorage.setItem(CONSENT_KEY, 'false'); } catch {}
+        if (window.abmDenyConsent) window.abmDenyConsent();
+      }, 0);
+    });
   });
 }
 
@@ -543,19 +555,25 @@ if (!document.querySelector('.abm-whatsapp-fab')) {
   document.body.appendChild(fab);
 }
 
-// ── 9. Subtle Signature Three.js Isometric Grid in Hero (Deferred past LCP for Core Web Vitals) ──
+// ── 9. Subtle Signature Three.js Isometric Grid in Hero (Deferred past LCP & yields on user interaction for <200ms INP) ──
 const heroCanvasContainer = document.getElementById('hero-canvas-container');
 const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const scheduleIdle = window.requestIdleCallback
-  ? (cb) => window.requestIdleCallback(cb, { timeout: 1400 })
-  : (cb) => setTimeout(cb, 260);
+const scheduleAfterLoadIdle = (cb) => {
+  const run = () => {
+    if (window.requestIdleCallback) window.requestIdleCallback(cb, { timeout: 2400 });
+    else setTimeout(cb, 500);
+  };
+  if (document.readyState === 'complete') setTimeout(run, 350);
+  else window.addEventListener('load', () => setTimeout(run, 350), { once: true });
+};
 
 if (heroCanvasContainer && !prefersReducedMotion) {
-  scheduleIdle(() => {
+  scheduleAfterLoadIdle(() => {
     import('three').then(async (THREE) => {
     const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
     const w = heroCanvasContainer.clientWidth || window.innerWidth;
     const h = heroCanvasContainer.clientHeight || 560;
+    const isCompactViewport = w < 768;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#0D0E11');
@@ -565,9 +583,9 @@ if (heroCanvasContainer && !prefersReducedMotion) {
     camera.position.set(0, 1.4, 8.2);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: !isCompactViewport, powerPreference: 'high-performance' });
     renderer.setSize(w, h, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompactViewport ? 1.25 : 1.5));
     heroCanvasContainer.appendChild(renderer.domElement);
 
     const dirLight1 = new THREE.DirectionalLight('#72FFA3', 1.9);
@@ -581,8 +599,8 @@ if (heroCanvasContainer && !prefersReducedMotion) {
     const ambient = new THREE.AmbientLight('#1A2230', 1.2);
     scene.add(ambient);
 
-    const cells = 18;
-    const unit = 0.86;
+    const cells = isCompactViewport ? 12 : 18;
+    const unit = isCompactViewport ? 1.15 : 0.86;
     const geo = new RoundedBoxGeometry(1, 0.45, 1, 2, 0.08);
     const mat = new THREE.MeshStandardMaterial({
       color: '#131720',
@@ -613,6 +631,12 @@ if (heroCanvasContainer && !prefersReducedMotion) {
     const dummy = new THREE.Object3D();
     let mouseX = 0;
     let mouseY = 0;
+    let interactionPauseUntil = 0;
+    const yieldForInteraction = () => {
+      interactionPauseUntil = performance.now() + 220;
+    };
+    window.addEventListener('pointerdown', yieldForInteraction, { passive: true, capture: true });
+    window.addEventListener('keydown', yieldForInteraction, { passive: true, capture: true });
     window.addEventListener('pointermove', (e) => {
       mouseX = (e.clientX / window.innerWidth - 0.5) * 0.08;
       mouseY = (e.clientY / window.innerHeight - 0.5) * 0.08;
@@ -624,7 +648,7 @@ if (heroCanvasContainer && !prefersReducedMotion) {
 
     function tick(now) {
       requestAnimationFrame(tick);
-      if (!visible) return;
+      if (!visible || document.hidden || now < interactionPauseUntil) return;
       const t = now * 0.00085;
       group.rotation.x += (THREE.MathUtils.degToRad(32) + mouseY - group.rotation.x) * 0.04;
       group.rotation.y += (THREE.MathUtils.degToRad(22) + mouseX - group.rotation.y) * 0.04;
@@ -672,6 +696,7 @@ if (tabContainers.length) {
     const panelFor = (tab) => panels.find((p) => p.getAttribute('aria-labelledby') === tab.id);
 
     const selectTab = (selected, moveFocus = false) => {
+      if (selected.getAttribute('aria-selected') === 'true' && !moveFocus) return;
       tabs.forEach((tab) => {
         const active = tab === selected;
         tab.setAttribute('aria-selected', String(active));
@@ -695,8 +720,10 @@ if (tabContainers.length) {
         }
       });
 
-      selected.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
       if (moveFocus) selected.focus();
+      requestAnimationFrame(() => {
+        selected.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      });
     };
 
     // Initialize roving tabindex fallback if native focusgroup is absent
@@ -722,9 +749,6 @@ if (tabContainers.length) {
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => selectTab(tab));
-      tab.addEventListener('focus', () => {
-        if (tab.getAttribute('aria-selected') !== 'true') selectTab(tab);
-      });
     });
 
     panels.forEach((panel) => {

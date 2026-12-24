@@ -1347,7 +1347,9 @@
       document.querySelectorAll('[data-open-intro]').forEach((btn) => {
         btn.addEventListener('click', () => {
           videoDialog?.showModal();
-          videoEl?.play().catch(() => {});
+          requestAnimationFrame(() => {
+            setTimeout(() => { videoEl?.play().catch(() => {}); }, 0);
+          });
         });
       });
       document.getElementById('intro-video-close')?.addEventListener('click', () => videoDialog?.close());
@@ -1386,15 +1388,23 @@
         }
       } catch (_) {}
       document.getElementById('abm-cookie-accept')?.addEventListener('click', () => {
-        try { localStorage.setItem(CONSENT_KEY, 'true'); } catch (_) {}
         cookieBar.hidden = true;
-        if (window.abmGrantConsent) window.abmGrantConsent();
-        else if (window.abmLoadAnalytics) window.abmLoadAnalytics();
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            try { localStorage.setItem(CONSENT_KEY, 'true'); } catch (_) {}
+            if (window.abmGrantConsent) window.abmGrantConsent();
+            else if (window.abmLoadAnalytics) window.abmLoadAnalytics();
+          }, 0);
+        });
       });
       document.getElementById('abm-cookie-decline')?.addEventListener('click', () => {
-        try { localStorage.setItem(CONSENT_KEY, 'false'); } catch (_) {}
         cookieBar.hidden = true;
-        if (window.abmDenyConsent) window.abmDenyConsent();
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            try { localStorage.setItem(CONSENT_KEY, 'false'); } catch (_) {}
+            if (window.abmDenyConsent) window.abmDenyConsent();
+          }, 0);
+        });
       });
 
       // ── 5. חיבור API ליומן + סינון בוטים ואיכות B2B ──
