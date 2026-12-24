@@ -21,6 +21,12 @@
   <link rel="stylesheet" href="/abm-redesign.css">
   <style>
     /* ── ABM Dedicated Israeli B2B Paid Acquisition Layout (RTL Zero-Leak Architecture) ── */
+    html,
+    body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     body {
       font-family: "IBM Plex Sans Hebrew", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -93,9 +99,13 @@
       max-width: var(--container-max);
       margin-inline: auto;
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
       gap: clamp(32px, 4.5vw, 64px);
       align-items: start;
+    }
+
+    .lp-hero-grid > * {
+      min-width: 0;
     }
 
     .lp-hero-title {
@@ -368,12 +378,16 @@
       }
     }
 
-    /* Honeypot strictly invisible to humans & screen readers */
+    /* Honeypot strictly invisible to humans & screen readers (RTL-safe: zero horizontal overflow) */
     .abm-hp-trap {
       position: absolute !important;
-      left: -9999px !important;
+      inset-inline-start: 0 !important;
+      top: 0 !important;
       width: 1px !important;
       height: 1px !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+      white-space: nowrap !important;
       opacity: 0 !important;
       pointer-events: none !important;
     }
@@ -675,7 +689,7 @@
 
     @media (max-width: 1024px) {
       .lp-hero-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .lp-cases-grid,
