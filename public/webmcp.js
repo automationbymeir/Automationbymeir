@@ -128,6 +128,14 @@
       hebrewUrl: SITE_URL + '/he/showcase-dr-anat-fallon.html',
     },
     {
+      slug: 'dreamcoach-ai-dream-studio',
+      title: 'DreamCoach — Bilingual AI Depth-Psychology SaaS & Growth Engine',
+      category: 'Consumer AI SaaS · Web, iOS & Android',
+      summary: 'Bilingual Lucid Dawn dream studio (dream-analytics.com) uniting 60fps WebGL water physics, Jung/Freud/Gestalt synthesis, a 42-Symbol Atlas, printable Dream Book PDFs, autonomous Remotion Reels/Shorts, and native mobile apps.',
+      url: SITE_URL + '/showcase-dreamcoach.html',
+      hebrewUrl: SITE_URL + '/he/showcase-dreamcoach.html',
+    },
+    {
       slug: 'fbs-erp-automation',
       title: 'FBS ERP & Operations Automation',
       category: 'ERP & Operations',

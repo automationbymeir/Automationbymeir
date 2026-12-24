@@ -35,6 +35,8 @@ export default defineConfig({
         showcaseChicStaysHe: resolve(__dirname, 'public/he/showcase-chic-stays-command-center.html'),
         showcaseDrFallon: resolve(__dirname, 'public/showcase-dr-anat-fallon.html'),
         showcaseDrFallonHe: resolve(__dirname, 'public/he/showcase-dr-anat-fallon.html'),
+        showcaseDreamCoach: resolve(__dirname, 'public/showcase-dreamcoach.html'),
+        showcaseDreamCoachHe: resolve(__dirname, 'public/he/showcase-dreamcoach.html'),
         plans: resolve(__dirname, 'public/plans.html'),
         plansHe: resolve(__dirname, 'public/he/plans.html'),
         payment: resolve(__dirname, 'public/payment.html'),

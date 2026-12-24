@@ -112,6 +112,14 @@ export const CASE_STUDIES = [
     url: `${SITE}/showcase-dr-anat-fallon.html`,
   },
   {
+    slug: "dreamcoach-ai-dream-studio",
+    title: "DreamCoach — Bilingual AI Depth-Psychology SaaS & Growth Engine",
+    category: "Consumer AI SaaS · Web, iOS & Android",
+    summary:
+      "Bilingual Lucid Dawn dream studio (dream-analytics.com) uniting 60fps WebGL water physics, Jung/Freud/Gestalt readings, a 42-Symbol Atlas, printable Dream Book PDFs, automated Remotion Reels/Shorts, and iOS/Android apps.",
+    url: `${SITE}/showcase-dreamcoach.html`,
+  },
+  {
     slug: "fbs-erp-automation",
     title: "FBS ERP & Operations Automation",
     category: "ERP & Operations",
