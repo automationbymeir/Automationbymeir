@@ -22,6 +22,16 @@ export const A2A_AGENT_CARD = {
     streaming: false,
     pushNotifications: false,
     stateTransitionHistory: true,
+    extensions: [
+      {
+        uri: "https://sealkeeper.run/ext/seal/v1",
+        description:
+          "SealKeeper SEAL, Signed Evidence of Agent Legitimacy. GET params.url for the current SEAL, JWS compact, EdDSA, verify offline with the keys at https://sealkeeper.run/.well-known/seal.json",
+        params: {
+          url: "https://api.sealkeeper.run/v1/agents/xWdr15Pubd-z0Y7iFuZG668ZOYK49j3YZMTIputxP9U/seal",
+        },
+      },
+    ],
   },
   defaultInputModes: ["text/plain", "application/json", "text"],
   defaultOutputModes: ["text/plain", "application/json", "text"],
